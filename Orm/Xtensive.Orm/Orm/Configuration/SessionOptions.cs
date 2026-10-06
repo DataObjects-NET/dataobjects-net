@@ -118,7 +118,7 @@ namespace Xtensive.Orm.Configuration
 
     /// <summary>
     /// Predefined option set for server-side sessions (ASP.NET, ASP.NET MVC, services, etc.).
-    /// Includes only <see cref="ValidateEntities"/> flag.
+    /// Includes <see cref="ValidateEntities"/> and <see cref="AutoSaveChanges"/> flags.
     /// </summary>
     ServerProfile = ValidateEntities | AutoSaveChanges | (1 << 10),
 
