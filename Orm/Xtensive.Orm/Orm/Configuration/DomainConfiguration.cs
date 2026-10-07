@@ -807,6 +807,7 @@ namespace Xtensive.Orm.Configuration
       shareStorageSchemaOverNodes = configuration.ShareStorageSchemaOverNodes;
       versioningConvention = configuration.VersioningConvention.Clone();
       preferTypeIdsAsQueryParameters = configuration.PreferTypeIdsAsQueryParameters;
+      tagsLocation = configuration.TagsLocation;
       maxNumberOfConditons = configuration.MaxNumberOfConditions;
       extensionConfigurations = configuration.ExtensionConfigurations.Clone();
     }
