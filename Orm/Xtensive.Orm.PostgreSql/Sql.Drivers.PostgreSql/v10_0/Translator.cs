@@ -41,6 +41,13 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v10_0
       return base.Translate(context, node, section);
     }
 
+    public override string Translate(SqlLockType lockType)
+    {
+      return string.Format("FOR {0}{1}",
+        lockType.Supports(SqlLockType.Shared) ? "SHARE" : "UPDATE",
+        lockType.Supports(SqlLockType.ThrowIfLocked) ? " NOWAIT" : lockType.Supports(SqlLockType.SkipLocked) ? " SKIP LOCKED" : "");
+    }
+
     // Constructors
 
     public Translator(SqlDriver driver)
