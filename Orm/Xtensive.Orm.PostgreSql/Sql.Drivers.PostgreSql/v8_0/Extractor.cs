@@ -3,18 +3,16 @@
 // See the License.txt file in the project root for more information.
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Diagnostics;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using Xtensive.Collections;
 using Xtensive.Core;
-using Xtensive.Sql.Info;
 using Xtensive.Sql.Model;
 using Xtensive.Sql.Dml;
-using System.Linq;
-using System.Collections.Concurrent;
 
 namespace Xtensive.Sql.Drivers.PostgreSql.v8_0
 {
@@ -324,6 +322,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v8_0
       context.TargetSchemes.Add(schemaName, catalog.CreateSchema(schemaName));
       ExtractRoles(context);
       ExtractSchemas(context);
+      RemoveUnsupportedIndexes(context);
       var result = context.TargetSchemes[schemaName];
       return result;
     }
@@ -335,6 +334,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v8_0
 
       ExtractRoles(context);
       ExtractSchemas(context);
+      RemoveUnsupportedIndexes(context);
       return catalog;
     }
 
@@ -348,6 +348,24 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v8_0
       }
 
       return (catalog, context);
+    }
+
+    private static void RemoveUnsupportedIndexes(ExtractionContext context)
+    {
+      // Indexes where key columns are expressions, not just references to table columns.
+      if (context.ExpressionIndexMap.Count > 0) {
+        var expressionBasedKeyColumns = context.ExpressionIndexMap.Values
+          .Where(i => i.Index.Columns.Any(c => c.Column == null))
+          .Select(i => new {
+            index = i.Index,
+            indexOwner = i.Index.DataTable
+          });
+
+        foreach (var a in expressionBasedKeyColumns) {
+          var table = a.indexOwner;
+          _ = table.Indexes.Remove(a.index);
+        }
+      }
     }
 
     private void ExtractRoles(ExtractionContext context)
