@@ -132,10 +132,14 @@ namespace Xtensive.Sql.Drivers.PostgreSql
     private static bool TryFindSystemTimeZoneById(string id, out TimeZoneInfo timeZoneInfo)
     {
       try {
+        // standard .NET approach, but .Net Framework can't handle IANA Format
         timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(id);
         return true;
       }
       catch {
+        // a work-around to handle IANA format with third-party library.
+        if (TimeZoneConverter.TZConvert.TryGetTimeZoneInfo(id, out timeZoneInfo))
+          return true;
         timeZoneInfo = null;
         return false;
       }
