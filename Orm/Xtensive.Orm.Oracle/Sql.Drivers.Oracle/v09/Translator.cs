@@ -197,27 +197,52 @@ namespace Xtensive.Sql.Drivers.Oracle.v09
     public override void Translate(SqlCompilerContext context, object literalValue)
     {
       var output = context.Output;
-      switch (literalValue) {
-        case bool v:
-          _ = output.Append(v ? "1" : "0");
-          break;
-        case byte[] values:
-          var builder = output.StringBuilder;
-          _ = builder.EnsureCapacity(builder.Length + 2 * (values.Length + 1));
-          _ = builder.Append('\'')
-            .AppendHexArray(values)
-            .Append('\'');
-          break;
-        case Guid guid:
-          TranslateString(output, SqlHelper.GuidToString(guid));
-          break;
-        case DateTimeOffset dt:
-          _ = output.Append(dt.ToString(DateTimeOffsetFormatString));
-          break;
-        default:
-          base.Translate(context, literalValue);
-          break;
+      // The pattern obj.GetType() == typeof (XType); is extremely optimized;
+      // Getting obj.GetType() into a variable makes it worse,
+      // as well as caching typeof(XType) into a variable. :-)
+      // Old-school dirty style is intentional,
+      // no modern variants like switch or if(obj is XType val) are allowed - they are dead-slow.
+      if (literalValue.GetType() == typeof(bool)) {
+        _ = output.Append(((bool) literalValue) ? '1' : '0');
       }
+      else if (literalValue.GetType() == typeof(byte[])) {
+        var values = literalValue as byte[];
+        var builder = output.StringBuilder;
+        _ = builder.EnsureCapacity(builder.Length + 2 * (values.Length + 1));
+        _ = builder.Append("x'")
+          .AppendHexArray(values)
+          .Append('\'');
+      }
+      else if (literalValue.GetType() == typeof(Guid)) {
+        TranslateString(output, SqlHelper.GuidToString((Guid) literalValue));
+      }
+      else if (literalValue.GetType() == typeof(DateTimeOffset)) {
+        _ = output.Append(((DateTimeOffset)literalValue).ToString(DateTimeOffsetFormatString));
+      }
+      else
+        base.Translate(context, literalValue);
+
+      //switch (literalValue) {
+      //  case bool v:
+      //    _ = output.Append(v ? "1" : "0");
+      //    break;
+      //  case byte[] values:
+      //    var builder = output.StringBuilder;
+      //    _ = builder.EnsureCapacity(builder.Length + 2 * (values.Length + 1));
+      //    _ = builder.Append('\'')
+      //      .AppendHexArray(values)
+      //      .Append('\'');
+      //    break;
+      //  case Guid guid:
+      //    TranslateString(output, SqlHelper.GuidToString(guid));
+      //    break;
+      //  case DateTimeOffset dt:
+      //    _ = output.Append(dt.ToString(DateTimeOffsetFormatString));
+      //    break;
+      //  default:
+      //    base.Translate(context, literalValue);
+      //    break;
+      //}
     }
 
     /// <inheritdoc/>

@@ -101,26 +101,53 @@ namespace Xtensive.Sql.Drivers.Sqlite.v3
     public override void Translate(SqlCompilerContext context, object literalValue)
     {
       var output = context.Output;
-      switch (literalValue) {
-        case bool v:
-          _ = output.Append(v ? '1' : '0');
-          break;
-        case byte[] values:
-          TranslateByteArray(output.StringBuilder, values);
-          break;
-        case Guid guid:
-          TranslateByteArray(output.StringBuilder, guid.ToByteArray());
-          break;
-        case TimeSpan timeSpan:
-          _ = output.Append(timeSpan.Ticks * 100);
-          break;
-        case DateTimeOffset dt:
-          _ = output.Append(dt.ToString(DateTimeOffsetFormatString, DateTimeFormat));
-          break;
-        default:
-          base.Translate(context, literalValue);
-          break;
+      // The pattern obj.GetType() == typeof (XType); is extremely optimized;
+      // Getting obj.GetType() into a variable makes it worse,
+      // as well as caching typeof(XType) into a variable. :-)
+      // Old-school dirty style is intentional,
+      // no modern variants like switch or if(obj is XType val) are allowed - they are dead-slow.
+
+      if (literalValue.GetType() == typeof(bool)) {
+        _ = output.Append(((bool)literalValue) ? '1' : '0');
       }
+      else if (literalValue.GetType() == typeof(byte[])) {
+        TranslateByteArray(output.StringBuilder, (byte[])literalValue);
+      }
+      else if (literalValue.GetType() == typeof(Guid)) {
+        TranslateByteArray(output.StringBuilder, ((Guid)literalValue).ToByteArray());
+      }
+      else if (literalValue.GetType() == typeof(TimeSpan)) {
+        var timeSpan = (TimeSpan) literalValue;
+        _ = output.Append(timeSpan.Ticks * 100);
+      }
+      else if (literalValue.GetType() == typeof(DateTimeOffset)) {
+        var dto = (DateTimeOffset) literalValue;
+        _ = output.Append(dto.ToString(DateTimeOffsetFormatString, DateTimeFormat));
+      }
+      else
+        base.Translate(context, literalValue);
+
+
+      //switch (literalValue) {
+      //  case bool v:
+      //    _ = output.Append(v ? '1' : '0');
+      //    break;
+      //  case byte[] values:
+      //    TranslateByteArray(output.StringBuilder, values);
+      //    break;
+      //  case Guid guid:
+      //    TranslateByteArray(output.StringBuilder, guid.ToByteArray());
+      //    break;
+      //  case TimeSpan timeSpan:
+      //    _ = output.Append(timeSpan.Ticks * 100);
+      //    break;
+      //  case DateTimeOffset dt:
+      //    _ = output.Append(dt.ToString(DateTimeOffsetFormatString, DateTimeFormat));
+      //    break;
+      //  default:
+      //    base.Translate(context, literalValue);
+      //    break;
+      //}
     }
 
     private void TranslateByteArray(StringBuilder sb, byte[] bytes)

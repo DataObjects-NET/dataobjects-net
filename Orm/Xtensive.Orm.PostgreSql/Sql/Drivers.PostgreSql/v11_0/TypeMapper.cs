@@ -161,7 +161,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           ? DBNull.Value
           : value is DateTime dtValue
             ? (object) DateTime.SpecifyKind(dtValue, DateTimeKind.Unspecified)
-            : throw ValueNotOfTypeError(nameof(WellKnownTypes.DateTimeType));
+            : throw ValueNotOfTypeError(nameof(DateTime));
       }
     }
 
@@ -181,7 +181,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           ? DBNull.Value
           : value is DateTimeOffset dateTimeOffset
             ? (object) dateTimeOffset.ToUniversalTime()
-            : throw ValueNotOfTypeError(nameof(WellKnownTypes.DateTimeOffsetType));
+            : throw ValueNotOfTypeError(nameof(DateTimeOffset));
       }
     }
 
