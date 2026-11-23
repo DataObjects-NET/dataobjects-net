@@ -277,7 +277,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v8_0
         // not the 6-fractions version from PostgreSQL.
         return DateTimeOffset.MaxValue;
       }
-      if (value == DateTimeOffset.MaxValue || value == DateTimeOffset.MaxValue)
+      if (value == DateTimeOffset.MaxValue || value == DateTimeOffset.MinValue)
         return value;
 
       if (legacyTimestampBehaviorEnabled) {
