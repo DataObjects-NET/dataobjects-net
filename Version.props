@@ -3,7 +3,7 @@
 
 <PropertyGroup>
     <DoVersion>6.0.15</DoVersion>
-    <DoVersionSuffix>bemp-2</DoVersionSuffix>
+    <DoVersionSuffix>bemp-1</DoVersionSuffix>
 </PropertyGroup>
 
 </Project>
