@@ -27,6 +27,8 @@ namespace Xtensive.Orm.Tests
     public static Version PostgreSql150 = new Version(15, 0);
     public static Version PostgreSql160 = new Version(16, 0);
     public static Version PostgreSql170 = new Version(17, 0);
+    public static Version PostgreSql180 = new Version(18, 0);
+    public static Version PostgreSql190 = new Version(19, 0);
 
     public static Version MySql56 = new Version(5, 6); // not supported but might be need for '>' operation
     public static Version MySql57 = new Version(5, 7);
