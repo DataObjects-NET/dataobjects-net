@@ -22,6 +22,9 @@ docker buildx build -f do-mssql-2019 -t do-mssql:2019 .
 ```console
 docker buildx build -f do-mssql-2022 -t do-mssql:2022 .
 ```
+```console
+docker buildx build -f do-mssql-2025 -t do-mssql:2025 .
+```
 
 Don't forget about the dot at the end.
 
@@ -39,6 +42,9 @@ docker run --name DO_SQL2019 -h DO_SQL2019 -e ACCEPT_EULA=Y -e MSSQL_PID="Develo
 ```
 ```console
 docker run --name DO_SQL2022 -h DO_SQL2022 -e ACCEPT_EULA=Y -e MSSQL_PID="Developer" -e MSSQL_SA_PASSWORD="<your sa password>" -e TZ=<timezone of host> -e MSSQL_INIT_WAIT=60 -p 1422:1433 -d do-mssql:2022
+```
+```console
+docker run --name DO_SQL2025 -h DO_SQL2025 -e ACCEPT_EULA=Y -e MSSQL_PID="Developer" -e MSSQL_SA_PASSWORD="<your sa password>" -e TZ=<timezone of host> -e MSSQL_INIT_WAIT=60 -p 1425:1433 -d do-mssql:2025
 ```
 
 Here,
@@ -76,7 +82,9 @@ Data Source=WILLY\DO_SQL2019,1419;Initial Catalog=DO-Tests;User Id=dotest;Passwo
 ```
 Data Source=WILLY\DO_SQL2022,1422;Initial Catalog=DO-Tests;User Id=dotest;Password=dotest;MultipleActiveResultSets=True;
 ```
-
+```
+Data Source=WILLY\DO_SQL2025,1425;Initial Catalog=DO-Tests;User Id=dotest;Password=dotest;MultipleActiveResultSets=True;
+```
 
 
 ## PostgreSQL
