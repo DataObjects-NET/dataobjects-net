@@ -1,6 +1,7 @@
 name: ⚙🐘🔅 Automated PostgreSQL 14.0 tests
 run-name: Tests on PostgreSQL 14.0 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
+# Freezing-cold Run - minimal scope of changes, single DOTNET
 on:
   push:
     branches:
@@ -11,37 +12,9 @@ on:
       - 'Containers/postgres/do-postgres-14'
       - 'Containers/postgres/**.sh'
       - 'Containers/postgres/**.sql'
-      # extensions code only
-      - 'Extensions/**'
-      - '!Extensions/**.csproj'
-      - '!Extensions/**.md'
-      - '!Extensions/**.props'
-      - '!Extensions/**.snk'
-      #main project
-      - 'Orm/Xtensive.Orm/**'
-      - '!Orm/Xtensive.Orm/**.csproj'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/**'
-      - '!Orm/Xtensive.Orm.PostgreSql/**.csproj'
-      - '!Orm/Xtensive.Orm.PostgreSql/NuGetContent/**'
-      # tests framework
-      - 'Orm/Xtensive.Orm.Framework/**'
-      - '!Orm/Xtensive.Orm.Framework/**.csproj'
-      # main test project - any code change
-      - 'Orm/Xtensive.Orm.Tests/**'
-      - '!Orm/Xtensive.Orm.Tests/**.csproj'
-      # sql tests - general and provider-specific
-      - 'Orm/Xtensive.Orm.Tests.Sql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Firebird/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/MySQL/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Oracle/**'
-      #- '!Orm/Xtensive.Orm.Tests.Sql/PostgreSql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Sqlite/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServer/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServerCe/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/**.csproj'
-      # weaver changes
-      - 'Weaver/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 
@@ -53,37 +26,9 @@ on:
       - 'Containers/postgres/do-postgres-14'
       - 'Containers/postgres/**.sh'
       - 'Containers/postgres/**.sql'
-      # extensions code only
-      - 'Extensions/**'
-      - '!Extensions/**.csproj'
-      - '!Extensions/**.md'
-      - '!Extensions/**.props'
-      - '!Extensions/**.snk'
-      #main project
-      - 'Orm/Xtensive.Orm/**'
-      - '!Orm/Xtensive.Orm/**.csproj'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/**'
-      - '!Orm/Xtensive.Orm.PostgreSql/**.csproj'
-      - '!Orm/Xtensive.Orm.PostgreSql/NuGetContent/**'
-      # tests framework
-      - 'Orm/Xtensive.Orm.Framework/**'
-      - '!Orm/Xtensive.Orm.Framework/**.csproj'
-      # main test project - any code change
-      - 'Orm/Xtensive.Orm.Tests/**'
-      - '!Orm/Xtensive.Orm.Tests/**.csproj'
-      # sql tests - general and provider-specific
-      - 'Orm/Xtensive.Orm.Tests.Sql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Firebird/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/MySQL/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Oracle/**'
-      #- '!Orm/Xtensive.Orm.Tests.Sql/PostgreSql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Sqlite/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServer/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServerCe/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/**.csproj'
-      # weaver changes
-      - 'Weaver/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 
@@ -95,37 +40,9 @@ on:
       - 'Containers/postgres/do-postgres-14'
       - 'Containers/postgres/**.sh'
       - 'Containers/postgres/**.sql'
-      # extensions code only
-      - 'Extensions/**'
-      - '!Extensions/**.csproj'
-      - '!Extensions/**.md'
-      - '!Extensions/**.props'
-      - '!Extensions/**.snk'
-      #main project
-      - 'Orm/Xtensive.Orm/**'
-      - '!Orm/Xtensive.Orm/**.csproj'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/**'
-      - '!Orm/Xtensive.Orm.PostgreSql/**.csproj'
-      - '!Orm/Xtensive.Orm.PostgreSql/NuGetContent/**'
-      # tests framework
-      - 'Orm/Xtensive.Orm.Framework/**'
-      - '!Orm/Xtensive.Orm.Framework/**.csproj'
-      # main test project - any code change
-      - 'Orm/Xtensive.Orm.Tests/**'
-      - '!Orm/Xtensive.Orm.Tests/**.csproj'
-      # sql tests - general and provider-specific
-      - 'Orm/Xtensive.Orm.Tests.Sql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Firebird/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/MySQL/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Oracle/**'
-      #- '!Orm/Xtensive.Orm.Tests.Sql/PostgreSql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Sqlite/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServer/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServerCe/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/**.csproj'
-      # weaver changes
-      - 'Weaver/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 
@@ -144,7 +61,7 @@ jobs:
     name: Tests on PostgreSQL 14.0
     strategy:
       matrix:
-        net: [ 'net8.0', 'net10.0' ] # only LTS
+        net: [ 'net8.0' ]
     # For security reasons we allow test runs either for pushes from the team or for pull-requests after their changes were seen and approved by someone
     #
     # push filter - to cover pushes from the team to main branch of major version
