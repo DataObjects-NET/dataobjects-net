@@ -77,7 +77,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void GroupByWithWhereTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var query =
         Session.Query.All<Track>()
         .GroupBy(track => track.TrackId)
@@ -132,7 +131,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void EntityGroupTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var groupByResult = Session.Query.All<Track>().GroupBy(t => t.MediaType);
       IEnumerable<MediaType> result = groupByResult
         .ToList()
@@ -305,7 +303,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void AnonymousTypeEntityAndFieldTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var groupByResult = Session.Query.All<Track>().GroupBy(t => new {
         t.MediaType,
         t.MediaType.Name,
@@ -338,7 +335,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void AnonymousTypeEntityGroupTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var groupByResult = Session.Query.All<Track>().GroupBy(t => new {t.MediaType});
       var list = groupByResult.ToList();
       var result = groupByResult
@@ -551,7 +547,7 @@ namespace Xtensive.Orm.Tests.Linq
     [IgnoreOnGithubActionsIfFailed(provider: StorageProvider.MySql, reason: "5.7 version and only this version have problems, the same query works in 5.6 and in 8.0+")]
     public void GroupByWithSelectFirstTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Invoice>()
         .GroupBy(i => i.Customer)
         .Select(g => g.First());
@@ -725,7 +721,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void GroupByBooleanSubquery1Test()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>().GroupBy(c => c.Invoices.Count > 5);
       var list = result.ToList();
       Assert.That(list, Is.Not.Empty);
@@ -736,7 +732,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void GroupByBooleanSubquery2Test()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>()
         .Where(c => c.Invoices.Count > 0)
         .GroupBy(c => c.Invoices.Average(o => o.Commission) >= 0.4m);
@@ -1007,7 +1003,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void GroupWithJoinTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var query = Session.Query.All<Customer>()
         .GroupBy(c => c.Address.Country)
         .Join(Session.Query.All<Customer>(),

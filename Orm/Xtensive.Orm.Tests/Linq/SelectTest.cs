@@ -165,7 +165,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SelectUsingContextTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var expectedCount = Invoices.Count();
       var context = new Context();
       var actualCount = context.Invoices.Count();

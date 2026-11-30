@@ -113,7 +113,6 @@ namespace Xtensive.Orm.Providers
     {
       switch (ProviderInfo.ProviderName) {
       case WellKnown.Provider.SqlServer:
-      case WellKnown.Provider.SqlServerCe:
         FixExtractionResultSqlServerFamily(result);
         break;
       case WellKnown.Provider.Sqlite:

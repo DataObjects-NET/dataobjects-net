@@ -80,8 +80,6 @@ namespace Xtensive.Orm.Tests
       switch (provider) {
         case WellKnown.Provider.SqlServer:
           return StorageProvider.SqlServer;
-        case WellKnown.Provider.SqlServerCe:
-          return StorageProvider.SqlServerCe;
         case WellKnown.Provider.PostgreSql:
           return StorageProvider.PostgreSql;
         case WellKnown.Provider.Oracle:

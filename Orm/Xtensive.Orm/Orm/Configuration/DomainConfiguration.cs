@@ -515,7 +515,7 @@ namespace Xtensive.Orm.Configuration
     /// Gets or sets collation for all columns.
     /// If provider does not utilize collations this setting is ignored.
     /// <remarks>
-    /// Only 'sqlserver', 'sqlserverce' and 'sqlite' providers support this setting.
+    /// Only 'sqlserver' and 'sqlite' providers support this setting.
     /// For 'sqlite' provider the following non-standard collations are supported
     /// in addition to any user-provided collations:
     /// StringComparer_Ordinal, StringComparer_Ordinal_IgnoreCase,

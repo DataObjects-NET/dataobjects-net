@@ -148,7 +148,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void EntitySubqueryTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Invoice>()
         .OrderBy(invoice => invoice.InvoiceId)
         .Where(invoice => invoice.Customer==
@@ -171,7 +170,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void EntitySubqueryIndexerTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Invoice>()
         .OrderBy(invoice => invoice.InvoiceId)
         .Where(invoice => invoice.Customer==
@@ -1034,7 +1032,6 @@ Require.ProviderIsNot(StorageProvider.Sqlite, "sqlite does not support Sqrt()");
     [Test]
     public void DecimalRemainderTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var invoices = Session.Query.All<Invoice>();
       var invoice = invoices.Where(i => decimal.Remainder(i.InvoiceId, 1.0m)==0.0m || i.InvoiceId > 0).FirstOrDefault();
       Assert.That(invoice, Is.Not.Null);

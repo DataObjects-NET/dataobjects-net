@@ -67,7 +67,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SelectOtherParameterTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Customer>()
         .Take(5)
         .Select(c => Session.Query.All<Invoice>().Select(i => c.Invoices.Count()));
@@ -100,7 +99,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ComplexSubqueryTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.MySql);
       var result = Session.Query.All<Customer>()
         .Take(2)
         .Select(c => Session.Query.All<Invoice>()
@@ -126,7 +125,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SelectNestedWithAggregateTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>()
         .Select(c => Session.Query.All<Invoice>().Where(i => i.Customer == c).Count());
       Assert.That(result, Is.Not.Empty);
@@ -341,7 +340,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubqueryScalarTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Track>()
         .Select(t => Session.Query.All<Playlist>().Count());
       Assert.That(result, Is.Not.Empty);
@@ -351,7 +349,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubqueryWhereEntitySetTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Playlist>()
         .Where(p => p.Tracks.Count > 0);
       Assert.That(result, Is.Not.Empty);
