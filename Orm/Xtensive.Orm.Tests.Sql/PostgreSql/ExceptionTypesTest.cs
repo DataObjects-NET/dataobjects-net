@@ -11,6 +11,8 @@ namespace Xtensive.Orm.Tests.Sql.PostgreSql
   [TestFixture]
   public class ExceptionTypesTest : Sql.ExceptionTypesTest
   {
+    protected override bool SupportsExtendedInfo => true;
+
     protected override void CheckRequirements()
     {
       Require.ProviderIs(StorageProvider.PostgreSql);

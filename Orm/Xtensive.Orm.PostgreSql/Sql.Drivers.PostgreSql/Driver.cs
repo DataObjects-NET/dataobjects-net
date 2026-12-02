@@ -24,6 +24,31 @@ namespace Xtensive.Sql.Drivers.PostgreSql
       return new Connection(this);
     }
 
+    public override SqlExceptionInfo GetExceptionInfo(Exception exception)
+    {
+      var exceptionType = GetExceptionType(exception);
+      if (RequireExtraInfo(exceptionType) && exception is PostgresException nativeException) {
+        var info = new SqlExceptionInfo {
+          Type = exceptionType,
+          Constraint = nativeException.ConstraintName,
+          Table = nativeException.TableName,
+          Column = nativeException.ColumnName
+        };
+        info.Lock();
+        return info;
+      }
+
+      return SqlExceptionInfo.Create(exceptionType);
+
+
+      static bool RequireExtraInfo(SqlExceptionType exceptionType)
+      {
+        return exceptionType == SqlExceptionType.CheckConstraintViolation
+          || exceptionType == SqlExceptionType.ReferentialConstraintViolation
+          || exceptionType == SqlExceptionType.UniqueConstraintViolation;
+      }
+    }
+
     [SecuritySafeCritical]
     public override SqlExceptionType GetExceptionType(Exception exception)
     {
@@ -84,8 +109,10 @@ namespace Xtensive.Sql.Drivers.PostgreSql
           return SqlExceptionType.SerializationFailure;
         case "57014": {
           // operation timeout due to statement_timeout setting of postgres (global or per session)
-          if (serverSideException.Message.Contains("statement timeout"))
+          if (serverSideException.Message.Contains("statement timeout")) {
+            throw new Exception("AAAAA!!!!!!");
             return SqlExceptionType.OperationTimeout;
+          }
           return SqlExceptionType.Unknown;
         }
       }

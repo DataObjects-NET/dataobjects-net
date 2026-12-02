@@ -33,6 +33,8 @@ namespace Xtensive.Orm.Tests.Sql
 
     private Schema schema;
 
+    protected virtual bool SupportsExtendedInfo => false;
+
     protected override void TestFixtureSetUp()
     {
       base.TestFixtureSetUp();
@@ -296,7 +298,21 @@ namespace Xtensive.Orm.Tests.Sql
         ExecuteNonQuery(connection, commandText);
       }
       catch (Exception exception) {
-        AssertExceptionType(expectedExceptionType, Driver.GetExceptionType(exception));
+        var exceptionInfo = Driver.GetExceptionInfo(exception);
+        AssertExceptionType(expectedExceptionType, exceptionInfo.Type);
+        if (SupportsExtendedInfo) {
+          var exceptionType = exceptionInfo.Type;
+          if (exceptionType == SqlExceptionType.CheckConstraintViolation
+            || exceptionType == SqlExceptionType.ReferentialConstraintViolation
+            || exceptionType == SqlExceptionType.UniqueConstraintViolation) {
+
+            // depending on RDBMS, other fields might be empty but this is good enough indicator
+            Assert.That(exceptionInfo.Table, Is.Not.Null.Or.Empty);
+          }
+          else {
+            Assert.That(exceptionInfo.Table, Is.Null.Or.Empty);
+          }
+        }
         return;
       }
       Assert.Fail("Exception was not thrown");
