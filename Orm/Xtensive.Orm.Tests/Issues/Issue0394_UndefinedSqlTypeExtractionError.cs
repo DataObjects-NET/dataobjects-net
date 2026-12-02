@@ -19,7 +19,7 @@ namespace Xtensive.Orm.Tests.Issues
   {
     protected override void CheckRequirements()
     {
-      Require.ProviderIs(StorageProvider.SqlServer | StorageProvider.SqlServerCe);
+      Require.ProviderIs(StorageProvider.SqlServer);
     }
 
     protected override DomainConfiguration BuildConfiguration()

@@ -130,10 +130,6 @@ namespace Xtensive.Orm
       /// </summary>
       public const string SqlServer = "sqlserver";
       /// <summary>
-      /// Microsoft SQL Server.
-      /// </summary>
-      public const string SqlServerCe = "sqlserverce";
-      /// <summary>
       /// PostgreSQL.
       /// </summary>
       public const string PostgreSql = "postgresql";
@@ -156,7 +152,7 @@ namespace Xtensive.Orm
       /// <summary>
       /// All supported protocols (for exception messages, etc).
       /// </summary>
-      public const string All = "sqlserver, sqlserverce, postgresql, oracle, mysql, firebird, sqlite";
+      public const string All = "sqlserver, postgresql, oracle, mysql, firebird, sqlite";
     }
 
     /// <summary>

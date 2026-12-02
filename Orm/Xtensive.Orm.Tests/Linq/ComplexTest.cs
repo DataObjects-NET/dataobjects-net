@@ -90,7 +90,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubqueryCalculableFieldTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Invoice>()
         .Select(invoice => Session.Query.All<InvoiceLine>()
           .Where(p=>p.Invoice == invoice)
@@ -102,7 +102,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubqueryCalculableColumnTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Invoice>()
         .Select(invoice => Session.Query.All<InvoiceLine>()
           .Where(p=>p.Invoice==invoice)
@@ -137,7 +136,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void CorrelatedOrderByTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result =
         from c in Session.Query.All<Customer>()
         orderby Session.Query.All<Invoice>().Where(o => o.Customer==c).Count() , c.CustomerId

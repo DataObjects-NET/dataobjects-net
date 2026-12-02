@@ -225,9 +225,7 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
     [Test]
     public void TrimOtherCharTest()
     {
-      Require.ProviderIsNot(
-        StorageProvider.SqlServer | StorageProvider.SqlServerCe,
-        "Can't trim anything except spaces");
+      Require.ProviderIsNot(StorageProvider.SqlServer, "Can't trim anything except spaces");
 
       var results = GlobalSession.Query.All<X>()
         .Select(x => new {
@@ -246,7 +244,7 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
     [Test]
     public void TrimOtherCharServerSideTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServer | StorageProvider.SqlServerCe);
+      Require.ProviderIsNot(StorageProvider.SqlServer);
 
       var checkForWhitespaceString = StorageProviderInfo.Instance.Provider.HasFlag(StorageProvider.Oracle)
         ? (emptyStringIsNull && whitespaceStringAsEmptyString) || autoTrimWhiteSpaces
@@ -274,7 +272,7 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
     public void TrimMultipleCharsTest()
     {
       Require.ProviderIsNot(
-        StorageProvider.SqlServer | StorageProvider.Oracle | StorageProvider.SqlServerCe | StorageProvider.MySql,
+        StorageProvider.SqlServer | StorageProvider.Oracle | StorageProvider.MySql,
         "No support for trimming multiple characters");
 
       var results = GlobalSession.Query.All<X>()
@@ -291,7 +289,7 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
     public void TrimMultipleCharsServerSideTest()
     {
       Require.ProviderIsNot(
-        StorageProvider.SqlServer | StorageProvider.Oracle | StorageProvider.SqlServerCe | StorageProvider.MySql,
+        StorageProvider.SqlServer | StorageProvider.Oracle | StorageProvider.MySql,
         "No support for trimming multiple characters");
 
       foreach (var value in testValues) {
