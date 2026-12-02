@@ -93,6 +93,11 @@ namespace Xtensive.Orm.SerializableExpressions.Tests
         return !a.Equals(b);
       }
 
+      public override int GetHashCode()
+      {
+        return HashCode.Combine(ZipCode, City);
+      }
+
       public Address() { }
 
       public Address(string city, string zipCode)
@@ -128,6 +133,11 @@ namespace Xtensive.Orm.SerializableExpressions.Tests
       public static bool operator !=(Person a, Person b)
       {
         return !a.Equals(b);
+      }
+
+      public override int GetHashCode()
+      {
+        return (HomeAddress.GetHashCode() * 397) ^ Name.GetHashCode();
       }
     }
 
