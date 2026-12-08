@@ -191,9 +191,9 @@ namespace Xtensive.Orm.Building.Builders
                 var allImplementors = @interface.AllImplementors
                   .Where(t => t.Hierarchy == grouping.Key && !t.IsAbstract);
                 var primaryIndexes = allImplementors
-                  .Select(t => (Index: t.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual), Type: t))
+                  .Select(static t => (Index: t.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual), Type: t))
                   .Select(p => untypedIndexes.Contains(p.Index)
-                    ? p.Type.Indexes.Single(i => i.IsPrimary && i.IsTyped)
+                    ? p.Type.Indexes.Single(static i => i.IsPrimary && i.IsTyped)
                     : p.Index)
                   .Select(i => BuildViewIndex(@interface, i));
                 underlyingIndex.UnderlyingIndexes.AddRange(primaryIndexes);

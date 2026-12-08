@@ -85,9 +85,9 @@ namespace Xtensive.Orm.Building.Builders
 
     public static IEnumerable<ServiceRegistration> GetRegistrations(BuildingContext context)
     {
-      var standardRegistrations = context.Model.Hierarchies.Select(h => h.Key)
-        .Where(key => key.GeneratorKind == KeyGeneratorKind.Default && key.IsFirstAmongSimilarKeys)
-        .SelectMany(key => GetStandardRegistrations(key.GeneratorName, key.SingleColumnType));
+      var standardRegistrations = context.Model.Hierarchies.Select(static h => h.Key)
+        .Where(static key => key.GeneratorKind == KeyGeneratorKind.Default && key.IsFirstAmongSimilarKeys)
+        .SelectMany(static key => GetStandardRegistrations(key.GeneratorName, key.SingleColumnType));
 
       var userRegistrations = context.Configuration.Types.KeyGenerators
         .SelectMany(ServiceRegistration.CreateAll)

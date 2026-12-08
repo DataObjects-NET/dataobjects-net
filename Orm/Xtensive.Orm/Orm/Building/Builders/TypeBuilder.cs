@@ -65,7 +65,7 @@ namespace Xtensive.Orm.Building.Builders
         var node = context.DependencyGraph.TryGetNode(typeDef);
         if (node != null) {
           foreach (var edge in node.OutgoingEdges.Where(static e =>
-            e.Kind is EdgeKind.Implementation or  EdgeKind.Inheritance)) {
+            e.Kind is EdgeKind.Implementation or EdgeKind.Inheritance)) {
             var baseType = context.Model.Types[edge.Head.Value.UnderlyingType];
             switch (edge.Kind) {
               case EdgeKind.Inheritance:

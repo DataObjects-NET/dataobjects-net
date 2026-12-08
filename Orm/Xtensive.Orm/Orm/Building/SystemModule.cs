@@ -62,7 +62,7 @@ namespace Xtensive.Orm.Building
       // Removing index on Type.Name field
       type = model.Types.TryGetValue(typeof (Type));
       if (type!=null && type.Indexes.Count > 0) {
-        var indexes = type.Indexes.Where(i => i.KeyFields.ContainsKey("Name")).ToList();
+        var indexes = type.Indexes.Where(static i => i.KeyFields.ContainsKey("Name")).ToList();
         foreach (var index in indexes)
           type.Indexes.Remove(index);
       }
