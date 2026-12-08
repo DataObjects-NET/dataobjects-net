@@ -75,7 +75,7 @@ namespace Xtensive.Orm
         AddModifiedVersion(state);
       }
        
-      removedKeys.AddRange(registry.GetItems(PersistenceState.Removed).Select(s => s.Key));
+      removedKeys.AddRange(registry.GetItems(PersistenceState.Removed).Select(static s => s.Key));
 
       void AddModifiedVersion(EntityState state)
       {
