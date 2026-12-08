@@ -21,7 +21,7 @@ namespace Xtensive.Sql.Dml
 
     internal override SqlForceJoinOrderHint Clone(SqlNodeCloneContext context) =>
       context.GetOrAdd(this, static (t, c) =>
-        new SqlForceJoinOrderHint(t.tables?.SelectToArray(table => (SqlTable) table.Clone())));
+        new SqlForceJoinOrderHint(t.tables?.SelectToArray(static table => (SqlTable) table.Clone())));
 
     public override void AcceptVisitor(ISqlVisitor visitor)
     {

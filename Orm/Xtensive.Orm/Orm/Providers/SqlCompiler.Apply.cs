@@ -53,8 +53,8 @@ namespace Xtensive.Orm.Providers
       }
       else {
         var calculatedColumnIndexes = sourceSelect.Columns
-          .Select((c, i) => IsCalculatedColumn(c) ? i : -1)
-          .Where(i => i >= 0)
+          .Select(static (c, i) => IsCalculatedColumn(c) ? i : -1)
+          .Where(static i => i >= 0)
           .ToList();
         var groupByIsUsed = sourceSelect.GroupBy.Count > 0;
 

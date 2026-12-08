@@ -186,7 +186,7 @@ namespace Xtensive.Orm.Providers
     private void BuildQueryPreprocessors()
     {
       var unordered = Domain.Services.GetAll<IQueryPreprocessor>();
-      var ordered = unordered.SortTopologically((first, second) => second.IsDependentOn(first));
+      var ordered = unordered.SortTopologically(static (first, second) => second.IsDependentOn(first));
       QueryPreprocessors = ordered ?? throw new InvalidOperationException(Strings.ExCyclicDependencyInQueryPreprocessorGraphIsDetected);
     }
 

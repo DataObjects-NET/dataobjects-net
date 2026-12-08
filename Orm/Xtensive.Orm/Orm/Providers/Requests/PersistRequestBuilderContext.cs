@@ -42,8 +42,8 @@ namespace Xtensive.Orm.Providers
       Mapping = mapping;
       NodeConfiguration = nodeConfiguration;
 
-      var affectedIndexes = Type.AffectedIndexes.Where(index => index.IsPrimary).ToList();
-      affectedIndexes.Sort((left, right) => {
+      var affectedIndexes = Type.AffectedIndexes.Where(static index => index.IsPrimary).ToList();
+      affectedIndexes.Sort(static (left, right) => {
         if (left.ReflectedType.Ancestors.Contains(right.ReflectedType))
           return 1;
         if (right.ReflectedType.Ancestors.Contains(left.ReflectedType))

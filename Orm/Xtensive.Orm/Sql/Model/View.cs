@@ -89,7 +89,7 @@ namespace Xtensive.Sql.Model
     /// Gets the columns.
     /// </summary>
     /// <value>The columns.</value>
-    public override IList<DataTableColumn> Columns => ViewColumns.SelectToArray(i => (DataTableColumn) i);
+    public override IList<DataTableColumn> Columns => ViewColumns.SelectToArray(static i => (DataTableColumn) i);
 
     #endregion
 

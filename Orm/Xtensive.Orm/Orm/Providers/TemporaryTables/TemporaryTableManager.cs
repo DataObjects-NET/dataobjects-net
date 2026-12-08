@@ -175,7 +175,7 @@ namespace Xtensive.Orm.Providers
       return count <= 8
         ? new ArraySegment<string>(columnNames8, 0, count)
         : Enumerable.Range(0, source.Count)
-          .Select(i => string.Format(ColumnNamePattern, i))
+          .Select(static i => string.Format(ColumnNamePattern, i))
           .ToArray();
     }
 
