@@ -688,13 +688,13 @@ namespace Xtensive.Orm.Configuration
     private bool GetIsMultidatabase()
     {
       return !string.IsNullOrEmpty(DefaultDatabase)
-        || MappingRules.Any(rule => !string.IsNullOrEmpty(rule.Database));
+        || MappingRules.Any(static rule => !string.IsNullOrEmpty(rule.Database));
     }
 
     private bool GetIsMultischema()
     {
       return !string.IsNullOrEmpty(DefaultSchema)
-        || MappingRules.Any(rule => !string.IsNullOrEmpty(rule.Schema))
+        || MappingRules.Any(static rule => !string.IsNullOrEmpty(rule.Schema))
         || GetIsMultidatabase();
     }
 

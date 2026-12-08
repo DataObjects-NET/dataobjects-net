@@ -144,7 +144,7 @@ namespace Xtensive.Orm.Configuration
       system = BuildConfiguration(WellKnown.Sessions.System);
       service = BuildConfiguration(WellKnown.Sessions.Service);
       keyGenerator = BuildConfiguration(WellKnown.Sessions.KeyGenerator);
-      foreach (var item in this.Where(item => !item.IsLocked))
+      foreach (var item in this.Where(static item => !item.IsLocked))
         item.Lock(recursive);
       base.Lock(recursive);
     }
