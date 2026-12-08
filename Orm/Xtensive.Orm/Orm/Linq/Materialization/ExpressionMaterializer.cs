@@ -219,8 +219,8 @@ namespace Xtensive.Orm.Linq.Materialization
           return result;
         }
         if (WellKnownOrmTypes.Key.IsAssignableFrom(expression.Field.ValueType)) {
-          Expression<Func<Domain, string, Key>> keyParseLambda = (d, s) => Key.Parse(d, s);
-          Expression<Func<ItemMaterializationContext, Domain>> domainExtractorLambda = imc => imc.Session.Domain;
+          Expression<Func<Domain, string, Key>> keyParseLambda = static (d, s) => Key.Parse(d, s);
+          Expression<Func<ItemMaterializationContext, Domain>> domainExtractorLambda = static imc => imc.Session.Domain;
           var result = keyParseLambda.BindParameters(
             domainExtractorLambda.BindParameters(itemMaterializationContextParameter),
             tupleExpression.MakeTupleAccess(WellKnownTypes.String, expression.Mapping.Offset));

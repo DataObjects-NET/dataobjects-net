@@ -555,7 +555,7 @@ namespace Xtensive.Orm.Linq
         var result = base.VisitMethodCall(mc);
         if (result != mc && result.NodeType == ExpressionType.Call) {
           var visitedMethodCall = (MethodCallExpression) result;
-          if (visitedMethodCall.Arguments.Any(arg => arg.IsProjection()))
+          if (visitedMethodCall.Arguments.Any(static arg => arg.IsProjection()))
             throw new InvalidOperationException(string.Format(Strings.ExMethodCallExpressionXIsNotSupported, mc.ToString(true)));
         }
         return result;
@@ -1060,8 +1060,8 @@ namespace Xtensive.Orm.Linq
       if (expression is IPersistentExpression persistentExpression) {
         return persistentExpression
           .Fields
-          .Where(field => field.GetMemberType() == MemberType.Primitive)
-          .Select(e => (Expression) e)
+          .Where(static field => field.GetMemberType() == MemberType.Primitive)
+          .Select(static e => (Expression) e)
           .ToList();
       }
 
@@ -1125,7 +1125,7 @@ namespace Xtensive.Orm.Linq
       }
       if (expression.IsNull()) {
         return keyFieldTypes
-          .Select(type => (Expression) Expression.Constant(null, type.ToNullable()))
+          .Select(static type => (Expression) Expression.Constant(null, type.ToNullable()))
           .ToArray(keyFieldTypes.Count);
       }
       if (IsConditionalOrWellknown(expression)) {
@@ -1184,8 +1184,8 @@ namespace Xtensive.Orm.Linq
 
       if (expression.IsNull())
         return keyFields
-          .Select(f => f.Type)
-          .Select(type => (Expression) Expression.Constant(null, type.ToNullable()))
+          .Select(static f => f.Type)
+          .Select(static type => (Expression) Expression.Constant(null, type.ToNullable()))
           .ToArray(keyFields.Count);
 
       var nullExpression = Expression.Constant(null, expression.Type);
@@ -1193,7 +1193,7 @@ namespace Xtensive.Orm.Linq
       var keyTupleExpression = Expression.MakeMemberAccess(expression, WellKnownMembers.Key.Value);
 
       return keyFields
-        .Select(f => f.Type)
+        .Select(static f => f.Type)
         .Select((type, index) => {
           var resultType = type.ToNullable();
           var baseType = type.StripNullable();
@@ -1256,7 +1256,7 @@ namespace Xtensive.Orm.Linq
       if (State.AllowCalculableColumnCombine && dataSource is CalculateProvider calculateProvider && isInlined==calculateProvider.IsInlined) {
         columns = calculateProvider
           .CalculatedColumns
-          .Select(cc => new CalculatedColumnDescriptor(cc.Name, cc.Type, cc.Expression))
+          .Select(static cc => new CalculatedColumnDescriptor(cc.Name, cc.Type, cc.Expression))
           .ToArray(calculateProvider.CalculatedColumns.Length + 1);
         columns[^1] = descriptor;
         dataSource = calculateProvider.Source;
@@ -1341,8 +1341,8 @@ namespace Xtensive.Orm.Linq
         IEnumerable<Expression> arguments = newExpression
           .Members
           .Select((methodInfo, index) => (methodInfo.Name, Argument: newExpression.Arguments[index]))
-          .OrderBy(a => a.Name)
-          .Select(a => a.Argument);
+          .OrderBy(static a => a.Name)
+          .Select(static a => a.Argument);
         return arguments.ToArray(newExpression.Members.Count);
       }
 
@@ -1726,7 +1726,7 @@ namespace Xtensive.Orm.Linq
       var joinedRs = joinedIndex.GetQuery().Alias(itemProjector.Context.GetNextAlias());
       Segment<int> keySegment = entityExpression.Key.Mapping;
       Pair<int>[] keyPairs = keySegment.GetItems()
-        .Select((leftIndex, rightIndex) => new Pair<int>(leftIndex, rightIndex))
+        .Select(static (leftIndex, rightIndex) => new Pair<int>(leftIndex, rightIndex))
         .ToArray();
       int offset = itemProjector.DataSource.Header.Length;
       var oldDataSource = itemProjector.DataSource;
@@ -1748,7 +1748,7 @@ namespace Xtensive.Orm.Linq
       var joinedRs = joinedIndex.GetQuery().Alias(context.GetNextAlias());
       var keySegment = entityFieldExpression.Mapping;
       var keyPairs = keySegment.GetItems()
-        .Select((leftIndex, rightIndex) => new Pair<int>(leftIndex, rightIndex))
+        .Select(static (leftIndex, rightIndex) => new Pair<int>(leftIndex, rightIndex))
         .ToArray();
       var originalItemProjector = entityFieldExpression.OuterParameter == null
         ? context.Bindings[State.Parameters[0]].ItemProjector
@@ -1827,7 +1827,7 @@ namespace Xtensive.Orm.Linq
         .Select(im => im.UnderlyingType.GetProperty(property.Name, BindingFlags.Instance | BindingFlags.Public))
         .Concat(implementors
           .Select(im => im.UnderlyingType.GetProperty($"{@interface.Name}.{property.Name}", BindingFlags.Instance | BindingFlags.NonPublic)))
-        .Where(f => f != null);
+        .Where(static f => f != null);
 
       return BuildExpression(ma, fields);
     }

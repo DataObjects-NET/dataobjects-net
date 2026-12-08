@@ -62,8 +62,8 @@ namespace Xtensive.Orm.Linq.Expressions.Visitors
       var gatherer = new ColumnGatherer(columnExtractionModes);
       gatherer.Visit(expression);
       var distinct = gatherer.DistinctValues
-        ? gatherer.columns.Select(p=>p.First).Distinct()
-        : gatherer.columns.Select(p=>p.First);
+        ? gatherer.columns.Select(static p=>p.First).Distinct()
+        : gatherer.columns.Select(static p=>p.First);
       var ordered = gatherer.OrderedValues
         ? distinct.OrderBy(i => i)
         : distinct;
@@ -89,7 +89,7 @@ namespace Xtensive.Orm.Linq.Expressions.Visitors
       AddColumns(s,
         s.Fields
           .Where(f => f.ExtendedType==ExtendedExpressionType.Field)
-          .Select(f => f.Mapping.Offset));
+          .Select(static f => f.Mapping.Offset));
       return s;
     }
 
@@ -102,10 +102,10 @@ namespace Xtensive.Orm.Linq.Expressions.Visitors
     protected override EntityExpression VisitEntityExpression(EntityExpression e)
     {
       if (TreatEntityAsKey) {
-        var keyExpression = (KeyExpression) e.Fields.First(f => f.ExtendedType==ExtendedExpressionType.Key);
+        var keyExpression = (KeyExpression) e.Fields.First(static f => f.ExtendedType==ExtendedExpressionType.Key);
         AddColumns(e, keyExpression.Mapping.GetItems());
         if (KeepTypeId)
-          AddColumns(e, e.Fields.First(f => f.Name==WellKnown.TypeIdFieldName).Mapping.GetItems());
+          AddColumns(e, e.Fields.First(static f => f.Name==WellKnown.TypeIdFieldName).Mapping.GetItems());
       }
       else {
         AddColumns(e,
@@ -114,14 +114,14 @@ namespace Xtensive.Orm.Linq.Expressions.Visitors
             .Where(static f => f.ExtendedType == ExtendedExpressionType.Field)
             .Cast<FieldExpression>()
             .Where(f => !(OmitLazyLoad && f.Field.IsLazyLoad))
-            .Select(f => f.Mapping.Offset));
+            .Select(static f => f.Mapping.Offset));
       }
       return e;
     }
 
     protected override EntityFieldExpression VisitEntityFieldExpression(EntityFieldExpression ef)
     {
-      var keyExpression = (KeyExpression) ef.Fields.First(f => f.ExtendedType==ExtendedExpressionType.Key);
+      var keyExpression = (KeyExpression) ef.Fields.First(static f => f.ExtendedType==ExtendedExpressionType.Key);
       AddColumns(ef, keyExpression.Mapping.GetItems());
       if (!TreatEntityAsKey)
         Visit(ef.Entity);
@@ -145,7 +145,7 @@ namespace Xtensive.Orm.Linq.Expressions.Visitors
       AddColumns(expression,
         expression.Fields
           .Where(fieldExpression => fieldExpression.ExtendedType==ExtendedExpressionType.Field)
-          .Select(fieldExpression => fieldExpression.Mapping.Offset));
+          .Select(static fieldExpression => fieldExpression.Mapping.Offset));
       return expression;
     }
 
