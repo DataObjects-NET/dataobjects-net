@@ -205,7 +205,7 @@ namespace Xtensive.Orm.Model
       TupleDescriptor = tupleDescriptor;
       TypeIdColumnIndex = typeIdColumnIndex;
 
-      ContainsForeignKeys = fields.Any(f => f.Parent!=null);
+      ContainsForeignKeys = fields.Any(static f => f.Parent!=null);
 
       if (Columns.Where((c, i) => i!=TypeIdColumnIndex).Count()==1)
         singleColumnType = Columns.Where((c, i) => i!=TypeIdColumnIndex).First().ValueType;

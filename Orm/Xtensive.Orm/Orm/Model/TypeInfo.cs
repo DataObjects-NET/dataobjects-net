@@ -621,11 +621,11 @@ namespace Xtensive.Orm.Model
     private IEnumerable<FieldInfo> InnerGetVersionFields()
     {
       var fields = Fields
-        .Where(field => field.IsPrimitive && (field.AutoVersion || field.ManualVersion))
+        .Where(static field => field.IsPrimitive && (field.AutoVersion || field.ManualVersion))
         .ToList();
       return fields.Count > 0
         ? fields
-        : Fields.Where(f => f.IsPrimitive
+        : Fields.Where(static f => f.IsPrimitive
           && !f.IsSystem
           && !f.IsPrimaryKey
           && !f.IsLazyLoad
@@ -643,8 +643,8 @@ namespace Xtensive.Orm.Model
     {
       if (versionColumns == null) {
         var result = InnerGetVersionFields()
-          .SelectMany(f => f.Columns)
-          .OrderBy(c => c.Field.MappingInfo.Offset)
+          .SelectMany(static f => f.Columns)
+          .OrderBy(static c => c.Field.MappingInfo.Offset)
           .ToList();
         if (!IsLocked) {
           return result;
@@ -686,7 +686,7 @@ namespace Xtensive.Orm.Model
           versionFields = InnerGetVersionFields().ToList();
         }
         HasVersionFields = versionFields.Count > 0;
-        HasExplicitVersionFields = versionFields.Any(f => f.ManualVersion || f.AutoVersion);
+        HasExplicitVersionFields = versionFields.Any(static f => f.ManualVersion || f.AutoVersion);
       }
 
       if (IsInterface) {
@@ -700,14 +700,14 @@ namespace Xtensive.Orm.Model
         }
       }
 
-      HasValidators = Validators.Count > 0 || fields.Any(f => f.HasValidators);
+      HasValidators = Validators.Count > 0 || fields.Any(static f => f.HasValidators);
 
       // Selecting master parts from paired associations & single associations
       var associations = model.Associations.Find(this)
         .Where(a => a.IsMaster)
         .ToList();
 
-      typeIdField = Fields.FirstOrDefault(f => f.IsTypeId && f.IsSystem);
+      typeIdField = Fields.FirstOrDefault(static f => f.IsTypeId && f.IsSystem);
 
       BuildTuplePrototype();
       BuildVersionExtractor();
@@ -759,7 +759,7 @@ namespace Xtensive.Orm.Model
           (a.OnTargetRemove == OnRemoveAction.Cascade && a.TargetType.UnderlyingType.IsAssignableFrom(UnderlyingType)));
       sequence.AddRange(b);
 
-      var sortedRemovalSequence = sequence.Where(a => a.Ancestors.Count > 0).ToList();
+      var sortedRemovalSequence = sequence.Where(static a => a.Ancestors.Count > 0).ToList();
       if (sortedRemovalSequence.Count == 0) {
         removalSequence = sequence.AsReadOnly();
       }
@@ -768,7 +768,7 @@ namespace Xtensive.Orm.Model
         if (sortedRemovalSequence.Capacity < sequenceSize) {
           sortedRemovalSequence.Capacity = sequenceSize;
         }
-        sortedRemovalSequence.AddRange(sequence.Where(a => a.Ancestors.Count == 0));
+        sortedRemovalSequence.AddRange(sequence.Where(static a => a.Ancestors.Count == 0));
         removalSequence = sortedRemovalSequence.AsReadOnly();
       }
     }
@@ -829,11 +829,11 @@ namespace Xtensive.Orm.Model
 
     private void CreateTupleDescriptor()
     {
-      var orderedColumns = columns.OrderBy(c => c.Field.MappingInfo.Offset).ToList(columns.Count);
+      var orderedColumns = columns.OrderBy(static c => c.Field.MappingInfo.Offset).ToList(columns.Count);
       columns.Clear();                    // To prevent event handler leak
       columns.AddRange(orderedColumns);
       TupleDescriptor = TupleDescriptor.Create(
-        Columns.Select(c => c.ValueType).ToArray(Columns.Count));
+        Columns.Select(static c => c.ValueType).ToArray(Columns.Count));
     }
 
     private void BuildTuplePrototype()
@@ -845,7 +845,7 @@ namespace Xtensive.Orm.Model
         nullabilityMap[i++] = column.IsNullable;
 
       // fixing reference fields that are marked as not nullable
-      foreach (var field in Fields.Where(f => f.IsEntity && !f.IsPrimaryKey && f.IsNullable == false)) {
+      foreach (var field in Fields.Where(static f => f.IsEntity && !f.IsPrimaryKey && f.IsNullable == false)) {
         var segment = field.MappingInfo;
         for (int j = segment.Offset; j < segment.EndOffset; j++) {
           nullabilityMap[j] = true;
@@ -897,8 +897,8 @@ namespace Xtensive.Orm.Model
         VersionExtractor = null;
         return;
       }
-      var types = versionColumns.Select(c => c.ValueType).ToArray(versionColumnsCount);
-      var map = versionColumns.Select(c => c.Field.MappingInfo.Offset).ToArray(versionColumnsCount);
+      var types = versionColumns.Select(static c => c.ValueType).ToArray(versionColumnsCount);
+      var map = versionColumns.Select(static c => c.Field.MappingInfo.Offset).ToArray(versionColumnsCount);
       var versionTupleDescriptor = TupleDescriptor.Create(types);
       VersionExtractor = new MapTransform(true, versionTupleDescriptor, map);
     }
@@ -906,10 +906,10 @@ namespace Xtensive.Orm.Model
     private IDictionary<Pair<FieldInfo>, FieldInfo> BuildStructureFieldMapping()
     {
       var result = new Dictionary<Pair<FieldInfo>, FieldInfo>();
-      var structureFields = Fields.Where(f => f.IsStructure && f.Parent == null);
+      var structureFields = Fields.Where(static f => f.IsStructure && f.Parent == null);
       foreach (var structureField in structureFields) {
         var structureTypeInfo = Model.Types[structureField.ValueType];
-        foreach (var pair in structureTypeInfo.Fields.Zip(structureField.Fields, (first, second) => (first, second)))
+        foreach (var pair in structureTypeInfo.Fields.Zip(structureField.Fields, static (first, second) => (first, second)))
           result.Add(new Pair<FieldInfo>(structureField, pair.first), pair.second);
       }
       return new ReadOnlyDictionary<Pair<FieldInfo>, FieldInfo>(result);

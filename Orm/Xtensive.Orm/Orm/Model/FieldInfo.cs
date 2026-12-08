@@ -643,7 +643,7 @@ namespace Xtensive.Orm.Model
         result.Add(Column);
       else
         if (!IsPrimitive)
-        foreach (var item in Fields.Where(f => f.Column != null).Select(f => f.Column))
+        foreach (var item in Fields.Where(static f => f.Column != null).Select(static f => f.Column))
           result.Add(item);
     }
 
@@ -658,7 +658,7 @@ namespace Xtensive.Orm.Model
       columns?.Clear();           // To prevent event handler leak
       columns = null;
 
-      HasImmediateValidators = validators.Count > 0 && validators.Any(v => v.IsImmediate);
+      HasImmediateValidators = validators.Count > 0 && validators.Any(static v => v.IsImmediate);
 
       CreateMappingInfo();
     }
@@ -697,7 +697,7 @@ namespace Xtensive.Orm.Model
       }
       else if (Fields.Count > 0) {
         mappingInfo = new Segment<int>(
-          Fields[0].mappingInfo.Offset, Fields.Sum(f => f.IsPrimitive ? f.mappingInfo.Length : 0));
+          Fields[0].mappingInfo.Offset, Fields.Sum(static f => f.IsPrimitive ? f.mappingInfo.Length : 0));
       }
 
       if (IsEntity || IsStructure) {
