@@ -42,10 +42,10 @@ namespace Xtensive.Modelling.Comparison.Hints
       return string.Format(
         "Update '{0}' set ({1}) where ({2})",
         SourceTablePath,
-        string.Join(", ", UpdateParameter.Select(pair =>
+        string.Join(", ", UpdateParameter.Select(static pair =>
           $"{pair.First}={pair.Second ?? "Default"}")
           .ToArray()),
-        string.Join(" and ", Identities.Select(pair => pair.ToString()).ToArray()));
+        string.Join(" and ", Identities.Select(static pair => pair.ToString()).ToArray()));
     }
 
 

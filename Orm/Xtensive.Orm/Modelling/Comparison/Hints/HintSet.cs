@@ -24,7 +24,7 @@ namespace Xtensive.Modelling.Comparison.Hints
     IHintSet
   {
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private static Lazy<HintSet> cachedEmpty = new Lazy<HintSet>(() => {
+    private static Lazy<HintSet> cachedEmpty = new Lazy<HintSet>(static () => {
       var hs = new HintSet();
       hs.Lock(true);
       return hs;
@@ -193,7 +193,7 @@ namespace Xtensive.Modelling.Comparison.Hints
     public override string ToString()
     {
       return string.Join(Environment.NewLine,
-        list.Select(hint => hint.ToString()).ToArray());
+        list.Select(static hint => hint.ToString()).ToArray());
     }
 
 
