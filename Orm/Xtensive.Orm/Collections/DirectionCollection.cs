@@ -24,10 +24,10 @@ namespace Xtensive.Collections
   {
     private static readonly Biconverter<Direction, bool> DirectionToBoolBiconverter = 
       new Biconverter<Direction, bool>(
-        value => value == Direction.None
+        static value => value == Direction.None
           ? throw Exceptions.InvalidArgument(value, nameof(value))
           : value == Direction.Positive,
-        value => value ? Direction.Positive : Direction.Negative);
+        static value => value ? Direction.Positive : Direction.Negative);
 
     /// <inheritdoc/>
     public override void Add(T key)

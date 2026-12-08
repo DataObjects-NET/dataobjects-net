@@ -77,7 +77,7 @@ namespace Xtensive.Core
             _this.second = null;
             d2.DisposeSafely();
           }, this);
-          ea.Execute(e => { throw e; }, ex);
+          ea.Execute(static e => { throw e; }, ex);
           ea.Complete();
         }
       }

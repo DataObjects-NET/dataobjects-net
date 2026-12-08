@@ -109,7 +109,7 @@ namespace Xtensive.Core
 
         using (var aggregator = new ExceptionAggregator()) {
           for (var i = list.Count - 1; i >= 0; i--) {
-            aggregator.Execute(d => d.Dispose(), list[i]);
+            aggregator.Execute(static d => d.Dispose(), list[i]);
           }
 
           aggregator.Complete();
@@ -132,10 +132,10 @@ namespace Xtensive.Core
           for (var i = list.Count - 1; i >= 0; i--) {
             var disposable = list[i];
             if (disposable is IAsyncDisposable asyncDisposable) {
-              await aggregator.ExecuteAsync(d => d.DisposeAsync(), asyncDisposable).ConfigureAwait(false);
+              await aggregator.ExecuteAsync(static d => d.DisposeAsync(), asyncDisposable).ConfigureAwait(false);
             }
             else {
-              aggregator.Execute(d => d.Dispose(), disposable);
+              aggregator.Execute(static d => d.Dispose(), disposable);
             }
           }
 

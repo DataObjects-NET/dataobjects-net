@@ -32,7 +32,7 @@ namespace Xtensive.Collections.Graphs
     /// </summary>
     public IEnumerable<TEdge> Edges
     {
-      get { return Nodes.SelectMany(node => node.OutgoingEdges.Cast<TEdge>()); }
+      get { return Nodes.SelectMany(static node => node.OutgoingEdges.Cast<TEdge>()); }
     }
 
     /// <summary>
