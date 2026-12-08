@@ -31,7 +31,7 @@ namespace Xtensive.Linq.SerializableExpressions.Internals
       else
         serializableName += method.GetGenericMethodDefinition() + Environment.NewLine +
                             string.Join(Environment.NewLine,
-                                        method.GetGenericArguments().Select(ty => ty.ToSerializableForm()).ToArray());
+                                        method.GetGenericArguments().Select(static ty => ty.ToSerializableForm()).ToArray());
       return serializableName;
     }
 
