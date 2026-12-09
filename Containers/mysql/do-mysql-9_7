@@ -1,4 +1,4 @@
-FROM mysql:9.7.0
+FROM mysql:9.7.4
 
 RUN echo "[mysqld]" >> /etc/mysql/conf.d/mysqld-options.cnf
 RUN echo "collation-server = utf8mb4_unicode_ci" >> /etc/mysql/conf.d/mysqld-options.cnf
