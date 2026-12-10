@@ -60,7 +60,7 @@ namespace Xtensive.Orm
     {
       token.ThrowIfCancellationRequested();
       if (!skipPersist) {
-        await PersistAsync(PersistReason.Other, token).ConfigureAwait(false);
+        await PersistAsync(PersistReason.Query, token).ConfigureAwait(false);
       }
 
       token.ThrowIfCancellationRequested();

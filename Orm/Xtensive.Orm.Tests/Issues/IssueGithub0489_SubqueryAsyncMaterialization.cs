@@ -2,8 +2,10 @@
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using Xtensive.Orm.Configuration;
@@ -74,6 +76,16 @@ namespace Xtensive.Orm.Tests.Issues
         base.Persist(registry, allowPartialExecution);
       }
 
+      // Runs before each asynchronous query-task execution, to fail it or cancel it.
+      public System.Action<CancellationToken> BeforeAsyncQueryTasks { get; set; }
+
+      public override Task ExecuteQueryTasksAsync(IEnumerable<QueryTask> queryTasks, bool allowPartialExecution,
+        CancellationToken token)
+      {
+        BeforeAsyncQueryTasks?.Invoke(token);
+        return base.ExecuteQueryTasksAsync(queryTasks, allowPartialExecution, token);
+      }
+
       public SyncCallCountingHandler(SessionHandler chainedHandler)
         : base(chainedHandler)
       {
@@ -120,8 +132,8 @@ namespace Xtensive.Orm.Tests.Issues
 
         AssertNoSyncCalls(handler);
         Assert.That(result.Count, Is.EqualTo(OwnerCount));
-        Assert.That(result[0].ItemNames.OrderBy(n => n), Is.EqualTo(new[] { "Item 00-1", "Item 00-2" }));
-        Assert.That(result.All(r => r.ItemNames.Count() == 2), Is.True);
+        Assert.That(result[0].ItemNames.AsEnumerable().OrderBy(n => n), Is.EqualTo(new[] { "Item 00-1", "Item 00-2" }));
+        Assert.That(result.All(r => r.ItemNames.AsEnumerable().Count() == 2), Is.True);
         AssertNoSyncCalls(handler);
       }
     }
@@ -140,7 +152,7 @@ namespace Xtensive.Orm.Tests.Issues
 
         AssertNoSyncCalls(handler);
         Assert.That(result.Count, Is.EqualTo(OwnerCount));
-        Assert.That(result.All(r => r.ItemNames.Count() == 2), Is.True);
+        Assert.That(result.All(r => r.ItemNames.AsEnumerable().Count() == 2), Is.True);
         AssertNoSyncCalls(handler);
       }
     }
@@ -171,10 +183,10 @@ namespace Xtensive.Orm.Tests.Issues
 
         AssertNoSyncCalls(handler);
         Assert.That(result.Count, Is.EqualTo(OwnerCount));
-        var firstItems = result[0].Items.OrderBy(i => i.Name).ToList();
+        var firstItems = result[0].Items.AsEnumerable().OrderBy(i => i.Name).ToList();
         Assert.That(firstItems.Select(i => i.Name), Is.EqualTo(new[] { "Item 00-1", "Item 00-2" }));
-        Assert.That(firstItems[0].SiblingNames.OrderBy(n => n), Is.EqualTo(new[] { "Item 00-1", "Item 00-2" }));
-        Assert.That(result.All(r => r.Items.Count() == 2 && r.Items.All(i => i.SiblingNames.Count() == 2)), Is.True);
+        Assert.That(firstItems[0].SiblingNames.AsEnumerable().OrderBy(n => n), Is.EqualTo(new[] { "Item 00-1", "Item 00-2" }));
+        Assert.That(result.All(r => r.Items.AsEnumerable().Count() == 2 && r.Items.AsEnumerable().All(i => i.SiblingNames.AsEnumerable().Count() == 2)), Is.True);
         AssertNoSyncCalls(handler);
       }
     }
@@ -205,11 +217,132 @@ namespace Xtensive.Orm.Tests.Issues
       }
     }
 
+    [Test]
+    public async Task PendingChangesArePersistedAsynchronouslyBeforeSubqueriesAsync()
+    {
+      await using var session = await Domain.OpenSessionAsync();
+      await using var tx = await session.OpenTransactionAsync();
+      var owner = (await session.Query.All<Owner>().Where(o => o.Name == "Owner 00").ExecuteAsync()).Single();
+      var handler = InstallCountingHandler(session, out var restore);
+      using (restore) {
+        _ = new Item(session) { Name = "Item 00-3", Owner = owner };
+
+        var result = await session.Query.All<Owner>()
+          .OrderBy(o => o.Name)
+          .Select(o => new {
+            o.Name,
+            ItemNames = session.Query.All<Item>().Where(i => i.Owner == o).Select(i => i.Name)
+          })
+          .ToListAsync();
+
+        AssertNoSyncCalls(handler);
+        Assert.That(result[0].ItemNames.AsEnumerable().OrderBy(n => n),
+          Is.EqualTo(new[] { "Item 00-1", "Item 00-2", "Item 00-3" }));
+        AssertNoSyncCalls(handler);
+      }
+    }
+
+    [Test]
+    public async Task ChangesMadeWhileEnumeratingArePersistedAsynchronouslyBeforeSubqueriesAsync()
+    {
+      await using var session = await Domain.OpenSessionAsync();
+      await using var tx = await session.OpenTransactionAsync();
+      var owner = (await session.Query.All<Owner>().Where(o => o.Name == "Owner 00").ExecuteAsync()).Single();
+      var handler = InstallCountingHandler(session, out var restore);
+      using (restore) {
+        var query = session.Query.All<Owner>()
+          .OrderBy(o => o.Name)
+          .Select(o => new {
+            o.Name,
+            ItemNames = session.Query.All<Item>().Where(i => i.Owner == o).Select(i => i.Name)
+          });
+
+        IEnumerable<string> firstItemNames = null;
+        await foreach (var row in query.AsAsyncEnumerable()) {
+          // Saved when the subqueries are executed on dispose, before they run.
+          _ = new Item(session) { Name = "Item 00-3", Owner = owner };
+          firstItemNames = row.ItemNames;
+          break;
+        }
+
+        AssertNoSyncCalls(handler);
+        Assert.That(firstItemNames.OrderBy(n => n), Is.EqualTo(new[] { "Item 00-1", "Item 00-2", "Item 00-3" }));
+        AssertNoSyncCalls(handler);
+      }
+    }
+
+    [Test]
+    public async Task CancellingQueryCancelsSubqueriesAsync()
+    {
+      await using var session = await Domain.OpenSessionAsync();
+      await using var tx = await session.OpenTransactionAsync();
+      var handler = InstallCountingHandler(session, out var restore);
+      using (restore)
+      using (var cancellation = new CancellationTokenSource()) {
+        // Cancel when the subqueries are executed: only the query's token makes this throw.
+        handler.BeforeAsyncQueryTasks = token => {
+          cancellation.Cancel();
+          token.ThrowIfCancellationRequested();
+        };
+
+        var exception = await CatchAsync<OperationCanceledException>(
+          () => session.Query.All<Owner>()
+            .OrderBy(o => o.Name)
+            .Select(o => new {
+              o.Name,
+              ItemNames = session.Query.All<Item>().Where(i => i.Owner == o).Select(i => i.Name)
+            })
+            .ToListAsync(cancellation.Token));
+
+        Assert.That(exception, Is.Not.Null, "The subqueries did not observe the query's cancellation token.");
+      }
+    }
+
+    [Test]
+    public async Task FailedSubqueriesAfterStoppingEarlyStillDisposeReaderAsync()
+    {
+      await using var session = await Domain.OpenSessionAsync();
+      await using var tx = await session.OpenTransactionAsync();
+      var handler = InstallCountingHandler(session, out var restore);
+      using (restore) {
+        handler.BeforeAsyncQueryTasks = _ => throw new InvalidOperationException("Subqueries failed.");
+        var query = session.Query.All<Owner>()
+          .OrderBy(o => o.Name)
+          .Select(o => new {
+            o.Name,
+            ItemNames = session.Query.All<Item>().Where(i => i.Owner == o).Select(i => i.Name)
+          });
+
+        var exception = await CatchAsync<InvalidOperationException>(async () => {
+          await foreach (var row in query.AsAsyncEnumerable()) {
+            break;
+          }
+        });
+
+        Assert.That(exception?.Message, Is.EqualTo("Subqueries failed."));
+
+        handler.BeforeAsyncQueryTasks = null;
+        Assert.That((await session.Query.All<Owner>().ExecuteAsync()).Count(), Is.EqualTo(OwnerCount));
+      }
+    }
+
     private static SyncCallCountingHandler InstallCountingHandler(Session session, out System.IDisposable restore)
     {
       var handler = new SyncCallCountingHandler(session.Handler);
       restore = session.Services.Get<DirectSessionAccessor>().ChangeSessionHandler(handler);
       return handler;
+    }
+
+    private static async Task<TException> CatchAsync<TException>(System.Func<Task> action)
+      where TException : System.Exception
+    {
+      try {
+        await action();
+      }
+      catch (TException exception) {
+        return exception;
+      }
+      return null;
     }
 
     private static void AssertNoSyncCalls(SyncCallCountingHandler handler)
