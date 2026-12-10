@@ -110,7 +110,6 @@ namespace Xtensive.Sql.Drivers.PostgreSql
         case "57014": {
           // operation timeout due to statement_timeout setting of postgres (global or per session)
           if (serverSideException.Message.Contains("statement timeout")) {
-            throw new Exception("AAAAA!!!!!!");
             return SqlExceptionType.OperationTimeout;
           }
           return SqlExceptionType.Unknown;
