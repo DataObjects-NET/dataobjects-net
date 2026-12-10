@@ -145,6 +145,40 @@ namespace Xtensive.Orm.Tests.Issues
       }
     }
 
+    // Known limitation: SubQuery.MaterializeSelf reads the loaded results of a first-level subquery through a
+    // synchronous MaterializingReader with its own queue, so subqueries nested inside it are still executed
+    // synchronously. Making them async needs an async MaterializeSelf.
+    [Test]
+    [Explicit("Nested subqueries are still executed synchronously.")]
+    public async Task NestedSubqueryInProjectionRunsAsynchronouslyAsync()
+    {
+      await using var session = await Domain.OpenSessionAsync();
+      await using var tx = await session.OpenTransactionAsync();
+      var handler = InstallCountingHandler(session, out var restore);
+      using (restore) {
+        var result = await session.Query.All<Owner>()
+          .OrderBy(o => o.Name)
+          .Select(o => new {
+            o.Name,
+            Items = session.Query.All<Item>()
+              .Where(i => i.Owner == o)
+              .Select(i => new {
+                i.Name,
+                SiblingNames = session.Query.All<Item>().Where(s => s.Owner == i.Owner).Select(s => s.Name)
+              })
+          })
+          .ToListAsync();
+
+        AssertNoSyncCalls(handler);
+        Assert.That(result.Count, Is.EqualTo(OwnerCount));
+        var firstItems = result[0].Items.OrderBy(i => i.Name).ToList();
+        Assert.That(firstItems.Select(i => i.Name), Is.EqualTo(new[] { "Item 00-1", "Item 00-2" }));
+        Assert.That(firstItems[0].SiblingNames.OrderBy(n => n), Is.EqualTo(new[] { "Item 00-1", "Item 00-2" }));
+        Assert.That(result.All(r => r.Items.Count() == 2 && r.Items.All(i => i.SiblingNames.Count() == 2)), Is.True);
+        AssertNoSyncCalls(handler);
+      }
+    }
+
     [Test]
     public async Task StoppingAsyncEnumerationEarlyRunsSubqueriesAsynchronouslyAsync()
     {

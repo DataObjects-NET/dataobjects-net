@@ -72,15 +72,11 @@ namespace Xtensive.Orm.Linq.Materialization
         }
       }
 
-      if (materializationQueue != null) {
-        while (materializationQueue.Count > 0) {
-          await ExecutePendingSubqueriesAsync().ConfigureAwait(false);
-          // Results are loaded now, so materializing reads them from memory. Materializing can queue
-          // more subqueries, which the next pass executes.
-          var count = materializationQueue.Count;
-          for (var i = 0; i < count; i++) {
-            materializationQueue.Dequeue().Invoke();
-          }
+      if (materializationQueue != null && materializationQueue.Count > 0) {
+        await ExecutePendingSubqueriesAsync().ConfigureAwait(false);
+        // Results are loaded now, so materializing reads them from memory.
+        while (materializationQueue.TryDequeue(out var materializeSelf)) {
+          materializeSelf.Invoke();
         }
       }
       return false;
