@@ -5,6 +5,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Xtensive.Core;
 using Xtensive.Orm.Rse;
@@ -72,8 +73,14 @@ namespace Xtensive.Orm.Linq.Materialization
       }
 
       if (materializationQueue != null) {
-        while (materializationQueue.TryDequeue(out var materializeSelf)) {
-          materializeSelf.Invoke();
+        while (materializationQueue.Count > 0) {
+          await ExecutePendingSubqueriesAsync().ConfigureAwait(false);
+          // Results are loaded now, so materializing reads them from memory. Materializing can queue
+          // more subqueries, which the next pass executes.
+          var count = materializationQueue.Count;
+          for (var i = 0; i < count; i++) {
+            materializationQueue.Dequeue().Invoke();
+          }
         }
       }
       return false;
@@ -81,7 +88,20 @@ namespace Xtensive.Orm.Linq.Materialization
 
     public void Dispose() => recordSetReader.Dispose();
 
-    public ValueTask DisposeAsync() => recordSetReader.DisposeAsync();
+    public async ValueTask DisposeAsync()
+    {
+      // Stopping early (First, a break in await foreach) leaves subqueries in the queue, and disposing
+      // the enumeration scope materializes them. Execute them asynchronously first, so that is done in memory.
+      if (materializationQueue != null && materializationQueue.Count > 0) {
+        await ExecutePendingSubqueriesAsync().ConfigureAwait(false);
+      }
+      await recordSetReader.DisposeAsync().ConfigureAwait(false);
+    }
+
+    // Subqueries in a projection are registered as user-defined delayed queries. Materializing the first
+    // one otherwise executes them all with the synchronous Session.ExecuteUserDefinedDelayedQueries.
+    private Task<bool> ExecutePendingSubqueriesAsync() =>
+      context.Session.ExecuteUserDefinedDelayedQueriesAsync(false, CancellationToken.None);
 
     internal MaterializingReader(RecordSetReader recordSetReader, MaterializationContext context,
       ParameterContext parameterContext, IItemMaterializer<TItem> itemMaterializer)
