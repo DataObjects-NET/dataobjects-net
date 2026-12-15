@@ -234,6 +234,24 @@ namespace Xtensive.Orm.Tests.Configuration
       Assert.That(configuration.FullTextChangeTrackingMode, Is.EqualTo(FullTextChangeTrackingMode.Default));
     }
 
+    [Test]
+    public void TagLocationTest()
+    {
+      var configuration = LoadDomainConfiguration("AppConfigTest", "TagLocationDefault");
+      Assert.That(configuration.TagsLocation, Is.EqualTo(TagsLocation.Default));
+
+      configuration = LoadDomainConfiguration("AppConfigTest", "TagLocationBefore");
+      Assert.That(configuration.TagsLocation, Is.EqualTo(TagsLocation.BeforeStatement));
+
+      configuration = LoadDomainConfiguration("AppConfigTest", "TagLocationWithin");
+      Assert.That(configuration.TagsLocation, Is.EqualTo(TagsLocation.WithinStatement));
+
+      configuration = LoadDomainConfiguration("AppConfigTest", "TagLocationAfter");
+      Assert.That(configuration.TagsLocation, Is.EqualTo(TagsLocation.AfterStatement));
+
+      configuration = LoadDomainConfiguration("AppConfigTest", "TagLocationNowhere");
+      Assert.That(configuration.TagsLocation, Is.EqualTo(TagsLocation.Nowhere));
+    }
 
     private void ValidateConnectionString(string expected, ConnectionInfo actual)
     {
