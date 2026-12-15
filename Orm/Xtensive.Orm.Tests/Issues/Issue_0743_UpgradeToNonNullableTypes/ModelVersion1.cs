@@ -15,7 +15,7 @@ namespace Xtensive.Orm.Tests.Issues.Issue_0743_UpgradeToNonNullableTypes.Model.V
     [Key, Field]
     public long Id { get; private set; }
 
-    [Field]
+    [Field(Length = 256)]
     public string Name { get; set; }
 
     [Field]
