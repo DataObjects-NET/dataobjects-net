@@ -1,5 +1,5 @@
 name: 🛠🐘 PostgreSQL 10+ tests
-run-name: Run database tests on PostgreSQL on dispatch. Run No ${{ github.run_number }}.
+run-name: Run database tests on PostgreSQL 10+ on dispatch. Run No ${{ github.run_number }}.
 on:
   workflow_dispatch:
     inputs:
@@ -13,24 +13,26 @@ on:
         type: boolean
         default: false
         required: true
-      # EOL - moved to addtional versions
-      #pgsql100:
-      #  description: 'PostgreSQL 10'
-      #  type: boolean
-      #  default: false
-      #  required: true
-      # EOL - moved to addtional versions
-      #pgsql110:
-      #  description: 'PostgreSQL 11'
-      #  type: boolean
-      #  default: false
-      #  required: true
-      # EOL - moved to addtional versions
-      #pgsql120:
-      #  description: 'PostgreSQL 12'
-      #  type: boolean
-      #  default: false
-      #  required: true
+      publish_raw_results:
+        description: 'Publish raw results'
+        type: boolean
+        default: false
+        required: true
+      pgsql100:
+        description: 'PostgreSQL 10'
+        type: boolean
+        default: false
+        required: true
+      pgsql110:
+        description: 'PostgreSQL 11'
+        type: boolean
+        default: false
+        required: true
+      pgsql120:
+        description: 'PostgreSQL 12'
+        type: boolean
+        default: false
+        required: true
       pgsql130:
         description: 'PostgreSQL 13'
         type: boolean
@@ -66,11 +68,6 @@ on:
       #  type: boolean
       #  default: false
       #  required: true
-      additional_versions:
-        description: 'Additional versions (separated by ;)'
-        required: false
-        default: 'pgsql100;pgsql110;pgsql120'
-        type: string
       
 
 # new commits with the same key will cancel previously run workflows
@@ -86,7 +83,7 @@ permissions:
 jobs:
   test_on_pgsql100:
     name: Tests on PostgreSQL 10
-    if: ${{ contains(inputs.additional_versions, 'pgsql100') }}
+    if: ${{ inputs.pgsql100 }}
     strategy:
       matrix:
         net: [ 'net6.0', 'net7.0', 'net8.0' ]
@@ -102,11 +99,11 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql110:
     name: Tests on PostgreSQL 11
-    if: ${{ contains(inputs.additional_versions, 'pgsql110') }}
+    if: ${{ inputs.pgsql110 }}
     strategy:
       matrix:
         net: [ 'net6.0', 'net7.0', 'net8.0' ]
@@ -122,11 +119,11 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql120:
     name: Tests on PostgreSQL 12
-    if: ${{ contains(inputs.additional_versions, 'pgsql120') }}
+    if: ${{ inputs.pgsql120 }}
     strategy:
       matrix:
         net: [ 'net6.0', 'net7.0', 'net8.0' ]
@@ -142,7 +139,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql130:
     name: Tests on PostgreSQL 13
@@ -163,7 +160,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql140:
     name: Tests on PostgreSQL 14
@@ -183,7 +180,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql150:
     name: Tests on PostgreSQL 15
@@ -203,7 +200,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql160:
     name: Tests on PostgreSQL 16
@@ -223,7 +220,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql170:
     name: Tests on PostgreSQL 17
@@ -243,7 +240,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql180:
     name: Tests on PostgreSQL 18
@@ -263,7 +260,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   #test_on_pgsql190:
   #  name: Tests on PostgreSQL 19
