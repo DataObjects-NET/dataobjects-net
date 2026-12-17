@@ -5,11 +5,6 @@ on:
     tags:
       - '7.2.*'
 
-# new commits with the same key will cancel previously run workflows
-#concurrency:
-#    group: ${{ github.workflow }}-${{ github.ref }}
-#    cancel-in-progress: true
-
 permissions:
   contents: write
 
@@ -144,12 +139,18 @@ jobs:
           sed 's/^/- /' ${{ env.CHANGELOG_PATH }} > _Build/tmp/releasenotes.txt
 
       - name: Create release draft
-        uses: actions/create-release@v1.1.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.ref_name }}
-          release_name: v${{ github.ref_name }}
-          body_path: _Build/tmp/releasenotes.txt
-          draft: true
-          prerelease: ${{ env.IS_PRERELEASE == 'true' }}
+        run: |
+          if [ "${{ env.IS_PRERELEASE }}" = "true" ]; then
+            gh release create "${{ github.ref_name }}" \
+              --draft \
+              --title "v${{ github.ref_name }}" \
+              --notes-file _Build/tmp/releasenotes.txt \
+              --prerelease
+          else
+            gh release create "${{ github.ref_name }}" \
+              --draft \
+              --title "v${{ github.ref_name }}" \
+              --notes-file _Build/tmp/releasenotes.txt
+          fi
