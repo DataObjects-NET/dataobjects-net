@@ -35,6 +35,9 @@ jobs:
         run: |
           echo 'FILE_SEARCH_PATTERN="$TAG_PATTERN.txt"' >> ${GITHUB_ENV}
 
+      # Final release changelogs have '-Z_Final.txt', traditionally it is done for ordering purposes,
+      # so final release appears after any pre-releases.
+      # Pre-release versions' changelog files have the same name as their tags.
       - name: Prepare file search pattern (if final)
         if: ${{ env.IS_PRERELEASE == 'false' }}
         run: |
@@ -45,7 +48,7 @@ jobs:
         timeout-minutes: 1
         uses: actions/checkout@v4
 
-      # ensure release file exists, if not then something went wrong and it sources are not release ready and we abort
+      # Prepare changelog file path ensure release file exists, if not then something went wrong and it sources are not release ready and we abort
       - name: Prepare changelog path
         if: ${{ success() }}
         run: |
