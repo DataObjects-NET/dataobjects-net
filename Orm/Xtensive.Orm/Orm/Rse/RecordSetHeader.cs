@@ -268,7 +268,7 @@ namespace Xtensive.Orm.Rse
       var indexInfoColumns = indexInfo.Columns;
       var indexInfoKeyColumns = indexInfo.KeyColumns;
 
-      var resultFieldTypes = indexInfoColumns.Select(columnInfo => columnInfo.ValueType).ToArray(indexInfoColumns.Count);
+      var resultFieldTypes = indexInfoColumns.Select(static columnInfo => columnInfo.ValueType).ToArray(indexInfoColumns.Count);
       var resultTupleDescriptor = TupleDescriptor.Create(resultFieldTypes);
 
       var keyOrderEnumerable = indexInfoKeyColumns.Select(static (p, i) => new KeyValuePair<int, Direction>(i, p.Value));
@@ -313,7 +313,7 @@ namespace Xtensive.Orm.Rse
     /// <inheritdoc/>
     public override string ToString()
     {
-      return Columns.Select(c => c.ToString()).ToCommaDelimitedString();
+      return Columns.Select(static c => c.ToString()).ToCommaDelimitedString();
     }
 
 

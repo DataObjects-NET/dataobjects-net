@@ -123,14 +123,14 @@ namespace Xtensive.Linq
     static ExpressionExtensions()
     {
       var tupleGenericAccessor = WellKnownOrmTypes.Tuple.GetMethods()
-        .Single(mi => mi.Name == nameof(Tuple.GetValueOrDefault) && mi.IsGenericMethod);
+        .Single(static mi => mi.Name == nameof(Tuple.GetValueOrDefault) && mi.IsGenericMethod);
       TupleValueAccessorFactory = type => tupleGenericAccessor.CachedMakeGenericMethod(type);
 
       var genericReadOnlySpan = typeof(ReadOnlySpan<>);
       var genericSpan = typeof(Span<>);
 
       var filteredByNameItems = MemoryExtensionsType.GetMethods(BindingFlags.Public | BindingFlags.Static)
-        .Where(m => m.Name.Equals(nameof(System.MemoryExtensions.Contains), StringComparison.OrdinalIgnoreCase));
+        .Where(static m => m.Name.Equals(nameof(System.MemoryExtensions.Contains), StringComparison.OrdinalIgnoreCase));
 
       var candiates = new List<int>();
 

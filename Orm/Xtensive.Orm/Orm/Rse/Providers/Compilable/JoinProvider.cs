@@ -43,7 +43,7 @@ namespace Xtensive.Orm.Rse.Providers
     {
       return string.Format(ToStringFormat,
         JoinType,
-        EqualColumns.Select(p => p.First.Name + " == " + p.Second.Name).ToCommaDelimitedString());
+        EqualColumns.Select(static p => p.First.Name + " == " + p.Second.Name).ToCommaDelimitedString());
     }
 
     /// <inheritdoc/>

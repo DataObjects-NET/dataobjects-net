@@ -937,8 +937,8 @@ namespace Xtensive.Orm
 
       var itemColumnOffsets = association.AuxiliaryType == null
         ? association.UnderlyingIndex.ValueColumns
-            .Where(ci => ci.IsPrimaryKey)
-            .Select(ci => ci.Field.MappingInfo.Offset)
+            .Where(static ci => ci.IsPrimaryKey)
+            .Select(static ci => ci.Field.MappingInfo.Offset)
             .ToList()
         : Enumerable.Range(0, targetDescriptor.Count).ToList();
 
@@ -949,8 +949,8 @@ namespace Xtensive.Orm
       var keyDescriptor = TupleDescriptor.Create(keyFieldTypes);
 
       var map = Enumerable.Range(0, ownerDescriptor.Count)
-        .Select(i => new Pair<int, int>(0, i))
-        .Concat(itemColumnOffsets.Select(i => new Pair<int, int>(1, i)))
+        .Select(static i => new Pair<int, int>(0, i))
+        .Concat(itemColumnOffsets.Select(static i => new Pair<int, int>(1, i)))
         .ToArray(keyFieldCount);
       var seekTransform = new MapTransform(true, keyDescriptor, map);
 

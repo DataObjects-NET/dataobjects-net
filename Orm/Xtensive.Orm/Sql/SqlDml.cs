@@ -150,7 +150,7 @@ namespace Xtensive.Sql
       if (valueList.Length==0)
         return Array(System.Array.Empty<int>());
       var itemType = valueList[0].GetType();
-      foreach (var t in values.Select(value => value.GetType())) {
+      foreach (var t in values.Select(static value => value.GetType())) {
         if (!itemType.IsAssignableFrom(t))
           throw new ArgumentException(Strings.ExTypesOfValuesAreDifferent);
       }
@@ -167,7 +167,7 @@ namespace Xtensive.Sql
       if (values.Length == 0)
         return Array(System.Array.Empty<int>());
       var itemType = values[0].GetType();
-      foreach (var t in values.Select(value => value.GetType())) {
+      foreach (var t in values.Select(static value => value.GetType())) {
         if (!itemType.IsAssignableFrom(t))
           throw new ArgumentException(Strings.ExTypesOfValuesAreDifferent);
       }

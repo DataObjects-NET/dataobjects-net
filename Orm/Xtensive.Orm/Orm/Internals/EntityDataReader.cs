@@ -141,7 +141,7 @@ namespace Xtensive.Orm.Internals
     {
       cache = new FastConcurrentLruCache<RecordSetHeader, CacheItem>(
         domain.Configuration.RecordSetMappingCacheSize,
-        m => m.Header
+        static m => m.Header
       );
     }
   }

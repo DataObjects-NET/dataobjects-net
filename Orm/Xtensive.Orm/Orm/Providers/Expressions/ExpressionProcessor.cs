@@ -511,7 +511,7 @@ namespace Xtensive.Orm.Providers
 
       if (lambda.Parameters.Count != sourceColumns.Length)
         throw Exceptions.InternalError(Strings.ExParametersCountIsNotSameAsSourceColumnListsCount, OrmLog.Instance);
-      if (sourceColumns.Any(list => list.Any(c => c is null)))
+      if (sourceColumns.Any(list => list.Any(static c => c is null)))
         throw Exceptions.InternalError(Strings.ExSourceColumnListContainsNullValues, OrmLog.Instance);
 
       this.compiler = compiler; // This might be null, check before use!

@@ -69,7 +69,7 @@ namespace Xtensive.Orm.Internals
     public FieldAccessorProvider(TypeInfo typeInfo)
     {
       var fields = typeInfo.Fields;
-      fieldAccessors = new FieldAccessor[fields.Count == 0 ? 0 : (fields.Max(field => field.FieldId) + 1)];
+      fieldAccessors = new FieldAccessor[fields.Count == 0 ? 0 : (fields.Max(static field => field.FieldId) + 1)];
       foreach (var field in fields) {
         if (field.FieldId != FieldInfo.NoFieldId) {
           fieldAccessors[field.FieldId] = CreateFieldAccessor(field);

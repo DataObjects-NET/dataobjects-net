@@ -27,7 +27,7 @@ namespace Xtensive.Orm.Configuration
     /// </summary>
     public IEnumerable<LinqExtensionRegistration> Substitutions
     {
-      get { return registrations.Values.Where(item => item.Substitution!=null); }
+      get { return registrations.Values.Where(static item => item.Substitution!=null); }
     }
 
     /// <summary>
@@ -35,7 +35,7 @@ namespace Xtensive.Orm.Configuration
     /// </summary>
     public IEnumerable<LinqExtensionRegistration> Compilers
     {
-      get { return registrations.Values.Where(item => item.Compiler!=null); }
+      get { return registrations.Values.Where(static item => item.Compiler!=null); }
     }
 
     /// <summary>

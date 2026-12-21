@@ -143,8 +143,8 @@ namespace Xtensive.Orm.Linq.Expressions
       var fields = entityType.IsLocked
         ? entityType.Key.Columns.Select(CreateField).ToArray(entityType.Key.Columns.Count)
         : entityType.Columns
-          .Where(c => c.IsPrimaryKey)
-          .OrderBy(c => c.Field.MappingInfo.Offset)
+          .Where(static c => c.IsPrimaryKey)
+          .OrderBy(static c => c.Field.MappingInfo.Offset)
           .Select(CreateField)
           .ToArray();
       return new KeyExpression(entityType, fields, mapping, WellKnownMembers.IEntityKey, null, false);

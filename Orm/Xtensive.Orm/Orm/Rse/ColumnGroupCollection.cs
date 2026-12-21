@@ -21,7 +21,7 @@ namespace Xtensive.Orm.Rse
   public class ColumnGroupCollection : IReadOnlyList<ColumnGroup>
   {
     private static readonly Lazy<ColumnGroupCollection> CachedEmpty =
-      new Lazy<ColumnGroupCollection>(() => new ColumnGroupCollection(Array.Empty<ColumnGroup>()));
+      new Lazy<ColumnGroupCollection>(static () => new ColumnGroupCollection(Array.Empty<ColumnGroup>()));
 
     private readonly IReadOnlyList<ColumnGroup> items;
 

@@ -83,7 +83,7 @@ namespace Xtensive.Orm.Model
     private IndexInfo GetIndex(IEnumerable<FieldInfo> fields)
     {
       Action<IEnumerable<FieldInfo>, IList<ColumnInfo>> columnsExtractor = null;
-      columnsExtractor = ((fieldsToExtract, extractedColumns) => {
+      columnsExtractor = (fieldsToExtract, extractedColumns) => {
         foreach (var field in fieldsToExtract) {
           if (field.Column==null) {
             if (field.IsEntity || field.IsStructure)
@@ -92,7 +92,7 @@ namespace Xtensive.Orm.Model
           else
             extractedColumns.Add(field.Column);
         }
-      });
+      };
 
       var columns = new List<ColumnInfo>();
       columnsExtractor(fields, columns);
@@ -124,7 +124,7 @@ namespace Xtensive.Orm.Model
     private List<IndexInfo> FindIndexesContainingAllData()
     {
       var result = new List<IndexInfo>(Count);
-      var virtualIndexes = this.Where(index => index.IsVirtual);
+      var virtualIndexes = this.Where(static index => index.IsVirtual);
       result.AddRange(virtualIndexes);
       var realIndexes = from index in this where !index.IsVirtual 
                           && (index.Attributes & IndexAttributes.Abstract) == 0
@@ -136,7 +136,7 @@ namespace Xtensive.Orm.Model
 
     private IndexInfo FindPrimaryIndex()
     {
-      var result = this.Where(i => i.IsVirtual && i.IsPrimary).OrderByDescending(i => i.Attributes).FirstOrDefault();
+      var result = this.Where(static i => i.IsVirtual && i.IsPrimary).OrderByDescending(i => i.Attributes).FirstOrDefault();
       return result ?? FindFirst(IndexAttributes.Real | IndexAttributes.Primary);
     }
 

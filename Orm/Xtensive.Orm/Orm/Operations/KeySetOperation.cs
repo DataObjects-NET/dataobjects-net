@@ -91,7 +91,7 @@ namespace Xtensive.Orm.Operations
     /// <exception cref="T:System.Security.SecurityException">The caller does not have the required permission. </exception>
     protected virtual void GetObjectData(SerializationInfo info, StreamingContext context)
     {
-      var formattedKeys = Keys.Select(key => key.Format()).RevertibleJoin('\\', ';');
+      var formattedKeys = Keys.Select(static key => key.Format()).RevertibleJoin('\\', ';');
       info.AddValue("Keys", formattedKeys);
     }
   }

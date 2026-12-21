@@ -62,7 +62,7 @@ namespace Xtensive.Orm.Upgrade.Model
 
         var tableColumns = Parent.Columns;
         
-        if (Columns.Select(keyRef => keyRef.Value).Any()) {
+        if (Columns.Select(static keyRef => keyRef.Value).Any()) {
           ea.Execute(() => {
             throw new ValidationException(Strings.ExEmptyColumnsCollection, Path);
           });

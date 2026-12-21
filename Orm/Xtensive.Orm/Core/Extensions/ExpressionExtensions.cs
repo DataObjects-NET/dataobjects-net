@@ -138,7 +138,7 @@ namespace Xtensive.Core
       if (defaultExpression.Type != typeof(void) && defaultExpression.Type.IsValueType) {
         return StructDefaultValues.GetOrAdd<DefaultExpression>(
           defaultExpression.Type,
-          (type, expr) => { return ((Func<object>) Expression.Lambda(Expression.Convert(expr, WellKnownTypes.Object)).Compile()).Invoke(); },
+          static (type, expr) => { return ((Func<object>) Expression.Lambda(Expression.Convert(expr, WellKnownTypes.Object)).Compile()).Invoke(); },
           defaultExpression);
       }
       return null;

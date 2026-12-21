@@ -62,7 +62,7 @@ namespace Xtensive.Orm.Serialization
     public static Tuple DeserializeKeyFields(TypeInfo entityType, TypeIdRegistry registry, SerializationInfo info, StreamingContext context)
     {
       var keyTuple = Tuple.Create(entityType.Hierarchy.Key.TupleDescriptor);
-      foreach (FieldInfo keyField in entityType.Fields.Where(f => f.IsPrimaryKey && f.Parent == null)) {
+      foreach (FieldInfo keyField in entityType.Fields.Where(static f => f.IsPrimaryKey && f.Parent == null)) {
         if (keyField.IsTypeId)
           keyTuple.SetValue(keyField.MappingInfo.Offset, registry[entityType]);
         else {

@@ -317,13 +317,13 @@ namespace Xtensive.Modelling
 
             var nested = GetNestedProperty(pair.Key);
             if (nested != null) {
-              ea.Execute(x => x.Validate(), nested);
+              ea.Execute(static x => x.Validate(), nested);
               continue;
             }
 
             var value = GetProperty(pair.Key);
             if (value is Node pathNode) {
-              ea.Execute(x => x.ValidateState(), pathNode);
+              ea.Execute(static x => x.ValidateState(), pathNode);
             }
           }
           ea.Complete();
@@ -879,7 +879,7 @@ namespace Xtensive.Modelling
 
     private Node TryConstructor(IModel model, params object[] args)
     {
-      var argTypes = args.Select(a => a.GetType()).ToArray();
+      var argTypes = args.Select(static a => a.GetType()).ToArray();
       var ci = GetType().GetConstructor(argTypes);
       return ci == null ? null : (Node) ci.Invoke(args);
     }

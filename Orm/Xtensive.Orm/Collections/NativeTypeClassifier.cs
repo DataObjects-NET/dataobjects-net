@@ -40,9 +40,9 @@ namespace Xtensive.Collections
     private static Func<TItem, Type[]> GetClassifier(bool exactType)
     {
       if (exactType)
-        return item => new[] {item.GetType()};
+        return static item => new[] {item.GetType()};
       else
-        return item => item.GetType().GetCompatibles();
+        return static item => item.GetType().GetCompatibles();
     }
 
   

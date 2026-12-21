@@ -27,7 +27,7 @@ namespace Xtensive.Orm.Internals.FieldAccessors
 
     static EntitySetFieldAccessor()
     {
-       Constructor = (obj, field) => Activator.CreateEntitySet((Entity) obj, field);
+       Constructor = static (obj, field) => Activator.CreateEntitySet((Entity) obj, field);
     }
   }
 }

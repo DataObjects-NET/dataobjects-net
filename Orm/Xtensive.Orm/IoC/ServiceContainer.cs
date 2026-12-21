@@ -30,9 +30,9 @@ namespace Xtensive.IoC
     private static readonly Type iServiceContainerType = typeof(IServiceContainer);
 
 #if NET8_0_OR_GREATER
-    private static readonly Func<ServiceRegistration, Pair<ConstructorInvoker, ParameterInfo[]>> ConstructorFactory = serviceInfo => {
+    private static readonly Func<ServiceRegistration, Pair<ConstructorInvoker, ParameterInfo[]>> ConstructorFactory = static serviceInfo => {
 #else
-    private static readonly Func<ServiceRegistration, Pair<ConstructorInfo, ParameterInfo[]>> ConstructorFactory = serviceInfo => {
+    private static readonly Func<ServiceRegistration, Pair<ConstructorInfo, ParameterInfo[]>> ConstructorFactory = static serviceInfo => {
 #endif
       var mappedType = serviceInfo.MappedType;
       var ctor = (

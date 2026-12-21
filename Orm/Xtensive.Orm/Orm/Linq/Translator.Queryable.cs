@@ -325,7 +325,7 @@ namespace Xtensive.Orm.Linq
       CompilableProvider recordSet = targetTypeInfo.Indexes.PrimaryIndex.GetQuery().Alias(context.GetNextAlias()).Select(indexes);
       var keySegment = visitedSource.ItemProjector.GetColumns(ColumnExtractionModes.TreatEntityAsKey);
       var keyPairs = keySegment
-        .Select((leftIndex, rightIndex) => new Pair<int>(leftIndex, rightIndex))
+        .Select(static (leftIndex, rightIndex) => new Pair<int>(leftIndex, rightIndex))
         .ToArray();
 
       var dataSource = visitedSource.ItemProjector.DataSource;
@@ -360,7 +360,7 @@ namespace Xtensive.Orm.Linq
       Array.Fill(map, -1);
 
       var targetFieldIndex = 0;
-      var targetFields = targetTypeInfo.Fields.Where(f => f.IsPrimitive);
+      var targetFields = targetTypeInfo.Fields.Where(static f => f.IsPrimitive);
       foreach (var targetField in targetFields) {
         var sourceFieldInfo = targetType.IsInterface && sourceType.IsClass
           ? sourceTypeInfo.FieldMap[targetField]
@@ -766,7 +766,7 @@ namespace Xtensive.Orm.Linq
             ref aggregateDescriptor);
           if (commonOriginDataSource != null) {
             var aggregateDescriptors = groupingDataSource.AggregateColumns
-              .Select(c => c.Descriptor)
+              .Select(static c => c.Descriptor)
               .Append(aggregateDescriptor)
               .ToArray(groupingDataSource.AggregateColumns.Length + 1);
 
@@ -831,7 +831,7 @@ namespace Xtensive.Orm.Linq
         var rightCalculateProvider = (CalculateProvider) right;
         var calculatedColumns = leftCalculateProvider.CalculatedColumns
           .Concat(rightCalculateProvider.CalculatedColumns)
-          .Select(c => new CalculatedColumnDescriptor(c.Name, c.Type, c.Expression))
+          .Select(static c => new CalculatedColumnDescriptor(c.Name, c.Type, c.Expression))
           .ToArray();
         if (aggregateDescriptor.SourceIndex >= source.Header.Length) {
           aggregateDescriptor = new AggregateColumnDescriptor(
@@ -978,7 +978,7 @@ namespace Xtensive.Orm.Linq
         ? GetNullableGroupingExpressions(keyFieldsRaw)
         : Array.Empty<int>();
 
-      var keyColumns = keyFieldsRaw.SelectToArray(pair => pair.First);
+      var keyColumns = keyFieldsRaw.SelectToArray(static pair => pair.First);
       var keyDataSource = groupingSourceProjection.ItemProjector.DataSource.Aggregate(keyColumns);
       var remappedKeyItemProjector =
         groupingSourceProjection.ItemProjector.RemoveOwner().Remap(keyDataSource, keyColumns);
@@ -1179,7 +1179,7 @@ namespace Xtensive.Orm.Linq
           innerColumnKeyExpression.EnsureKeyExpressionCompatible(outerColumnKeyExpression, expressionPart);
         }
 
-        var keyPairs = outerColumns.Zip(innerColumns, (o, i) => new Pair<int>(o.First, i.First)).ToArray();
+        var keyPairs = outerColumns.Zip(innerColumns, static (o, i) => new Pair<int>(o.First, i.First)).ToArray();
 
         var outer = context.Bindings[outerParameter];
         var inner = context.Bindings[innerParameter];
@@ -1196,7 +1196,7 @@ namespace Xtensive.Orm.Linq
     {
       var outerDataSource = outer.ItemProjector.DataSource;
       var outerLength = outerDataSource.Header.Length;
-      var tupleParameterBindings = outer.TupleParameterBindings.Union(inner.TupleParameterBindings).ToDictionary(pair => pair.Key, pair => pair.Value);
+      var tupleParameterBindings = outer.TupleParameterBindings.Union(inner.TupleParameterBindings).ToDictionary(static pair => pair.Key, static pair => pair.Value);
       outer = new ProjectionExpression(outer.Type, outer.ItemProjector.Remap(recordQuery, 0), tupleParameterBindings);
       inner = new ProjectionExpression(inner.Type, inner.ItemProjector.Remap(recordQuery, outerLength), tupleParameterBindings);
 
@@ -1605,7 +1605,7 @@ namespace Xtensive.Orm.Linq
       }
 
       var tupleParameterBindings = outer.TupleParameterBindings.Union(inner.TupleParameterBindings)
-        .ToDictionary(pair => pair.Key, pair => pair.Value);
+        .ToDictionary(static pair => pair.Key, static pair => pair.Value);
       var itemProjector = outerItemProjector.Remap(recordSet, outerColumns);
       return new ProjectionExpression(outer.Type, itemProjector, tupleParameterBindings);
     }
@@ -1613,7 +1613,7 @@ namespace Xtensive.Orm.Linq
     private bool ShouldWrapDataSourceWithSelect(ItemProjectorExpression expression, IReadOnlyList<int> columns) =>
       expression.DataSource.Type != ProviderType.Select
       || expression.DataSource.Header.Length != columns.Count
-      || columns.Select((c, i) => (c, i)).Any(x => x.c != x.i);
+      || columns.Select((c, i) => (c, i)).Any(static x => x.c != x.i);
 
     private Expression AddSubqueryColumn(Type columnType, CompilableProvider subquery)
     {

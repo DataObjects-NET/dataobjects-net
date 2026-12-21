@@ -74,7 +74,7 @@ namespace Xtensive.Orm
       }
 
       try {
-        Handler.ExecuteQueryTasks(internalQueryTasks.Where(t=>t.LifetimeToken.IsActive), allowPartialExecution);
+        Handler.ExecuteQueryTasks(internalQueryTasks.Where(static t=>t.LifetimeToken.IsActive), allowPartialExecution);
         return true;
       }
       finally {
@@ -90,7 +90,7 @@ namespace Xtensive.Orm
 
       try {
         await Handler.ExecuteQueryTasksAsync(
-          internalQueryTasks.Where(t=>t.LifetimeToken.IsActive), allowPartialExecution, token).ConfigureAwait(false);
+          internalQueryTasks.Where(static t=>t.LifetimeToken.IsActive), allowPartialExecution, token).ConfigureAwait(false);
         return true;
       }
       finally {
