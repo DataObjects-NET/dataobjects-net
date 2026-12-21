@@ -32,7 +32,7 @@ namespace Xtensive.Sql.Drivers.Sqlite
       }
 
       var dataSource = match.Groups[2].Captures[0].Value;
-      if (dataSource.Length > 1 && dataSource.StartsWith("'") && dataSource.EndsWith("'")) {
+      if (dataSource.Length > 1 && dataSource.StartsWith('\'') && dataSource.EndsWith('\'')) {
         dataSource = dataSource.Substring(1, dataSource.Length - 2);
       }
 
