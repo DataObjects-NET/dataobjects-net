@@ -7,7 +7,7 @@ create_database(){
     if [ -n "${MYSQL_DATABASE:-}" ]; then
         echo "Database has been declared on container run. Skip creation of $1 database"
     else
-        mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "mysql" -e "CREATE DATABASE $1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+        mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "mysql" -e "CREATE DATABASE $1 CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;"
     fi
 }
 

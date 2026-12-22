@@ -1,7 +1,8 @@
 FROM mysql:8.2.0
 
 RUN echo "[mysqld]" >> /etc/mysql/conf.d/mysqld-options.cnf
-RUN echo "collation-server = utf8mb4_unicode_ci" >> /etc/mysql/conf.d/mysqld-options.cnf
+RUN echo "collation-server = utf8mb4_0900_ai_ci" >> /etc/mysql/conf.d/mysqld-options.cnf
+RUN echo "init_connect = 'SET NAMES utf8mb4 COLLATE utf8mb4_0900_ai_ci'" >> /etc/mysql/conf.d/mysqld-options.cnf
 RUN echo "character-set-server = utf8mb4" >> /etc/mysql/conf.d/mysqld-options.cnf
 RUN echo "sql-mode = 'STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION'" >> /etc/mysql/conf.d/mysqld-options.cnf
 RUN echo "lower_case_table_names = 1" >> /etc/mysql/conf.d/mysqld-options.cnf
