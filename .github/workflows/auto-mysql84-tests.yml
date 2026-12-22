@@ -1,4 +1,4 @@
-name: ⚙🐬 Automated MySQL 8.4 tests
+name: ⚙🐬🔅 Automated MySQL 8.4 tests
 run-name: Tests on MySQL 8.4 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
 # Warm Run - fairly big scope of changes, single DOTNET

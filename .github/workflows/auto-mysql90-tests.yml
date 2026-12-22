@@ -1,4 +1,4 @@
-name: ⚙🐬🔅 Automated MySQL 9.0 tests
+name: ⚙🐬 Automated MySQL 9.0 tests
 run-name: Tests on MySQL 9.0 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
 # Freezing-cold Run - minimal scope of changes, single DOTNET
