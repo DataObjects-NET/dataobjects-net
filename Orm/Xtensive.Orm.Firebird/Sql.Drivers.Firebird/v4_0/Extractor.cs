@@ -555,7 +555,7 @@ namespace Xtensive.Sql.Drivers.Firebird.v4_0
         var scale = Convert.ToInt32(row[scaleIndex]);
         return new SqlValueType(SqlType.Decimal, precision, scale);
       }
-      if (typeName.StartsWith("TIMESTAMP")) {
+      if (typeName.StartsWith("TIMESTAMP", StringComparison.Ordinal)) {
         return new SqlValueType(SqlType.DateTime);
       }
 
