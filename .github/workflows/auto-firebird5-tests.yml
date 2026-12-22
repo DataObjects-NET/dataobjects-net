@@ -12,12 +12,6 @@ on:
       - 'Containers/firebird/do-firebird-5_0'
       - 'Containers/firebird/**.sh'
       - 'Containers/firebird/**.sql'
-      # extensions code only
-      - 'Extensions/**'
-      - '!Extensions/**.csproj'
-      - '!Extensions/**.md'
-      - '!Extensions/**.props'
-      - '!Extensions/**.snk'
       # main project - most common part, that may have changes that affect
       - 'Orm/Xtensive.Orm/Orm/Providers/**'
       - 'Orm/Xtensive.Orm/Orm/Rse/**'
@@ -52,12 +46,6 @@ on:
       - 'Containers/firebird/do-firebird-5_0'
       - 'Containers/firebird/**.sh'
       - 'Containers/firebird/**.sql'
-      # extensions code only
-      - 'Extensions/**'
-      - '!Extensions/**.csproj'
-      - '!Extensions/**.md'
-      - '!Extensions/**.props'
-      - '!Extensions/**.snk'
       # main project - most common part, that may have changes that affect
       - 'Orm/Xtensive.Orm/Orm/Providers/**'
       - 'Orm/Xtensive.Orm/Orm/Rse/**'
@@ -92,12 +80,6 @@ on:
       - 'Containers/firebird/do-firebird-5_0'
       - 'Containers/firebird/**.sh'
       - 'Containers/firebird/**.sql'
-      # extensions code only
-      - 'Extensions/**'
-      - '!Extensions/**.csproj'
-      - '!Extensions/**.md'
-      - '!Extensions/**.props'
-      - '!Extensions/**.snk'
       # main project - most common part, that may have changes that affect
       - 'Orm/Xtensive.Orm/Orm/Providers/**'
       - 'Orm/Xtensive.Orm/Orm/Rse/**'
