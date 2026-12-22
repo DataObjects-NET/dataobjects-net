@@ -1,6 +1,7 @@
 name: ⚙📚🔅 Automated MS SQL Server 2019 tests
 run-name: Tests on MS SQL Server 2019 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
+#Hot run - covers majority of changes, for every LTS DOTNET
 on:
   push:
     branches:
