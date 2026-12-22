@@ -5,6 +5,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Xtensive.Core;
 using Xtensive.Orm.Rse;
@@ -71,7 +72,9 @@ namespace Xtensive.Orm.Linq.Materialization
         }
       }
 
-      if (materializationQueue != null) {
+      if (materializationQueue != null && materializationQueue.Count > 0) {
+        await ExecutePendingSubqueriesAsync(recordSetReader.Token).ConfigureAwait(false);
+        // Results are loaded now, so materializing reads them from memory.
         while (materializationQueue.TryDequeue(out var materializeSelf)) {
           materializeSelf.Invoke();
         }
@@ -81,7 +84,22 @@ namespace Xtensive.Orm.Linq.Materialization
 
     public void Dispose() => recordSetReader.Dispose();
 
-    public ValueTask DisposeAsync() => recordSetReader.DisposeAsync();
+    public ValueTask DisposeAsync() =>
+      materializationQueue is { Count: > 0 } ? DisposeAndExecutePendingSubqueriesAsync() : recordSetReader.DisposeAsync();
+
+    // Stopping early (First, a break in await foreach) leaves subqueries in the queue. Nothing materializes them
+    // on dispose: each one executes the pending subqueries synchronously when it is first read. Execute them
+    // asynchronously now, so that read is done in memory. The reader is closed first, as in the sync path.
+    private async ValueTask DisposeAndExecutePendingSubqueriesAsync()
+    {
+      await recordSetReader.DisposeAsync().ConfigureAwait(false);
+      await ExecutePendingSubqueriesAsync(CancellationToken.None).ConfigureAwait(false);
+    }
+
+    // Subqueries in a projection are registered as user-defined delayed queries. Materializing the first
+    // one otherwise executes them all with the synchronous Session.ExecuteUserDefinedDelayedQueries.
+    private Task<bool> ExecutePendingSubqueriesAsync(CancellationToken token) =>
+      context.Session.ExecuteUserDefinedDelayedQueriesAsync(false, token);
 
     internal MaterializingReader(RecordSetReader recordSetReader, MaterializationContext context,
       ParameterContext parameterContext, IItemMaterializer<TItem> itemMaterializer)

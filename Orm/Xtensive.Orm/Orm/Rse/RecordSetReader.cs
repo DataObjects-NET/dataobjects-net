@@ -50,6 +50,8 @@ namespace Xtensive.Orm.Rse
     /// </summary>
     public EnumerationContext Context => context;
 
+    internal CancellationToken Token => token;
+
     /// <summary>
     /// Gets <see cref="RecordSetHeader"/> describing content of each individual <see cref="Tuple"/>
     /// in the underlying record set.
