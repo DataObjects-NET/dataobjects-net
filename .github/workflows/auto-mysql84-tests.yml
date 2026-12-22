@@ -1,6 +1,7 @@
 name: ⚙🐬 Automated MySQL 8.4 tests
 run-name: Tests on MySQL 8.4 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
+# Warm Run - fairly big scope of changes, single DOTNET
 on:
   push:
     branches:
@@ -11,15 +12,29 @@ on:
       - 'Containers/mysql/do-mysql-8_4'
       - 'Containers/mysql/**.sh'
       - 'Containers/mysql/**.sql'
+      # extensions code only
+      - 'Extensions/**'
+      - '!Extensions/**.csproj'
+      - '!Extensions/**.md'
+      - '!Extensions/**.props'
+      - '!Extensions/**.snk'
       # main project - most common part, that may have changes that affect
+      - 'Orm/Xtensive.Orm/Orm/Attributes/**'
+      - 'Orm/Xtensive.Orm/Orm/Building/**'
+      - 'Orm/Xtensive.Orm/Orm/Linq/**'
+      - 'Orm/Xtensive.Orm/Orm/Metadata/**'
       - 'Orm/Xtensive.Orm/Orm/Providers/**'
       - 'Orm/Xtensive.Orm/Orm/Rse/**'
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
+      - 'Orm/Xtensive.Orm/Reflection/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       #provider
-      - 'Orm/Xtensive.Orm.MySql/**'
-      - '!Orm/Xtensive.Orm.MySql/**.csproj'
-      - '!Orm/Xtensive.Orm.MySql/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_0/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_1/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_5/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_6/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_7/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v8_0/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
@@ -45,15 +60,29 @@ on:
       - 'Containers/mysql/do-mysql-8_4'
       - 'Containers/mysql/**.sh'
       - 'Containers/mysql/**.sql'
+      # extensions code only
+      - 'Extensions/**'
+      - '!Extensions/**.csproj'
+      - '!Extensions/**.md'
+      - '!Extensions/**.props'
+      - '!Extensions/**.snk'
       # main project - most common part, that may have changes that affect
+      - 'Orm/Xtensive.Orm/Orm/Attributes/**'
+      - 'Orm/Xtensive.Orm/Orm/Building/**'
+      - 'Orm/Xtensive.Orm/Orm/Linq/**'
+      - 'Orm/Xtensive.Orm/Orm/Metadata/**'
       - 'Orm/Xtensive.Orm/Orm/Providers/**'
       - 'Orm/Xtensive.Orm/Orm/Rse/**'
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
+      - 'Orm/Xtensive.Orm/Reflection/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       #provider
-      - 'Orm/Xtensive.Orm.MySql/**'
-      - '!Orm/Xtensive.Orm.MySql/**.csproj'
-      - '!Orm/Xtensive.Orm.MySql/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_0/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_1/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_5/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_6/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_7/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v8_0/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
@@ -79,15 +108,29 @@ on:
       - 'Containers/mysql/do-mysql-8_4'
       - 'Containers/mysql/**.sh'
       - 'Containers/mysql/**.sql'
+      # extensions code only
+      - 'Extensions/**'
+      - '!Extensions/**.csproj'
+      - '!Extensions/**.md'
+      - '!Extensions/**.props'
+      - '!Extensions/**.snk'
       # main project - most common part, that may have changes that affect
+      - 'Orm/Xtensive.Orm/Orm/Attributes/**'
+      - 'Orm/Xtensive.Orm/Orm/Building/**'
+      - 'Orm/Xtensive.Orm/Orm/Linq/**'
+      - 'Orm/Xtensive.Orm/Orm/Metadata/**'
       - 'Orm/Xtensive.Orm/Orm/Providers/**'
       - 'Orm/Xtensive.Orm/Orm/Rse/**'
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
+      - 'Orm/Xtensive.Orm/Reflection/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       #provider
-      - 'Orm/Xtensive.Orm.MySql/**'
-      - '!Orm/Xtensive.Orm.MySql/**.csproj'
-      - '!Orm/Xtensive.Orm.MySql/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_0/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_1/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_5/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_6/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_7/**'
+      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v8_0/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
