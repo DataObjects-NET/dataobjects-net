@@ -263,6 +263,18 @@ docker buildx build -f do-mysql-9_2 -t do-mysql:9.2 .
 ```console
 docker buildx build -f do-mysql-9_3 -t do-mysql:9.3 .
 ```
+```console
+docker buildx build -f do-mysql-9_4 -t do-mysql:9.4 .
+```
+```console
+docker buildx build -f do-mysql-9_5 -t do-mysql:9.5 .
+```
+```console
+docker buildx build -f do-mysql-9_6 -t do-mysql:9.6 .
+```
+```console
+docker buildx build -f do-mysql-9_7 -t do-mysql:9.7 .
+```
 
 
 ### Run container
@@ -303,6 +315,18 @@ docker run --name mysql-9.2 -p 3392:3306 -e MYSQL_ROOT_PASSWORD=<your password> 
 ```
 ```console
 docker run --name mysql-9.3 -p 3393:3306 -e MYSQL_ROOT_PASSWORD=<your password> -e MYSQL_DATABASE=dotest -e MYSQL_USER=dotest -e MYSQL_PASSWORD=dotest -d do-mysql:9.3
+```
+```console
+docker run --name mysql-9.4 -p 3394:3306 -e MYSQL_ROOT_PASSWORD=<your password> -e MYSQL_DATABASE=dotest -e MYSQL_USER=dotest -e MYSQL_PASSWORD=dotest -d do-mysql:9.4
+```
+```console
+docker run --name mysql-9.5 -p 3395:3306 -e MYSQL_ROOT_PASSWORD=<your password> -e MYSQL_DATABASE=dotest -e MYSQL_USER=dotest -e MYSQL_PASSWORD=dotest -d do-mysql:9.5
+```
+```console
+docker run --name mysql-9.6 -p 3396:3306 -e MYSQL_ROOT_PASSWORD=<your password> -e MYSQL_DATABASE=dotest -e MYSQL_USER=dotest -e MYSQL_PASSWORD=dotest -d do-mysql:9.6
+```
+```console
+docker run --name mysql-9.7 -p 3397:3306 -e MYSQL_ROOT_PASSWORD=<your password> -e MYSQL_DATABASE=dotest -e MYSQL_USER=dotest -e MYSQL_PASSWORD=dotest -d do-mysql:9.7
 ```
 
 Here,
