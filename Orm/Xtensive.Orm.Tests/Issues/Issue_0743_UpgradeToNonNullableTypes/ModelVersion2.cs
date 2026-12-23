@@ -20,7 +20,7 @@ namespace Xtensive.Orm.Tests.Issues.Issue_0743_UpgradeToNonNullableTypes.Model.V
     [Key, Field]
     public long Id { get; private set; }
 
-    [Field(Nullable = false)]
+    [Field(Nullable = false, Length = 256)]
     public string Name { get; set; }
 
     [Field(DefaultValue = -1)]
@@ -34,7 +34,7 @@ namespace Xtensive.Orm.Tests.Issues.Issue_0743_UpgradeToNonNullableTypes.Model.V
 
     // Default definitions
 
-    [Field(Nullable = false, DefaultValue = "A")]
+    [Field(Nullable = false, DefaultValue = "A", Length = 256)]
     public string DefaultTest1 { get; set; }
 
     [Field(DefaultValue = (byte) 1)]
@@ -49,7 +49,7 @@ namespace Xtensive.Orm.Tests.Issues.Issue_0743_UpgradeToNonNullableTypes.Model.V
 
   public sealed class PersonData : Structure
   {
-    [Field(Nullable = false, DefaultValue = "A")]
+    [Field(Nullable = false, DefaultValue = "A", Length = 256)]
     public string DefaultTest1 { get; set; }
 
     [Field(DefaultValue = (byte) 1)]

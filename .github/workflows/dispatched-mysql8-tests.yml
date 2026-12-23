@@ -13,6 +13,11 @@ on:
         type: boolean
         default: false
         required: true
+      publish_raw_results:
+        description: 'Publish raw results'
+        type: boolean
+        default: false
+        required: true
       mysql80:
         description: 'MySQL 8.0'
         type: boolean
@@ -68,7 +73,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_mysql81:
     name: Tests on MySQL 8.1
@@ -88,7 +93,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: false
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_mysql82:
     name: Tests on MySQL 8.2
@@ -108,7 +113,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: false
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_mysql83:
     name: Tests on MySQL 8.3
@@ -128,7 +133,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: false
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_mysql84:
     name: Tests on MySQL 8.4
@@ -148,4 +153,4 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: false
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}

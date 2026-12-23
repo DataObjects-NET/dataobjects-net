@@ -1,6 +1,7 @@
 name: ⚙🐘 Automated PostgreSQL 12.0 tests
 run-name: Tests on PostgreSQL 12.0 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
+# Cold Run - reduced scope of changes, single DOTNET
 on:
   push:
     branches:
@@ -17,10 +18,16 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/**'
-      - '!Orm/Xtensive.Orm.PostgreSql/**.csproj'
-      - '!Orm/Xtensive.Orm.PostgreSql/NuGetContent/**'
-      # main test project - any code change
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_1/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_2/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_3/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_4/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_1/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v10_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v12_0/**'
+      # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
       - 'Orm/Xtensive.Orm.Tests/Upgrade/**'
@@ -51,10 +58,16 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/**'
-      - '!Orm/Xtensive.Orm.PostgreSql/**.csproj'
-      - '!Orm/Xtensive.Orm.PostgreSql/NuGetContent/**'
-      # main test project - any code change
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_1/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_2/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_3/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_4/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_1/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v10_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v12_0/**'
+      # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
       - 'Orm/Xtensive.Orm.Tests/Upgrade/**'
@@ -85,10 +98,16 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/**'
-      - '!Orm/Xtensive.Orm.PostgreSql/**.csproj'
-      - '!Orm/Xtensive.Orm.PostgreSql/NuGetContent/**'
-      # main test project - any code change
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_1/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_2/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_3/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_4/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_1/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v10_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v12_0/**'
+      # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
       - 'Orm/Xtensive.Orm.Tests/Upgrade/**'

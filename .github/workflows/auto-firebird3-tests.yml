@@ -1,6 +1,7 @@
-name: ⚙🐦 Automated Firebird 3 tests
+name: ⚙🐦🔅 Automated Firebird 3 tests
 run-name: Tests on Firebird 3 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
+# Warm Run - fairly big scope of changes, single DOTNET
 on:
   push:
     branches:
@@ -28,9 +29,8 @@ on:
       - 'Orm/Xtensive.Orm/Reflection/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.Firebird/**'
-      - '!Orm/Xtensive.Orm.Firebird/**.csproj'
-      - '!Orm/Xtensive.Orm.Firebird/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.Firebird/Sql.Drivers.Firebird/v2_5/**'
+      - 'Orm/Xtensive.Orm.Firebird/Sql.Drivers.Firebird/v3_0/**'
       # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
@@ -73,9 +73,8 @@ on:
       - 'Orm/Xtensive.Orm/Reflection/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.Firebird/**'
-      - '!Orm/Xtensive.Orm.Firebird/**.csproj'
-      - '!Orm/Xtensive.Orm.Firebird/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.Firebird/Sql.Drivers.Firebird/v2_5/**'
+      - 'Orm/Xtensive.Orm.Firebird/Sql.Drivers.Firebird/v3_0/**'
       # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
@@ -118,9 +117,8 @@ on:
       - 'Orm/Xtensive.Orm/Reflection/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.Firebird/**'
-      - '!Orm/Xtensive.Orm.Firebird/**.csproj'
-      - '!Orm/Xtensive.Orm.Firebird/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.Firebird/Sql.Drivers.Firebird/v2_5/**'
+      - 'Orm/Xtensive.Orm.Firebird/Sql.Drivers.Firebird/v3_0/**'
       # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'

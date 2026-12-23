@@ -1,5 +1,5 @@
 name: 🛠🐘 PostgreSQL 9.x tests
-run-name: Run database tests on PostgreSQL on dispatch. Run No ${{ github.run_number }}.
+run-name: Run database tests on PostgreSQL 9.x on dispatch. Run No ${{ github.run_number }}.
 on:
   workflow_dispatch:
     inputs:
@@ -10,6 +10,11 @@ on:
         type: string
       show_all_fails:
         description: 'No mute tests'
+        type: boolean
+        default: false
+        required: true
+      publish_raw_results:
+        description: 'Publish raw results'
         type: boolean
         default: false
         required: true
@@ -75,7 +80,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql92:
     name: Tests on PostgreSQL 9.2
@@ -95,7 +100,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_pgsql96:
     name: Tests on PostgreSQL 9.6
@@ -115,4 +120,4 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}

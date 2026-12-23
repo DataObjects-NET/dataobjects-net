@@ -84,7 +84,10 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
       (emptyStringIsNull, whitespaceStringAsEmptyString, autoTrimWhiteSpaces) =
         StorageProviderInfo.Instance.Provider switch {
           StorageProvider.Firebird  => (ProviderInfo.Supports(ProviderFeatures.TreatEmptyStringAsNull), true, true),
-          StorageProvider.MySql     => (ProviderInfo.Supports(ProviderFeatures.TreatEmptyStringAsNull), true, false),
+          StorageProvider.MySql
+            when TestInfo.IsBuildServer
+              || StorageProviderInfo.Instance.CheckProviderVersionIsAtMost(StorageProviderVersion.MySql80)
+                                    => (ProviderInfo.Supports(ProviderFeatures.TreatEmptyStringAsNull), true, false),
           StorageProvider.SqlServer => (ProviderInfo.Supports(ProviderFeatures.TreatEmptyStringAsNull), true, false),
           _                         => (ProviderInfo.Supports(ProviderFeatures.TreatEmptyStringAsNull), false, false)
       };
@@ -420,35 +423,35 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
 
         var result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("A") == value.EndsWith("A")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"A\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"A\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("%") == value.EndsWith("%")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"%\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"%\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("_") == value.EndsWith("_")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"_\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"_\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("%_") == value.EndsWith("%_")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"%_\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"%_\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("_%") == value.EndsWith("_%")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"_%\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"_%\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("^") == value.EndsWith("^")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"^\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"^\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("[") == value.EndsWith("[")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"[\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"[\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.EndsWith("]") == value.EndsWith("]")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"]\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.EndsWith(\"]\")");
       }
     }
 
@@ -489,38 +492,39 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
       foreach (var value in testValues) {
         var expectedValue = value == StringOfWhiteSpaces && checkForWhitespaceString
           ? 2 : 1;
+        Console.WriteLine($"Current test value '{value}', current expeted query result '{expectedValue}'");
 
         var result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.Contains("A") == value.Contains("A")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"A\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"A\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.Contains("%") == value.Contains("%")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"%\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"%\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.Contains("_") == value.Contains("_")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"_\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"_\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.Contains("%_") == value.Contains("%_")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"%_\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"%_\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.Contains("_%") == value.Contains("_%")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"_%\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"_%\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.Contains("^") == value.Contains("^")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"^\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"^\")");
 
         result = GlobalSession.Query.All<X>()
           .Where(x => x.FString == value && x.FString.Contains("[") == value.Contains("[")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"[\")");
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"[\")");
 
         result = GlobalSession.Query.All<X>()
-          .Where(x => x.FString == value && x.FString.EndsWith("]") == value.EndsWith("]")).Count();
-        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.StartsWith(\"]\")");
+          .Where(x => x.FString == value && x.FString.Contains("]") == value.Contains("]")).Count();
+        Assert.That(result, Is.EqualTo(expectedValue), $"Failed for '{value}'.Contains(\"]\")");
       }
     }
 

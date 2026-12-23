@@ -175,14 +175,14 @@ namespace Xtensive.Orm.Tests.Sql
 
       table = schema.CreateTable("Employee");
       table.CreateColumn("EmployeeID", new SqlValueType(SqlType.Int32));
-      table.CreateColumn("NationalIDNumber", Driver.TypeMappings[typeof(string)].MapType());
+      table.CreateColumn("NationalIDNumber", Driver.TypeMappings[typeof(string)].MapType(150, null, null));
       table.CreateColumn("ContactID", new SqlValueType(SqlType.Int32));
-      table.CreateColumn("LoginID", Driver.TypeMappings[typeof (string)].MapType());
+      table.CreateColumn("LoginID", Driver.TypeMappings[typeof (string)].MapType(150, null, null));
       table.CreateColumn("ManagerID", new SqlValueType(SqlType.Int32));
-      table.CreateColumn("Title", Driver.TypeMappings[typeof(string)].MapType());
+      table.CreateColumn("Title", Driver.TypeMappings[typeof(string)].MapType(150, null, null));
       table.CreateColumn("BirthDate", new SqlValueType(SqlType.DateTime));
-      table.CreateColumn("MaritalStatus", Driver.TypeMappings[typeof(string)].MapType());
-      table.CreateColumn("Gender", Driver.TypeMappings[typeof(string)].MapType());
+      table.CreateColumn("MaritalStatus", Driver.TypeMappings[typeof(string)].MapType(50, null, null));
+      table.CreateColumn("Gender", Driver.TypeMappings[typeof(string)].MapType(50, null, null));
       table.CreateColumn("HireDate", new SqlValueType(SqlType.DateTime));
       table.CreateColumn("VacationHours", new SqlValueType(SqlType.Int16));
       table.CreateColumn("SickLeaveHours", new SqlValueType(SqlType.Int16));
@@ -191,14 +191,14 @@ namespace Xtensive.Orm.Tests.Sql
 
       table = schema.CreateTable("Department");
       table.CreateColumn("DepartmentID", new SqlValueType(SqlType.Int32));
-      table.CreateColumn("Name", Driver.TypeMappings[typeof (string)].MapType());
-      table.CreateColumn("GroupName", Driver.TypeMappings[typeof (string)].MapType());
+      table.CreateColumn("Name", Driver.TypeMappings[typeof (string)].MapType(150, null, null));
+      table.CreateColumn("GroupName", Driver.TypeMappings[typeof (string)].MapType(50, null, null));
       table.CreateColumn("ModifiedDate", new SqlValueType(SqlType.DateTime));
       createBatch.Add(SqlDdl.Create(table));
 
       table = schema.CreateTable("Shift");
       table.CreateColumn("ShiftID", new SqlValueType(SqlType.Int32));
-      table.CreateColumn("Name", Driver.TypeMappings[typeof (string)].MapType());
+      table.CreateColumn("Name", Driver.TypeMappings[typeof (string)].MapType(150, null, null));
       table.CreateColumn("StartTime", new SqlValueType(SqlType.DateTime));
       table.CreateColumn("EndTime", new SqlValueType(SqlType.DateTime));
       table.CreateColumn("ModifiedDate", new SqlValueType(SqlType.DateTime));

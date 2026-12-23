@@ -1,6 +1,7 @@
 name: ⚙📚 Automated MS SQL Server 2022 tests
 run-name: Tests on MS SQL Server 2022 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
+# Cold Run - reduced scope of changes, single DOTNET
 on:
   push:
     branches:
@@ -17,9 +18,14 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/**'
-      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
-      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v09/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v10/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v11/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v12/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v15/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v16/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
@@ -36,6 +42,7 @@ on:
       - '!Orm/Xtensive.Orm.Tests.Sql/**.csproj'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
+      
   pull_request:
     branches:
       - '7.2'
@@ -50,9 +57,14 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/**'
-      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
-      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v09/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v10/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v11/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v12/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v15/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v16/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
@@ -84,9 +96,14 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/**'
-      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
-      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v09/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v10/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v11/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v12/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v15/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v16/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
