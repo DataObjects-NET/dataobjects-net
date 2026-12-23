@@ -1,11 +1,12 @@
 FROM postgres:9.6.24-bullseye
 
-RUN export DEBIAN_FRONTEND=noninteractive && \
+RUN sed -i 's|apt.postgresql.org|apt-archive.postgresql.org|g' /etc/apt/sources.list.d/pgdg.list && \
+    export DEBIAN_FRONTEND=noninteractive && \
     apt-get update && \
-    #Actualize time zone database
-    apt-get install -y tzdata && \
+    # Actualize time zone database
+    apt-get install -y --no-install-recommends tzdata && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists
+    rm -rf /var/lib/apt/lists/*
 
 COPY init-postgres-instance.sh /docker-entrypoint-initdb.d/
 
