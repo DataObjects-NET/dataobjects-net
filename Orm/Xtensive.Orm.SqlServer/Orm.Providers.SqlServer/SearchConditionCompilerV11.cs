@@ -30,10 +30,7 @@ namespace Xtensive.Orm.Providers.SqlServer
         else
           builder.Append(node.MaxDistance.Value.ToString(CultureInfo.InvariantCulture));
         if (node.MatchOrder)
-        {
-          builder.Append(", ");
-          builder.Append(node.MatchOrder.ToString(CultureInfo.InvariantCulture).ToUpper());
-        }
+          builder.Append(", TRUE");
       }
       builder.Append(")");
     }

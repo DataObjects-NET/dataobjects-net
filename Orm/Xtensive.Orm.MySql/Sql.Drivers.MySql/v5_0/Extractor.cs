@@ -655,7 +655,7 @@ namespace Xtensive.Sql.Drivers.MySql.v5_0
       if (typeName.StartsWith("DATETIME", StringComparison.Ordinal)) {
         return new SqlValueType(SqlType.DateTime);
       }
-      if (typeName.Equals("TIME", StringComparison.Ordinal) || typeName.StartsWith("TIME(")) {
+      if (typeName.Equals("TIME", StringComparison.Ordinal) || typeName.StartsWith("TIME(", StringComparison.Ordinal)) {
         return new SqlValueType(SqlType.Time);
       }
       else if (typeName.StartsWith("TIME", StringComparison.Ordinal)) {
