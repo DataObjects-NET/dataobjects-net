@@ -110,9 +110,9 @@ namespace Xtensive.Reflection
       if (parameterTypes == null) {
         parameterTypes = Array.Empty<object>();
       }
-      else if (parameterTypes.All(o => o is Type)) {
+      else if (parameterTypes.All(static o => o is Type)) {
         return type.GetConstructor(bindingFlags, null,
-          parameterTypes.SelectToArray(o => (Type) o), null);
+          parameterTypes.SelectToArray(static o => (Type) o), null);
       }
 
       ConstructorInfo lastMatch = null;

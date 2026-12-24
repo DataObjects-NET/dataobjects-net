@@ -155,8 +155,8 @@ namespace Xtensive.Orm.Upgrade
       var oldMetadata = UpgradeContext.Metadata.Assemblies ?? Enumerable.Empty<AssemblyMetadata>();
 
       var oldAssemblies = oldMetadata
-        .GroupBy(a => a.Name)
-        .ToDictionary(g => g.Key, g => g.ToList());
+        .GroupBy(static a => a.Name)
+        .ToDictionary(static g => g.Key, static g => g.ToList());
 
       var handlers = UpgradeContext.OrderedUpgradeHandlers;
 
@@ -184,7 +184,7 @@ namespace Xtensive.Orm.Upgrade
     private Dictionary<string, MetadataSet> BuildMetadata(Domain domain, TypeIdRegistry registry)
     {
       var model = domain.Model;
-      var metadataGroups = model.Databases.ToDictionary(db => db.Name, db => new MetadataSet());
+      var metadataGroups = model.Databases.ToDictionary(static db => db.Name, static db => new MetadataSet());
       if (metadataGroups.Count==0)
         metadataGroups.Add(string.Empty, new MetadataSet());
 
@@ -221,7 +221,7 @@ namespace Xtensive.Orm.Upgrade
     {
       var assemblyMetadata = UpgradeContext.OrderedUpgradeHandlers
         .Where(handler => assemblies.Contains(handler.Assembly))
-        .Select(handler => new AssemblyMetadata(handler.AssemblyName, handler.AssemblyVersion));
+        .Select(static handler => new AssemblyMetadata(handler.AssemblyName, handler.AssemblyVersion));
       return assemblyMetadata;
     }
 
@@ -240,7 +240,7 @@ namespace Xtensive.Orm.Upgrade
       var handlers = domain.Handlers;
       var indexes = types
         .SelectMany(type => type.Indexes
-          .Where(i => i.IsPartial && !i.IsVirtual && !i.IsAbstract)
+          .Where(static i => i.IsPartial && !i.IsVirtual && !i.IsAbstract)
           .Select(i => (Type: type, Index: i)))
         .Select(item => new StoredPartialIndexFilterInfo {
           Database = item.Type.MappingDatabase,
@@ -261,7 +261,7 @@ namespace Xtensive.Orm.Upgrade
     private void ParseStoredDomainModel()
     {
       var context = UpgradeContext;
-      var extensions = context.Metadata.Extensions.Where(e => e.Name==WellKnown.DomainModelExtensionName);
+      var extensions = context.Metadata.Extensions.Where(static e => e.Name==WellKnown.DomainModelExtensionName);
       try {
         var found = false;
         var types = new List<StoredTypeInfo>();
@@ -289,7 +289,7 @@ namespace Xtensive.Orm.Upgrade
 
     private void SaveExtractedTypeMap()
     {
-      var map = UpgradeContext.Metadata.Types.ToDictionary(t => t.Name, t => t.Id);
+      var map = UpgradeContext.Metadata.Types.ToDictionary(static t => t.Name, static t => t.Id);
       UpgradeContext.FullTypeMap = UpgradeContext.ExtractedTypeMap = map;
     }
 
@@ -305,7 +305,7 @@ namespace Xtensive.Orm.Upgrade
       var types = domain.Model.Types;
       var typesExtracted = UpgradeContext.ExtractedTypeMap != null;
       var extractedTypeMapping = UpgradeContext.ExtractedTypeMap;
-      var reversedTypeMapping = (typesExtracted) ? extractedTypeMapping.ToDictionary(el => el.Value, el => el.Key) : null;
+      var reversedTypeMapping = (typesExtracted) ? extractedTypeMapping.ToDictionary(static el => el.Value, static el => el.Key) : null;
       var mapping = UpgradeContext.UpgradedTypesMapping ?? new Dictionary<string, string>();
       foreach (var userDefindeTypeMap in UpgradeContext.UserDefinedTypeMap) {
         var type = types.Find(userDefindeTypeMap.Key);

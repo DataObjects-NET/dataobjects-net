@@ -59,7 +59,7 @@ namespace Xtensive.Modelling
     public PropertyAccessorDictionary(IReadOnlyDictionary<string, PropertyAccessor> items)
     {
       this.items = items;
-      sequence = items.OrderBy(p => p.Value.Priority).ToList();
+      sequence = items.OrderBy(static p => p.Value.Priority).ToList();
     }
   }
 }

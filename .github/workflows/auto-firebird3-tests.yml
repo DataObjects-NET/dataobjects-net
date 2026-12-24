@@ -1,4 +1,4 @@
-name: ⚙🐦 Automated Firebird 3 tests
+name: ⚙🐦🔅 Automated Firebird 3 tests
 run-name: Tests on Firebird 3 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
 # Warm Run - fairly big scope of changes, single DOTNET

@@ -223,7 +223,7 @@ namespace Xtensive.Orm.Providers
         case ProviderType.Select:
           return distinctIsUsed;
         case ProviderType.RowNumber: {
-          var usedColumnIndexes = origin.Header.Order.Select(o => o.Key);
+          var usedColumnIndexes = origin.Header.Order.Select(static o => o.Key);
           return pagingIsUsed || groupByIsUsed || distinctIsUsed
             || usedColumnIndexes.Any(calculatedColumnIndexes.Contains);
         }
@@ -241,7 +241,7 @@ namespace Xtensive.Orm.Providers
         case ProviderType.Aggregate: {
           var aggregateProvider = (AggregateProvider) origin;
           var usedColumnIndexes = (aggregateProvider.AggregateColumns ?? Enumerable.Empty<AggregateColumn>())
-            .Select(ac => ac.SourceIndex)
+            .Select(static ac => ac.SourceIndex)
             .Concat(aggregateProvider.GroupColumnIndexes);
 
           return pagingIsUsed || distinctIsUsed || groupByIsUsed
@@ -252,7 +252,7 @@ namespace Xtensive.Orm.Providers
         case ProviderType.Paging: {
           return distinctIsUsed || pagingIsUsed || groupByIsUsed
             || (origin.Sources[0] is SortProvider sortProvider &&
-              sortProvider.Header.Order.Select(order => order.Key).Any(calculatedColumnIndexes.Contains));
+              sortProvider.Header.Order.Select(static order => order.Key).Any(calculatedColumnIndexes.Contains));
         }
         case ProviderType.Apply:
           return containsCalculatedColumns || distinctIsUsed || pagingIsUsed || groupByIsUsed;
@@ -285,7 +285,7 @@ namespace Xtensive.Orm.Providers
           return true;
         case ProviderType.Sort: {
           var orderingOverCalculatedColumn = origin.Header.Order
-            .Select(order => order.Key)
+            .Select(static order => order.Key)
             .Any(calculatedColumnIndexes.Contains);
           return orderingOverCalculatedColumn;
         }

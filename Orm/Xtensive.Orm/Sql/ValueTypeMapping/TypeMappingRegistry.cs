@@ -59,8 +59,8 @@ namespace Xtensive.Sql
 
     public TypeMappingRegistry(IEnumerable<TypeMapping> mappings, IEnumerable<KeyValuePair<SqlType, Type>> reverseMappings)
     {
-      Mappings = new ReadOnlyDictionary<Type, TypeMapping>(mappings.ToDictionary(m => m.Type));
-      ReverseMappings = new ReadOnlyDictionary<SqlType, Type>(reverseMappings.ToDictionary(r => r.Key, r => r.Value));
+      Mappings = new ReadOnlyDictionary<Type, TypeMapping>(mappings.ToDictionary(static m => m.Type));
+      ReverseMappings = new ReadOnlyDictionary<SqlType, Type>(reverseMappings.ToDictionary(static r => r.Key, static r => r.Value));
     }
   }
 }

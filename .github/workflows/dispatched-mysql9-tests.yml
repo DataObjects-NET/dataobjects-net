@@ -13,6 +13,11 @@ on:
         type: boolean
         default: false
         required: true
+      publish_raw_results:
+        description: 'Publish raw results'
+        type: boolean
+        default: false
+        required: true
       mysql90:
         description: 'MySQL 9.0'
         type: boolean
@@ -30,6 +35,26 @@ on:
         required: true
       mysql93:
         description: 'MySQL 9.3'
+        type: boolean
+        default: false
+        required: true
+      mysql94:
+        description: 'MySQL 9.4'
+        type: boolean
+        default: false
+        required: true
+      mysql95:
+        description: 'MySQL 9.5'
+        type: boolean
+        default: false
+        required: true
+      mysql96:
+        description: 'MySQL 9.6'
+        type: boolean
+        default: false
+        required: true
+      mysql97:
+        description: 'MySQL 9.7'
         type: boolean
         default: false
         required: true
@@ -63,7 +88,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_mysql91:
     name: Tests on MySQL 9.1
@@ -83,7 +108,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: false
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_mysql92:
     name: Tests on MySQL 9.2
@@ -103,7 +128,7 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: false
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
 
   test_on_mysql93:
     name: Tests on MySQL 9.3
@@ -123,4 +148,84 @@ jobs:
       run_main: true
       run_sql: true
       run_extensions: true
-      publish_raw_results: false
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
+
+  test_on_mysql94:
+    name: Tests on MySQL 9.4
+    if: ${{ inputs.mysql94 }}
+    strategy:
+      matrix:
+        net: [ 'net6.0', 'net7.0', 'net8.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+    with:
+      storage: mysql94
+      build_config: Release
+      target_framework: ${{ matrix.net }}
+      specific_sha: ${{ inputs.specific_sha }}
+      show_all_fails: ${{ fromJSON(inputs.show_all_fails) }}
+      test_output_verbosity: minimal
+      test_run_timeout: 30
+      run_main: true
+      run_sql: true
+      run_extensions: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
+
+  test_on_mysql95:
+    name: Tests on MySQL 9.5
+    if: ${{ inputs.mysql95 }}
+    strategy:
+      matrix:
+        net: [ 'net6.0', 'net7.0', 'net8.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+    with:
+      storage: mysql95
+      build_config: Release
+      target_framework: ${{ matrix.net }}
+      specific_sha: ${{ inputs.specific_sha }}
+      show_all_fails: ${{ fromJSON(inputs.show_all_fails) }}
+      test_output_verbosity: minimal
+      test_run_timeout: 30
+      run_main: true
+      run_sql: true
+      run_extensions: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
+
+  test_on_mysql96:
+    name: Tests on MySQL 9.6
+    if: ${{ inputs.mysql96 }}
+    strategy:
+      matrix:
+        net: [ 'net6.0', 'net7.0', 'net8.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+    with:
+      storage: mysql96
+      build_config: Release
+      target_framework: ${{ matrix.net }}
+      specific_sha: ${{ inputs.specific_sha }}
+      show_all_fails: ${{ fromJSON(inputs.show_all_fails) }}
+      test_output_verbosity: minimal
+      test_run_timeout: 30
+      run_main: true
+      run_sql: true
+      run_extensions: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}
+
+  test_on_mysql97:
+    name: Tests on MySQL 9.7
+    if: ${{ inputs.mysql97 }}
+    strategy:
+      matrix:
+        net: [ 'net6.0', 'net7.0', 'net8.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+    with:
+      storage: mysql97
+      build_config: Release
+      target_framework: ${{ matrix.net }}
+      specific_sha: ${{ inputs.specific_sha }}
+      show_all_fails: ${{ fromJSON(inputs.show_all_fails) }}
+      test_output_verbosity: minimal
+      test_run_timeout: 30
+      run_main: true
+      run_sql: true
+      run_extensions: true
+      publish_raw_results: ${{ fromJSON(inputs.publish_raw_results) }}

@@ -87,7 +87,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql
         else {
           var parsingCulture = CultureInfo.InvariantCulture;
           TimeSpan baseOffset;
-          if (utcOffsetString.StartsWith("-")) {
+          if (utcOffsetString.StartsWith('-')) {
             if (!TimeSpan.TryParseExact(utcOffsetString, "\\-hh\\:mm", parsingCulture, TimeSpanStyles.AssumeNegative, out baseOffset))
               if(!TimeSpan.TryParseExact(utcOffsetString, "\\-hh", parsingCulture, TimeSpanStyles.AssumeNegative, out baseOffset))
                 throw new ArgumentException($"Server connection time zone '{connectionTimezone}' cannot be recongized.");

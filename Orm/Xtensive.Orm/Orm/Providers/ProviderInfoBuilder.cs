@@ -161,7 +161,7 @@ namespace Xtensive.Orm.Providers
         serverInfo.TemporaryTable,
         serverInfo.UniqueConstraint
       }
-        .Select(e => e==null ? int.MaxValue : e.MaxIdentifierLength)
+        .Select(static e => e==null ? int.MaxValue : e.MaxIdentifierLength)
         .Min();
 
       var supportedTypes = driver.TypeMappings.ReverseMappings.Values;

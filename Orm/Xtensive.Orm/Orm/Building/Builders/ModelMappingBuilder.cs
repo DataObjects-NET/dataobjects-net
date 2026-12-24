@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2012 Xtensive LLC.
+// Copyright (C) 2012 Xtensive LLC.
 // All rights reserved.
 // For conditions of distribution and use, see license.
 // Created by: Denis Krjuchkov
@@ -29,7 +29,7 @@ namespace Xtensive.Orm.Building.Builders
       var typesToProcess = domainModel.Types.AsEnumerable();
 
       if (isLegacy || configuration.IsMultidatabase)
-        typesToProcess = typesToProcess.Where(t => !t.IsSystem);
+        typesToProcess = typesToProcess.Where(static t => !t.IsSystem);
 
       foreach (var type in typesToProcess) {
         var primaryIndex = type.Indexes.FindFirst(IndexAttributes.Real | IndexAttributes.Primary);
@@ -47,7 +47,7 @@ namespace Xtensive.Orm.Building.Builders
 
       var keyGenerator = domainModel.Hierarchies
         .Select(h => h.Key.Sequence)
-        .Where(s => s!=null)
+        .Where(static s => s!=null)
         .Distinct();
 
       Func<MappingResolveResult, SchemaNode> nodeResolver;

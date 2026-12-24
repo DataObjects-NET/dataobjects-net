@@ -460,7 +460,7 @@ namespace Xtensive.Orm.Configuration.Elements
         PreferTypeIdsAsQueryParameters = PreferTypeIdsAsQueryParameters,
         FullTextChangeTrackingMode = ParseEnum<FullTextChangeTrackingMode>(FullTextChangeTrackingMode),
         VersioningConvention = VersioningConvention.ToNative(),
-        TagsLocation = (TagsLocation) Enum.Parse(typeof(TagsLocation), TagsLocation, true),
+        TagsLocation = ParseEnum<TagsLocation>(TagsLocation),
         MaxNumberOfConditions = MaxNumberOfConditions,
       };
 
@@ -481,8 +481,9 @@ namespace Xtensive.Orm.Configuration.Elements
     }
 
     private static T ParseEnum<T>(string value)
+      where T : struct
     {
-      return (T) Enum.Parse(typeof (T), value, true);
+      return Enum.Parse<T>(value, true);
     }
   }
 }
