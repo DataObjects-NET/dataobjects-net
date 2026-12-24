@@ -758,7 +758,7 @@ namespace Xtensive.Orm.Tests.Sql.MySQL
       var collation = schema.Collations["utf8mb4_general_ci"] ?? schema.CreateCollation("utf8mb4_general_ci");
       select.OrderBy.Add(SqlDml.Collate(customer["last_name"], collation));
 
-      Assert.IsTrue(CompareExecuteDataReader(nativeSql, select));
+      Assert.That(CompareExecuteDataReader(nativeSql, select), Is.True);
     }
 
     [Test]
@@ -775,7 +775,7 @@ namespace Xtensive.Orm.Tests.Sql.MySQL
       var collation = schema.Collations["utf8mb4_unicode_ci"] ?? schema.CreateCollation("utf8mb4_unicode_ci");
       select.OrderBy.Add(SqlDml.Collate(customer["last_name"], collation));
 
-      Assert.IsTrue(CompareExecuteDataReader(nativeSql, select));
+      Assert.That(CompareExecuteDataReader(nativeSql, select), Is.True);
     }
 
     [Test]
