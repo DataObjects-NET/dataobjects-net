@@ -744,6 +744,7 @@ namespace Xtensive.Orm.Tests.Sql.MySQL
     [Test]
     public void Test025_2()
     {
+      Require.ProviderVersionAtLeast(StorageProviderVersion.MySql57);
       Require.ProviderVersionAtMost(StorageProviderVersion.MySql80);
       string nativeSql = @"SELECT last_name FROM customer
                                     ORDER BY last_name 
