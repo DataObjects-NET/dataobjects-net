@@ -476,11 +476,20 @@ namespace Xtensive.Sql.Drivers.Sqlite.v3
 
     private static string ParseTypeName(string typeDefinition)
     {
-      var result = typeDefinition
-        .SkipWhile(char.IsWhiteSpace)
-        .TakeWhile(ch => char.IsLetterOrDigit(ch) || char.IsWhiteSpace(ch))
-        .ToArray();
-      return new string(result).ToLowerInvariant();
+      // Same semantics as SkipWhile(white-space)/TakeWhile(letter-or-digit-or-white-space),
+      // but without intermediate char[] and string allocations.
+      var span = typeDefinition.AsSpan();
+      var start = 0;
+      while (start < span.Length && char.IsWhiteSpace(span[start]))
+        start++;
+      var end = span.Length;
+      for (var i = start; i < span.Length; i++) {
+        if (!(char.IsLetterOrDigit(span[i]) || char.IsWhiteSpace(span[i]))) {
+          end = i;
+          break;
+        }
+      }
+      return span[start..end].ToString().ToLowerInvariant();
     }
 
     private static int ReadInt(IDataRecord row, int index)

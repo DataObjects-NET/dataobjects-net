@@ -1751,7 +1751,7 @@ namespace Xtensive.Orm
 
     private static readonly MethodInfo TupleCreateMethod =
       typeof(Tuple).GetMethods(BindingFlags.Public | BindingFlags.Static)
-        .Single(mi => mi.Name == nameof(Tuple.Create) && mi.GetGenericArguments().Length == 2);
+        .Single(static mi => mi.Name == nameof(Tuple.Create) && mi.GetGenericArguments().Length == 2);
 
     /// <summary>
     /// Asynchronously creates a <see cref="List{TSource}"/> from an <see cref="IQueryable{TSource}"/>
@@ -1938,7 +1938,7 @@ namespace Xtensive.Orm
         itemParam[0]);
       var query = source.Select(FastExpression.Lambda<Func<TSource, Tuple<TKey, TSource>>>(body, itemParam));
       var queryResult = await query.ExecuteAsync(cancellationToken).ConfigureAwait(false);
-      return queryResult.ToLookup(tuple => tuple.Item1, tuple => tuple.Item2);
+      return queryResult.ToLookup(static tuple => tuple.Item1, static tuple => tuple.Item2);
     }
 
     /// <summary>
@@ -1975,7 +1975,7 @@ namespace Xtensive.Orm
         ExpressionReplacer.ReplaceAll(valueSelector.Body, valueSelector.Parameters, itemParam));
       var query = source.Select(FastExpression.Lambda<Func<TSource, Tuple<TKey, TValue>>>(body, itemParam));
       var queryResult = await query.ExecuteAsync(cancellationToken).ConfigureAwait(false);
-      return queryResult.ToLookup(tuple => tuple.Item1, tuple => tuple.Item2);
+      return queryResult.ToLookup(static tuple => tuple.Item1, static tuple => tuple.Item2);
     }
 
     #endregion

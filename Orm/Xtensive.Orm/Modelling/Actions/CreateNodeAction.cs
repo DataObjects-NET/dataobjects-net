@@ -102,7 +102,7 @@ namespace Xtensive.Modelling.Actions
     {
       if (parameters!=null)
         arguments = arguments.Concat(parameters.Select(p => PathNodeReference.Resolve(model, p))).ToArray(arguments.Length + parameters.Length);
-      var argTypes = arguments.SelectToArray(a => a.GetType());
+      var argTypes = arguments.SelectToArray(static a => a.GetType());
       var ci = type.GetConstructor(argTypes);
       if (ci is null)
         return null;

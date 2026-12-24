@@ -82,11 +82,8 @@ namespace Xtensive.Orm.Providers.SqlServer
           .Append((node.MaxDistance.Value > (long) 4294967295)
             ? "MAX"
             : node.MaxDistance.Value.ToString(CultureInfo.InvariantCulture));
-        if (node.MatchOrder) {
-          _ = builder
-            .Append(CommaDelimiter)
-            .Append(node.MatchOrder.ToString(CultureInfo.InvariantCulture).ToUpper());
-        }
+        if (node.MatchOrder)
+          builder.Append(", TRUE");
       }
       _ = builder.Append(ClosingParenthesis);
     }

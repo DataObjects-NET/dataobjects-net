@@ -21,7 +21,7 @@ on:
       # provider
       - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
       - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
-      # main test project - any code change
+      # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
       - 'Orm/Xtensive.Orm.Tests/Upgrade/**'
@@ -54,7 +54,7 @@ on:
       # provider
       - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
       - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
-      # main test project - any code change
+      # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
       - 'Orm/Xtensive.Orm.Tests/Upgrade/**'
@@ -87,7 +87,7 @@ on:
       # provider
       - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
       - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
-      # main test project - any code change
+      # main test project - only most significant parts
       - 'Orm/Xtensive.Orm.Tests/Issues/**'
       - 'Orm/Xtensive.Orm.Tests/Storage/**'
       - 'Orm/Xtensive.Orm.Tests/Upgrade/**'

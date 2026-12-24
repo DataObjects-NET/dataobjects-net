@@ -309,7 +309,7 @@ namespace Xtensive.Orm.Providers
       if (node.Into != null) {
         Visit(node.Into);
       }
-      foreach (var value in node.ValueRows.SelectMany(row => row)) {
+      foreach (var value in node.ValueRows.SelectMany(static row => row)) {
         Visit(value);
       }
     }

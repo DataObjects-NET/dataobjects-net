@@ -1,7 +1,7 @@
 name: ⚙🐘🔅 Automated PostgreSQL 17.0 tests
 run-name: Tests on PostgreSQL 17.0 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
-#Hot run - covers majority of changes, for every DOTNET
+#Hot run - covers majority of changes, for every LTS DOTNET
 on:
   push:
     branches:
@@ -18,7 +18,7 @@ on:
       - '!Extensions/**.md'
       - '!Extensions/**.props'
       - '!Extensions/**.snk'
-      #main project
+      # main project
       - 'Orm/Xtensive.Orm/**'
       - '!Orm/Xtensive.Orm/**.csproj'
       # provider
@@ -60,7 +60,7 @@ on:
       - '!Extensions/**.md'
       - '!Extensions/**.props'
       - '!Extensions/**.snk'
-      #main project
+      # main project
       - 'Orm/Xtensive.Orm/**'
       - '!Orm/Xtensive.Orm/**.csproj'
       # provider
@@ -102,7 +102,7 @@ on:
       - '!Extensions/**.md'
       - '!Extensions/**.props'
       - '!Extensions/**.snk'
-      #main project
+      # main project
       - 'Orm/Xtensive.Orm/**'
       - '!Orm/Xtensive.Orm/**.csproj'
       # provider

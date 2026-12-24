@@ -147,7 +147,7 @@ namespace Xtensive.Sql.Model
     /// Gets the columns.
     /// </summary>
     /// <value>The columns.</value>
-    public override IList<DataTableColumn> Columns => TableColumns.SelectToArray(i => (DataTableColumn) i);
+    public override IList<DataTableColumn> Columns => TableColumns.SelectToArray(static i => (DataTableColumn) i);
 
     #endregion
 
@@ -157,7 +157,7 @@ namespace Xtensive.Sql.Model
     /// Gets the node constraints.
     /// </summary>
     /// <value>The constraints.</value>
-    IList<Constraint> IConstrainable.Constraints => constraints.SelectToArray(i => (Constraint) i);
+    IList<Constraint> IConstrainable.Constraints => constraints.SelectToArray(static i => (Constraint) i);
 
     #endregion
 

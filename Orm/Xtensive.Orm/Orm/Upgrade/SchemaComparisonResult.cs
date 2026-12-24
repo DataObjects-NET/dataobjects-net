@@ -69,8 +69,8 @@ namespace Xtensive.Orm.Upgrade
     {
       return string.Format(Strings.SchemaComparisonResultFormat,
         SchemaComparisonStatus,
-        HasUnsafeActions.ToString().ToLower(),
-        HasColumnTypeChanges.ToString().ToLower(),
+        HasUnsafeActions.ToString().ToLowerInvariant(),
+        HasColumnTypeChanges.ToString().ToLowerInvariant(),
         IsCompatibleInLegacyMode.HasValue ? IsCompatibleInLegacyMode.Value.ToString() : Strings.Unknown,
         UnsafeActions.Any() ? UnsafeActions.ToDelimitedString(Environment.NewLine).Indent(2) : string.Empty,
         Hints!=null ? Hints.ToString().Indent(2) : string.Empty,

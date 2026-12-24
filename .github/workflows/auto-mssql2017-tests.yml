@@ -1,6 +1,7 @@
 name: ⚙📚 Automated MS SQL Server 2017 tests
 run-name: Tests on MS SQL Server 2017 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
+# Freezing-cold Run - minimal scope of changes, single DOTNET
 on:
   push:
     branches:
@@ -11,31 +12,12 @@ on:
       - 'Containers/mssql/do-mssql-2017'
       - 'Containers/mssql/**.sh'
       - 'Containers/mssql/**.sql'
-      # main project - most common part, that may have changes that affect
-      - 'Orm/Xtensive.Orm/Orm/Providers/**'
-      - 'Orm/Xtensive.Orm/Orm/Rse/**'
-      - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
-      - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/**'
-      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
-      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
-      # main test project - any code change
-      - 'Orm/Xtensive.Orm.Tests/Issues/**'
-      - 'Orm/Xtensive.Orm.Tests/Storage/**'
-      - 'Orm/Xtensive.Orm.Tests/Upgrade/**'
-      # sql tests - general and provider-specific
-      - 'Orm/Xtensive.Orm.Tests.Sql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Firebird/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/MySQL/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Oracle/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/PostgreSql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Sqlite/**'
-      #- '!Orm/Xtensive.Orm.Tests.Sql/SqlServer/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServerCe/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/**.csproj'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
+
   pull_request:
     branches:
       - 'master'
@@ -44,29 +26,9 @@ on:
       - 'Containers/mssql/do-mssql-2017'
       - 'Containers/mssql/**.sh'
       - 'Containers/mssql/**.sql'
-      # main project - most common part, that may have changes that affect
-      - 'Orm/Xtensive.Orm/Orm/Providers/**'
-      - 'Orm/Xtensive.Orm/Orm/Rse/**'
-      - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
-      - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/**'
-      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
-      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
-      # main test project - any code change
-      - 'Orm/Xtensive.Orm.Tests/Issues/**'
-      - 'Orm/Xtensive.Orm.Tests/Storage/**'
-      - 'Orm/Xtensive.Orm.Tests/Upgrade/**'
-      # sql tests - general and provider-specific
-      - 'Orm/Xtensive.Orm.Tests.Sql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Firebird/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/MySQL/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Oracle/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/PostgreSql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Sqlite/**'
-      #- '!Orm/Xtensive.Orm.Tests.Sql/SqlServer/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServerCe/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/**.csproj'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 
@@ -78,29 +40,9 @@ on:
       - 'Containers/mssql/do-mssql-2017'
       - 'Containers/mssql/**.sh'
       - 'Containers/mssql/**.sql'
-      # main project - most common part, that may have changes that affect
-      - 'Orm/Xtensive.Orm/Orm/Providers/**'
-      - 'Orm/Xtensive.Orm/Orm/Rse/**'
-      - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
-      - 'Orm/Xtensive.Orm/Sql/**'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/**'
-      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
-      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
-      # main test project - any code change
-      - 'Orm/Xtensive.Orm.Tests/Issues/**'
-      - 'Orm/Xtensive.Orm.Tests/Storage/**'
-      - 'Orm/Xtensive.Orm.Tests/Upgrade/**'
-      # sql tests - general and provider-specific
-      - 'Orm/Xtensive.Orm.Tests.Sql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Firebird/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/MySQL/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Oracle/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/PostgreSql/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/Sqlite/**'
-      #- '!Orm/Xtensive.Orm.Tests.Sql/SqlServer/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/SqlServerCe/**'
-      - '!Orm/Xtensive.Orm.Tests.Sql/**.csproj'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
+      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 

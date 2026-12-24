@@ -296,13 +296,13 @@ namespace Xtensive.Modelling
 
             var nested = GetNestedProperty(pair.Key);
             if (nested != null) {
-              ea.Execute(x => x.Validate(), nested);
+              ea.Execute(static x => x.Validate(), nested);
               continue;
             }
 
             var value = GetProperty(pair.Key);
             if (value is Node pathNode) {
-              ea.Execute(x => x.ValidateState(), pathNode);
+              ea.Execute(static x => x.ValidateState(), pathNode);
             }
           }
           ea.Complete();

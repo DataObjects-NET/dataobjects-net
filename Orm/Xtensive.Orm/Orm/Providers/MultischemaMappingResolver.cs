@@ -73,8 +73,8 @@ namespace Xtensive.Orm.Providers
       defaultSchema = configuration.DefaultSchema;
 
       extractionTasks = configuration.MappingRules
-        .Select(r => r.Schema)
-        .Where(s => !string.IsNullOrEmpty(s))
+        .Select(static r => r.Schema)
+        .Where(static s => !string.IsNullOrEmpty(s))
         .Append(configuration.DefaultSchema)
         .Distinct()
         .Select(s => new SqlExtractionTask(defaultSchemaInfo.Database, schemaMapping.Apply(s)))

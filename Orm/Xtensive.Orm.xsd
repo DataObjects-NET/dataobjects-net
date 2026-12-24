@@ -56,7 +56,7 @@
                   <xs:attribute name="connectionInitializationSql" type="xs:string" use="optional"/>
                   <xs:attribute name="shareStorageSchemaOverNodes" type="xs:boolean" default="false" use="optional"/>
                   <xs:attribute name="ensureConnectionIsAlive" type="xs:boolean" default="true" use="optional"/>
-                  <xs:attribute name="tagLocation" type="tagLocation" default="Default" use="optional"/>
+                  <xs:attribute name="tagsLocation" type="tagsLocation" default="Default" use="optional"/>
                   <xs:attribute name="maxNumberOfConditions" type="numberOfConditions" default="256" use="optional"/>
                 </xs:complexType>
               </xs:element>
@@ -337,7 +337,7 @@
     </xs:restriction>
   </xs:simpleType>
 
-  <xs:simpleType name="tagLocation">
+  <xs:simpleType name="tagsLocation">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Nowhere" />
       <xs:enumeration value="BeforeStatement" />

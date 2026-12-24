@@ -1,4 +1,4 @@
-FROM firebirdsql/firebird:3.0.10
+FROM firebirdsql/firebird:3.0.14
 
 COPY init-firebird-instance.sh /docker-entrypoint-initdb.d/
 

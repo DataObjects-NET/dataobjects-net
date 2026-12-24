@@ -21,7 +21,7 @@ namespace Xtensive.Orm.Building.Builders
     {
       var modelDef = context.ModelDef;
       var model = context.Model;
-      var indexLookup = modelDef.FullTextIndexes.Where(index => !index.Type.IsStructure).ToLookup(fi => model.Types[fi.Type.UnderlyingType].Hierarchy);
+      var indexLookup = modelDef.FullTextIndexes.Where(static index => !index.Type.IsStructure).ToLookup(fi => model.Types[fi.Type.UnderlyingType].Hierarchy);
       foreach (var hierarchyIndexes in indexLookup) {
         var root = hierarchyIndexes.Key.Root;
         switch(hierarchyIndexes.Key.InheritanceSchema) {
@@ -46,7 +46,7 @@ namespace Xtensive.Orm.Building.Builders
         throw new DomainBuilderException(string.Format(Strings.ExUnableToBuildFulltextIndexesForHierarchyWithInheritanceSchemaClassTable, root.Name));
       var descendants = root.AllDescendants.Append(root);
       var indexDef = indexesToDefine[0];
-      var primaryIndex = root.Indexes.Single(i => i.IsPrimary && !i.IsVirtual);
+      var primaryIndex = root.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual);
       var name = context.NameBuilder.BuildFullTextIndexName(root);
       var index = new FullTextIndexInfo(primaryIndex, name);
       foreach (var fullTextFieldDef in indexDef.Fields) {
@@ -61,7 +61,7 @@ namespace Xtensive.Orm.Building.Builders
     private void BuildFullTextIndexesSingleTable(TypeInfo root, IEnumerable<FullTextIndexDef> hierarchyIndexes)
     {
       var model = context.Model;
-      var primaryIndex = root.Indexes.Single(i => i.IsPrimary && !i.IsVirtual);
+      var primaryIndex = root.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual);
       var name = context.NameBuilder.BuildFullTextIndexName(root);
       var index = new FullTextIndexInfo(primaryIndex, name);
       var types = new HashSet<TypeInfo>();
@@ -85,10 +85,10 @@ namespace Xtensive.Orm.Building.Builders
 
       foreach (var typeIndexDef in indexDefs) {
         var type = typeIndexDef.Key;
-        var primaryIndex = type.Indexes.Single(i => i.IsPrimary && !i.IsVirtual);
+        var primaryIndex = type.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual);
         var name = context.NameBuilder.BuildFullTextIndexName(root);
         var index = new FullTextIndexInfo(primaryIndex, name);
-        foreach (var fullTextFieldDef in typeIndexDef.Value.SelectMany(def => def.Fields)) {
+        foreach (var fullTextFieldDef in typeIndexDef.Value.SelectMany(static def => def.Fields)) {
           var fullTextColumn = GetFullTextColumn(type, fullTextFieldDef);
           index.Columns.Add(fullTextColumn);
         }
@@ -125,7 +125,7 @@ namespace Xtensive.Orm.Building.Builders
 
       var indexDefs = hierarchyIndexes.ToDictionary(
         ftid => model.Types[ftid.Type.UnderlyingType],
-        ftid => new List<FullTextIndexDef>() {ftid});
+        static ftid => new List<FullTextIndexDef>() {ftid});
 
       while (processQueue.TryDequeue(out var type)) {
         List<FullTextIndexDef> indexes;

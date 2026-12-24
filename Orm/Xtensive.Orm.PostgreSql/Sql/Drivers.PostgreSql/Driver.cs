@@ -70,7 +70,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql
     {
       // There is no guaranteed way to detect a operation timeout.
       // We simply check that error message says something about CommandTimeout connection parameter.
-      if (serverSideException.Message.ToUpperInvariant().Contains("COMMANDTIMEOUT")) {
+      if (serverSideException.Message.Contains("COMMANDTIMEOUT", StringComparison.OrdinalIgnoreCase)) {
         return SqlExceptionType.OperationTimeout;
       }
 

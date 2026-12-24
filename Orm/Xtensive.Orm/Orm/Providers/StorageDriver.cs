@@ -129,9 +129,9 @@ namespace Xtensive.Orm.Providers
     {
       var tablesToFix =
         result.Catalogs
-          .SelectMany(c => c.Schemas)
-          .SelectMany(s => s.Tables)
-          .Where(t => t.Name.EndsWith("-Generator", StringComparison.Ordinal)
+          .SelectMany(static c => c.Schemas)
+          .SelectMany(static s => s.Tables)
+          .Where(static t => t.Name.EndsWith("-Generator", StringComparison.Ordinal)
             && t.TableColumns.Count==1
             && t.TableColumns[0].SequenceDescriptor==null);
 
@@ -145,7 +145,7 @@ namespace Xtensive.Orm.Providers
     {
       // Don't bother about tables for diagramming
 
-      foreach (var schema in result.Catalogs.SelectMany(c => c.Schemas)) {
+      foreach (var schema in result.Catalogs.SelectMany(static c => c.Schemas)) {
         var tables = schema.Tables;
         var sysdiagrams = tables["sysdiagrams"];
         if (sysdiagrams!=null)

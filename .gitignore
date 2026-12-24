@@ -23,6 +23,7 @@ bin
 Bin
 obj
 _Build
+_LLMMemory
 _Work
 .vs
 .idea

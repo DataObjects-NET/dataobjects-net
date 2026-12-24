@@ -29,7 +29,7 @@ namespace Xtensive.Collections.Graphs
     /// <summary>
     /// Gets a sequence of graph edges.
     /// </summary>
-    public IEnumerable<TEdge> Edges => Nodes.SelectMany(node => node.OutgoingEdges.Cast<TEdge>());
+    public IEnumerable<TEdge> Edges => Nodes.SelectMany(static node => node.OutgoingEdges.Cast<TEdge>());
 
     /// <summary>
     /// Creates a mutable copy of the graph.
