@@ -1,4 +1,4 @@
-name: ⚙📚🔅 Automated MS SQL Server 2019 tests
+name: ⚙📚 Automated MS SQL Server 2019 tests
 run-name: Tests on MS SQL Server 2019 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
 # Cold Run - reduced scope of changes, single DOTNET

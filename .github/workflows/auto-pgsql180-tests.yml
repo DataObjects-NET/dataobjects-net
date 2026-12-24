@@ -1,4 +1,4 @@
-name: ⚙🐘 Automated PostgreSQL 18.0 tests
+name: ⚙🐘🔅 Automated PostgreSQL 18.0 tests
 run-name: Tests on PostgreSQL 18.0 tests triggered by '${{ github.event_name }}'. Run No ${{ github.run_number }}.
 
 # Warm Run - fairly big scope of changes, single DOTNET
