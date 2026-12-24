@@ -1564,24 +1564,6 @@ namespace Xtensive.Sql.Compiler
       else {
         _ = output.Append(literalValue.ToString());
       }
-
-      //switch (literalValue) {
-      //  case TimeSpan timeSpan:
-      //    _ = output.Append(SqlHelper.TimeSpanToString(timeSpan, TimeSpanFormatString));
-      //    break;
-      //  case Guid:
-      //  case byte[]:
-      //    throw new NotSupportedException(string.Format(Strings.ExTranslationOfLiteralOfTypeXIsNotSupported, literalType.GetShortName()));
-      //  case DateOnly dateOnly:
-      //    _ = output.Append(dateOnly.ToString(DateOnlyFormatString, DateTimeFormat));
-      //    break;
-      //  case TimeOnly timeOnly:
-      //    _ = output.Append(timeOnly.ToString(TimeOnlyFormatString, DateTimeFormat));
-      //    break;
-      //  default:
-      //    _ = output.Append(literalValue.ToString());
-      //    break;
-      //}
     }
 
     /// <summary>

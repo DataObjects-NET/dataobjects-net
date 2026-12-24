@@ -577,51 +577,6 @@ namespace Xtensive.Sql.Drivers.SqlServer.v13
       else {
         base.Translate(context, literalValue);
       }
-
-
-
-      //switch (literalValue) {
-      //  case char:
-      //  case string:
-      //    TranslateString(output, literalValue.ToString());
-      //    break;
-      //  case TimeSpan v:
-      //    _ = output.Append(v.Ticks * 100);
-      //    break;
-      //  case bool v:
-      //    _ = output.Append(v ? "cast(1 as bit)" : "cast(0 as bit)");
-      //    break;
-      //  case DateTime dateTime:
-      //    var dateTimeRange = (ValueRange<DateTime>) Driver.ServerInfo.DataTypes.DateTime.ValueRange;
-      //    var newDateTime = ValueRangeValidator.Correct(dateTime, dateTimeRange);
-      //    _ = output.Append(newDateTime.ToString(DateTimeFormatString));
-      //    break;
-      //  case byte[] array:
-      //    var builder = output.StringBuilder;
-      //    _ = builder.EnsureCapacity(builder.Length + 2 * (array.Length + 1));
-      //    _ = builder.Append("0x")
-      //      .AppendHexArray(array);
-      //    break;
-      //  case Guid guid:
-      //    TranslateString(output, guid.ToString());
-      //    break;
-      //  case long v:
-      //    _ = output.Append($"CAST({v} as BIGINT)");
-      //    break;
-      //  case DateOnly dateOnly:
-      //    var dateOnlyRange = (ValueRange<DateTime>) Driver.ServerInfo.DataTypes.DateTime.ValueRange;
-      //    var newDateOnly = ValueRangeValidator.Correct(dateOnly.ToDateTime(TimeOnly.MinValue), dateOnlyRange).Date;
-      //    _ = output.Append(newDateOnly.ToString(DateOnlyFormatString, DateTimeFormat));
-      //    break;
-      //  case DateTimeOffset dateTimeOffset:
-      //    var dateTimeOffsetRange = (ValueRange<DateTimeOffset>) Driver.ServerInfo.DataTypes.DateTimeOffset.ValueRange;
-      //    var newDateTimeOffset = ValueRangeValidator.Correct(dateTimeOffset, dateTimeOffsetRange);
-      //    _ = context.Output.Append(newDateTimeOffset.ToString(DateTimeOffsetFormatString));
-      //    break;
-      //  default:
-      //    base.Translate(context, literalValue);
-      //    break;
-      //}
     }
 
     /// <inheritdoc/>

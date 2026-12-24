@@ -126,28 +126,6 @@ namespace Xtensive.Sql.Drivers.Sqlite.v3
       }
       else
         base.Translate(context, literalValue);
-
-
-      //switch (literalValue) {
-      //  case bool v:
-      //    _ = output.Append(v ? '1' : '0');
-      //    break;
-      //  case byte[] values:
-      //    TranslateByteArray(output.StringBuilder, values);
-      //    break;
-      //  case Guid guid:
-      //    TranslateByteArray(output.StringBuilder, guid.ToByteArray());
-      //    break;
-      //  case TimeSpan timeSpan:
-      //    _ = output.Append(timeSpan.Ticks * 100);
-      //    break;
-      //  case DateTimeOffset dt:
-      //    _ = output.Append(dt.ToString(DateTimeOffsetFormatString, DateTimeFormat));
-      //    break;
-      //  default:
-      //    base.Translate(context, literalValue);
-      //    break;
-      //}
     }
 
     private void TranslateByteArray(StringBuilder sb, byte[] bytes)

@@ -221,28 +221,6 @@ namespace Xtensive.Sql.Drivers.Oracle.v09
       }
       else
         base.Translate(context, literalValue);
-
-      //switch (literalValue) {
-      //  case bool v:
-      //    _ = output.Append(v ? "1" : "0");
-      //    break;
-      //  case byte[] values:
-      //    var builder = output.StringBuilder;
-      //    _ = builder.EnsureCapacity(builder.Length + 2 * (values.Length + 1));
-      //    _ = builder.Append('\'')
-      //      .AppendHexArray(values)
-      //      .Append('\'');
-      //    break;
-      //  case Guid guid:
-      //    TranslateString(output, SqlHelper.GuidToString(guid));
-      //    break;
-      //  case DateTimeOffset dt:
-      //    _ = output.Append(dt.ToString(DateTimeOffsetFormatString));
-      //    break;
-      //  default:
-      //    base.Translate(context, literalValue);
-      //    break;
-      //}
     }
 
     /// <inheritdoc/>

@@ -112,31 +112,6 @@ namespace Xtensive.Sql.Drivers.Firebird.v3_0
       }
       else
         base.Translate(context, literalValue);
-
-      //switch (literalValue) {
-      //  case bool v:
-      //    _ = output.Append(v ? '1' : '0');
-      //    break;
-      //  case ulong v:
-      //    TranslateString(output, v.ToString());
-      //    break;
-      //  case byte[] values:
-      //    var builder = output.StringBuilder;
-      //    _ = builder.EnsureCapacity(builder.Length + 2 * (values.Length + 1));
-      //    _ = builder.Append("x'")
-      //      .AppendHexArray(values)
-      //      .Append('\'');
-      //    break;
-      //  case Guid guid:
-      //    TranslateString(output, SqlHelper.GuidToString(guid));
-      //    break;
-      //  case TimeSpan timeSpan:
-      //    _ = output.Append(timeSpan.Ticks * 100);
-      //    break;
-      //  default:
-      //    base.Translate(context, literalValue);
-      //    break;
-      //}
     }
 
     /// <inheritdoc/>
