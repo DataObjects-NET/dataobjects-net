@@ -13,15 +13,8 @@ on:
       - 'Containers/postgres/**.sh'
       - 'Containers/postgres/**.sql'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_1/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_2/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_3/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_4/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_1/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v10_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v12_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 
@@ -34,15 +27,8 @@ on:
       - 'Containers/postgres/**.sh'
       - 'Containers/postgres/**.sql'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_1/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_2/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_3/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_4/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_1/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v10_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v12_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 
@@ -55,15 +41,8 @@ on:
       - 'Containers/postgres/**.sh'
       - 'Containers/postgres/**.sql'
       # provider
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_1/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_2/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_3/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v8_4/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v9_1/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v10_0/**'
-      - 'Orm/Xtensive.Orm.PostgreSql/Sql.Drivers.PostgreSql/v12_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v11_0/**'
+      - 'Orm/Xtensive.Orm.PostgreSql/Sql/Drivers.PostgreSql/v12_0/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
 

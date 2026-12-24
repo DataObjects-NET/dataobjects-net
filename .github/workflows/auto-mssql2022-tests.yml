@@ -22,14 +22,9 @@ on:
       - 'Orm/Xtensive.Orm/**'
       - '!Orm/Xtensive.Orm/**.csproj'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v09/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v10/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v11/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v12/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v15/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v16/**'
+      - 'Orm/Xtensive.Orm.SqlServer/**'
+      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
+      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/**'
       - '!Orm/Xtensive.Orm.Tests/**.csproj'
@@ -47,7 +42,7 @@ on:
       - 'Weaver/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
-      
+
   pull_request:
     branches:
       - 'master'
@@ -66,14 +61,9 @@ on:
       - 'Orm/Xtensive.Orm/**'
       - '!Orm/Xtensive.Orm/**.csproj'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v09/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v10/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v11/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v12/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v15/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v16/**'
+      - 'Orm/Xtensive.Orm.SqlServer/**'
+      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
+      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/**'
       - '!Orm/Xtensive.Orm.Tests/**.csproj'
@@ -110,14 +100,9 @@ on:
       - 'Orm/Xtensive.Orm/**'
       - '!Orm/Xtensive.Orm/**.csproj'
       # provider
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v09/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v10/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v11/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v12/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v13/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v15/**'
-      - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v16/**'
+      - 'Orm/Xtensive.Orm.SqlServer/**'
+      - '!Orm/Xtensive.Orm.SqlServer/**.csproj'
+      - '!Orm/Xtensive.Orm.SqlServer/NuGetContent/**'
       # main test project - any code change
       - 'Orm/Xtensive.Orm.Tests/**'
       - '!Orm/Xtensive.Orm.Tests/**.csproj'

@@ -155,8 +155,8 @@ jobs:
     if: ${{ inputs.mysql94 }}
     strategy:
       matrix:
-        net: [ 'net6.0', 'net7.0', 'net8.0' ]
-    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+        net: [ 'net8.0', 'net10.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@master
     with:
       storage: mysql94
       build_config: Release
@@ -175,8 +175,8 @@ jobs:
     if: ${{ inputs.mysql95 }}
     strategy:
       matrix:
-        net: [ 'net6.0', 'net7.0', 'net8.0' ]
-    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+        net: [ 'net8.0', 'net10.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@master
     with:
       storage: mysql95
       build_config: Release
@@ -195,8 +195,8 @@ jobs:
     if: ${{ inputs.mysql96 }}
     strategy:
       matrix:
-        net: [ 'net6.0', 'net7.0', 'net8.0' ]
-    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+        net: [ 'net8.0', 'net10.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@master
     with:
       storage: mysql96
       build_config: Release
@@ -215,8 +215,8 @@ jobs:
     if: ${{ inputs.mysql97 }}
     strategy:
       matrix:
-        net: [ 'net6.0', 'net7.0', 'net8.0' ]
-    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@7.2
+        net: [ 'net8.0', 'net10.0' ]
+    uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@master
     with:
       storage: mysql97
       build_config: Release

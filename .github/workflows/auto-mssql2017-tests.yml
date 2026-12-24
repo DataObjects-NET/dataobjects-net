@@ -17,7 +17,7 @@ on:
       - 'Orm/Xtensive.Orm.SqlServer/Sql.Drivers.SqlServer/v14/**'
       # ability to trigger on demand
       - 'TestFileForBuildServerTests.txt'
-      
+
   pull_request:
     branches:
       - 'master'

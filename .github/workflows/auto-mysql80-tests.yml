@@ -18,10 +18,6 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       #provider
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_0/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_1/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_5/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_6/**'
       - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_7/**'
       - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v8_0/**'
       # main test project - only most significant parts
@@ -55,10 +51,6 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       #provider
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_0/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_1/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_5/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_6/**'
       - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_7/**'
       - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v8_0/**'
       # main test project - only most significant parts
@@ -92,10 +84,6 @@ on:
       - 'Orm/Xtensive.Orm/Orm/Upgrade/**'
       - 'Orm/Xtensive.Orm/Sql/**'
       #provider
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_0/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_1/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_5/**'
-      - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_6/**'
       - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v5_7/**'
       - 'Orm/Xtensive.Orm.MySql/Sql.Drivers.MySql/v8_0/**'
       # main test project - only most significant parts
