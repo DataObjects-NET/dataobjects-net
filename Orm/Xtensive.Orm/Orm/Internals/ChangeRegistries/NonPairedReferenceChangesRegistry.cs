@@ -47,9 +47,9 @@ namespace Xtensive.Orm.Internals
     private readonly IDictionary<Identifier, HashSet<EntityState>> addedReferences = new Dictionary<Identifier, HashSet<EntityState>>();
     private readonly object accessGuard = new();
 
-    public int RemovedReferencesCount => removedReferences.Values.Sum(el => el.Count);
+    public int RemovedReferencesCount => removedReferences.Values.Sum(static el => el.Count);
 
-    public int AddedReferencesCount => addedReferences.Values.Sum(el => el.Count);
+    public int AddedReferencesCount => addedReferences.Values.Sum(static el => el.Count);
 
     public IEnumerable<EntityState> GetRemovedReferencesTo(EntityState target, AssociationInfo association)
     {

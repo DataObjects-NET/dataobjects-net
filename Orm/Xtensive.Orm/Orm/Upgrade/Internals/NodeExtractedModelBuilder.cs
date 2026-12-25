@@ -52,7 +52,7 @@ namespace Xtensive.Orm.Upgrade.Internals
 
     private IList<string> GetCurrentExtratableCatalogs()
     {
-      return mappingResolver.GetSchemaTasks().GroupBy(t => t.Catalog).Select(t=>t.Key).ToList();
+      return mappingResolver.GetSchemaTasks().GroupBy(t => t.Catalog).Select(static t=>t.Key).ToList();
     }
 
     private IList<Catalog> GetDefaultNodeCatalogs()

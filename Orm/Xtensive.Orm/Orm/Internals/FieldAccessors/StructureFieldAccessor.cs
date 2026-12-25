@@ -39,7 +39,7 @@ namespace Xtensive.Orm.Internals.FieldAccessors
 
     static StructureFieldAccessor()
     {
-       Constructor = (obj, field) => Activator.CreateStructure(field.ValueType, obj, field);
+       Constructor = static (obj, field) => Activator.CreateStructure(field.ValueType, obj, field);
     }
   }
 }

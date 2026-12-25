@@ -764,7 +764,7 @@ namespace Xtensive.Orm
         field = TypeInfo.FieldMap[field];
       // Building adapter container if necessary
       if (fieldAdapters == null) {
-        int maxAdapterIndex = TypeInfo.Fields.Select(f => f.AdapterIndex).Max();
+        int maxAdapterIndex = TypeInfo.Fields.Select(static f => f.AdapterIndex).Max();
         fieldAdapters = new IFieldValueAdapter[maxAdapterIndex + 1];
       }
 

@@ -424,11 +424,11 @@ namespace Xtensive.Orm.Building.Builders
 
     private Pair<string, Direction> ParseFieldName(string fieldName)
     {
-      if (fieldName.EndsWith(":DESC", StringComparison.InvariantCultureIgnoreCase)) {
+      if (fieldName.EndsWith(":DESC", StringComparison.OrdinalIgnoreCase)) {
         return new Pair<string, Direction>(fieldName.Substring(0, fieldName.Length - 5), Direction.Negative);
       }
 
-      if (fieldName.EndsWith(":ASC", StringComparison.InvariantCultureIgnoreCase)) {
+      if (fieldName.EndsWith(":ASC", StringComparison.OrdinalIgnoreCase)) {
         fieldName = fieldName.Substring(0, fieldName.Length - 4);
       }
 

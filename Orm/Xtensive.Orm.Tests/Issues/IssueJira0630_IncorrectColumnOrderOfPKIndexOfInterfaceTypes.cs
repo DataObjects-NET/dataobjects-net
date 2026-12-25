@@ -627,7 +627,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IA : IEntity
   {
-    [Field]
+    [Field(Length = 256)]
     string AStringField { get; set; }
 
     [Field]
@@ -651,7 +651,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IE : IEntity
   {
-    [Field]
+    [Field(Length = 256)]
     string EStringField { get; set; }
 
     [Field]
@@ -675,7 +675,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IH : IEntity
   {
-    [Field]
+    [Field(Length = 256)]
     string HStringField { get; set; }
 
     [Field]
@@ -703,7 +703,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IAH : IA, IH
   {
-    [Field]
+    [Field(Length = 256)]
     string AHStringField { get; set; }
 
     [Field]
@@ -727,7 +727,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IHA : IH, IA
   {
-    [Field]
+    [Field(Length = 256)]
     string HAStringField { get; set; }
 
     [Field]
@@ -755,7 +755,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IHAE : IH, IA, IE
   {
-    [Field]
+    [Field(Length = 256)]
     string HAEStringField { get; set; }
 
     [Field]
@@ -779,7 +779,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IHEA : IH, IE, IA
   {
-    [Field]
+    [Field(Length = 256)]
     string HEAStringField { get; set; }
 
     [Field]
@@ -807,7 +807,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IAHandE : IAH, IE
   {
-    [Field]
+    [Field(Length = 256)]
     string AHandEStringField { get; set; }
 
     [Field]
@@ -831,7 +831,7 @@ namespace Xtensive.Orm.Tests.Issues.IssueJira0630_IncorrectColumnOrderOfPKIndexO
 
   public interface IEandAH : IE, IAH
   {
-    [Field]
+    [Field(Length = 256)]
     string EandAHStringField { get; set; }
 
     [Field]

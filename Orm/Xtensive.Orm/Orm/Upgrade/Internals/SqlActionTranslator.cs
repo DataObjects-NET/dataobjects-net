@@ -757,7 +757,7 @@ namespace Xtensive.Orm.Upgrade
       var deleteFromAncestorTableActions = new List<DataAction>();
       foreach (var deleteAction in deleteActions) {
         var hint = deleteAction.DataHint as DeleteDataHint;
-        if (hint.Identities.Any(pair => !pair.IsIdentifiedByConstant))
+        if (hint.Identities.Any(static pair => !pair.IsIdentifiedByConstant))
           deleteFromConnectorTableActions.Add(deleteAction);
         else
           deleteFromAncestorTableActions.Add(deleteAction);
@@ -1206,9 +1206,9 @@ namespace Xtensive.Orm.Upgrade
     /// with specific hint parameters.</exception>
     private SqlExpression CreateConditionalExpression(DataHint hint, SqlTableRef table)
     {
-      if (hint.Identities.Any(pair => !pair.IsIdentifiedByConstant)) {
+      if (hint.Identities.Any(static pair => !pair.IsIdentifiedByConstant)) {
         var identityColumnPairs = hint.Identities
-          .Where(pair => !pair.IsIdentifiedByConstant).Select(pair =>
+          .Where(static pair => !pair.IsIdentifiedByConstant).Select(pair =>
             new Pair<StorageColumnInfo, StorageColumnInfo>(
               sourceModel.Resolve(pair.Target, true) as StorageColumnInfo,
               sourceModel.Resolve(pair.Source, true) as StorageColumnInfo)).ToArray();

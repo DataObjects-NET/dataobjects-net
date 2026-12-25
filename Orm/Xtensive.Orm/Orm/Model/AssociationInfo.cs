@@ -201,12 +201,12 @@ namespace Xtensive.Orm.Model
         case Multiplicity.ZeroToMany:
         case Multiplicity.ManyToMany:
           if (IsMaster)
-            UnderlyingIndex = auxiliaryType.Indexes.Where(indexInfo => indexInfo.IsSecondary).First();
+            UnderlyingIndex = auxiliaryType.Indexes.Where(static indexInfo => indexInfo.IsSecondary).First();
           else
-            UnderlyingIndex = Reversed.AuxiliaryType.Indexes.Where(indexInfo => indexInfo.IsSecondary).Skip(1).First();
+            UnderlyingIndex = Reversed.AuxiliaryType.Indexes.Where(static indexInfo => indexInfo.IsSecondary).Skip(1).First();
 
           if (!OwnerType.IsInterface) {
-            var foreignKeySegment = new Segment<int>(OwnerType.Columns.Count(c => c.IsPrimaryKey), TargetType.Columns.Count(c => c.IsPrimaryKey));
+            var foreignKeySegment = new Segment<int>(OwnerType.Columns.Count(static c => c.IsPrimaryKey), TargetType.Columns.Count(static c => c.IsPrimaryKey));
             foreignKeyExtractor = new SegmentTransform(true, UnderlyingIndex.TupleDescriptor, foreignKeySegment);
           }
           break;

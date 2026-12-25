@@ -58,12 +58,12 @@ namespace Xtensive.Orm.Building.Builders
 
       // Generate type identifiers for remaining types
       var typeGroups = GetTypesWithoutTypeId(registry)
-        .GroupBy(t => t.MappingDatabase ?? string.Empty)
-        .OrderBy(g => g.Key);
+        .GroupBy(static t => t.MappingDatabase ?? string.Empty)
+        .OrderBy(static g => g.Key);
 
       foreach (var group in typeGroups) {
         var sequence = GetTypeIdSequence(registry, group.Key);
-        foreach (var type in group.OrderBy(i => i.Name))
+        foreach (var type in group.OrderBy(static i => i.Name))
           registry.Register(sequence.GetNextValue(), type);
       }
     }
@@ -100,12 +100,12 @@ namespace Xtensive.Orm.Building.Builders
     {
       return
         domain.Model.Types.Where(
-          t => t.IsEntity && t.IsSystem && t.TypeId != TypeInfo.NoTypeId && t.TypeId < TypeInfo.MinTypeId);
+          static t => t.IsEntity && t.IsSystem && t.TypeId != TypeInfo.NoTypeId && t.TypeId < TypeInfo.MinTypeId);
     }
 
     private IEnumerable<TypeInfo> GetTypesWithoutTypeId()
     {
-      return domain.Model.Types.Where(t => t.IsEntity && t.TypeId==TypeInfo.NoTypeId);
+      return domain.Model.Types.Where(static t => t.IsEntity && t.TypeId==TypeInfo.NoTypeId);
     }
 
     private IEnumerable<TypeInfo> GetTypesWithoutTypeId(TypeIdRegistry registry)

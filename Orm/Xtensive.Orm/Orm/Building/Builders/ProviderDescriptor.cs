@@ -39,9 +39,9 @@ namespace Xtensive.Orm.Building.Builders
       var providerAssembly = GetProviderAssembly(providerName);
 
       var entry = providerAssembly.GetTypes()
-        .Where(type => type.IsPublicNonAbstractInheritorOf(typeof (HandlerFactory)))
-        .Where(type => type.IsDefined(typeof (ProviderAttribute), false))
-        .Select(type => (HandlerFactory: type, Attribute: type.GetAttribute<ProviderAttribute>()))
+        .Where(static type => type.IsPublicNonAbstractInheritorOf(typeof (HandlerFactory)))
+        .Where(static type => type.IsDefined(typeof (ProviderAttribute), false))
+        .Select(static type => (HandlerFactory: type, Attribute: type.GetAttribute<ProviderAttribute>()))
         .SingleOrDefault(e => e.Attribute.Name == providerName);
 
       if (entry == default)

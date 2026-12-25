@@ -46,21 +46,21 @@ namespace Xtensive.Orm.Building.Builders
     {
       var linqExtensionProvider = (IMemberCompilerProvider<Expression>) GetProvider(WellKnownTypes.Expression);
       var substitutions = configuration.LinqExtensions.Substitutions
-        .Select(item => new KeyValuePair<MemberInfo, Func<MemberInfo, Expression, Expression[], Expression>>(item.Member, CreateCompilerFromSubstitution(item)));
+        .Select(static item => new KeyValuePair<MemberInfo, Func<MemberInfo, Expression, Expression[], Expression>>(item.Member, CreateCompilerFromSubstitution(item)));
       linqExtensionProvider.RegisterCompilers(substitutions);
       var compilers = configuration.LinqExtensions.Compilers
-        .Select(item => new KeyValuePair<MemberInfo, Func<MemberInfo, Expression, Expression[], Expression>>(item.Member, item.Compiler));
+        .Select(static item => new KeyValuePair<MemberInfo, Func<MemberInfo, Expression, Expression[], Expression>>(item.Member, item.Compiler));
       linqExtensionProvider.RegisterCompilers(compilers);
     }
 
     private void RegisterContainers(IEnumerable<Type> containers)
     {
       var groupings = containers
-        .Select(container => (
+        .Select(static container => (
           Container: container,
           Attribute: GetCompilerContainerAttribute(container)
         ))
-        .GroupBy(item => item.Attribute.TargetType);
+        .GroupBy(static item => item.Attribute.TargetType);
 
       foreach (var grouping in groupings) {
         var targetType = grouping.Key;

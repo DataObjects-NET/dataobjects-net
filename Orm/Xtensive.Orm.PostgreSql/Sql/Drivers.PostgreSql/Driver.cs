@@ -1,4 +1,4 @@
-// Copyright (C) 2009-2020 Xtensive LLC.
+// Copyright (C) 2009-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 
@@ -24,6 +24,31 @@ namespace Xtensive.Sql.Drivers.PostgreSql
       return new Connection(this);
     }
 
+    public override SqlExceptionInfo GetExceptionInfo(Exception exception)
+    {
+      var exceptionType = GetExceptionType(exception);
+      if (RequireExtraInfo(exceptionType) && exception is PostgresException nativeException) {
+        var info = new SqlExceptionInfo {
+          Type = exceptionType,
+          Constraint = nativeException.ConstraintName,
+          Table = nativeException.TableName,
+          Column = nativeException.ColumnName
+        };
+        info.Lock();
+        return info;
+      }
+
+      return SqlExceptionInfo.Create(exceptionType);
+
+
+      static bool RequireExtraInfo(SqlExceptionType exceptionType)
+      {
+        return exceptionType == SqlExceptionType.CheckConstraintViolation
+          || exceptionType == SqlExceptionType.ReferentialConstraintViolation
+          || exceptionType == SqlExceptionType.UniqueConstraintViolation;
+      }
+    }
+
     [SecuritySafeCritical]
     public override SqlExceptionType GetExceptionType(Exception exception)
     {
@@ -45,7 +70,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql
     {
       // There is no guaranteed way to detect a operation timeout.
       // We simply check that error message says something about CommandTimeout connection parameter.
-      if (serverSideException.Message.ToUpperInvariant().Contains("COMMANDTIMEOUT")) {
+      if (serverSideException.Message.Contains("COMMANDTIMEOUT", StringComparison.OrdinalIgnoreCase)) {
         return SqlExceptionType.OperationTimeout;
       }
 
@@ -83,10 +108,10 @@ namespace Xtensive.Sql.Drivers.PostgreSql
         case "40001": // serialization_failure
           return SqlExceptionType.SerializationFailure;
         case "57014": {
-          // operation timeout due to statement_timeout setting of postgres (global or per session)
-          if (serverSideException.Message.Contains("statement timeout", StringComparison.OrdinalIgnoreCase))
-            return SqlExceptionType.OperationTimeout;
-          return SqlExceptionType.Unknown;
+          // This error code means more than one type of canceled operation
+          // but it is unlikely that something like manual cancellation of operaton by administrator
+          // will apear here, and if so - it is still some sort of operation timeout.
+          return SqlExceptionType.OperationTimeout;
         }
       }
 

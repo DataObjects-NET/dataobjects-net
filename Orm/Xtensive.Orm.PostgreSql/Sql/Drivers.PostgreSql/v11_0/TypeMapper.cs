@@ -161,7 +161,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           ? DBNull.Value
           : value is DateTime dtValue
             ? (object) DateTime.SpecifyKind(dtValue, DateTimeKind.Unspecified)
-            : throw ValueNotOfTypeError(nameof(WellKnownTypes.DateTimeType));
+            : throw ValueNotOfTypeError(nameof(DateTime));
       }
     }
 
@@ -181,7 +181,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           ? DBNull.Value
           : value is DateTimeOffset dateTimeOffset
             ? (object) dateTimeOffset.ToUniversalTime()
-            : throw ValueNotOfTypeError(nameof(WellKnownTypes.DateTimeOffsetType));
+            : throw ValueNotOfTypeError(nameof(DateTimeOffset));
       }
     }
 
@@ -282,7 +282,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
         // not the 6-fractions version from PostgreSQL.
         return DateTimeOffset.MaxValue;
       }
-      if (value == DateTimeOffset.MaxValue || value == DateTimeOffset.MaxValue)
+      if (value == DateTimeOffset.MaxValue || value == DateTimeOffset.MinValue)
         return value;
 
       if (legacyTimestampBehaviorEnabled) {
@@ -311,6 +311,9 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
     public TypeMapper(PostgreSql.Driver driver)
       : base(driver)
     {
+      var postgreServerInfo = driver.PostgreServerInfo;
+      legacyTimestampBehaviorEnabled = postgreServerInfo.LegacyTimestampBehavior;
+      defaultTimeZone = postgreServerInfo.DefaultTimeZone;
     }
   }
 }

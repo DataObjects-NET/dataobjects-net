@@ -1,0 +1,4 @@
+[main] Allow item.In(collection)/collection.Contains(item) operations for local collections of persistent interfaces
+[main] Improve performance of item.In(collection)/collection.Contains(item) operations' translation
+[main] Addressed issue of DomainConfiguration.TagsLocation not copied on cloning
+[postgresql] Addressed issue of reading MinValue/MaxValue of DateTimeOffset from query results

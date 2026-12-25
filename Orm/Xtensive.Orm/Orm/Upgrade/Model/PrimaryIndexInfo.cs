@@ -58,7 +58,7 @@ namespace Xtensive.Orm.Upgrade.Model
           ea.Add(new ValidationException(Strings.ExInvalidPrimaryKeyStructure, Path), handle: true);
         }
 
-        if (keys.Concat(values).Zip(tableColumns, (column, tableColumn) => new Pair<StorageColumnInfo>(column, tableColumn)).Any(p => p.First!=p.Second)) {
+        if (keys.Concat(values).Zip(tableColumns, static  (column, tableColumn) => new Pair<StorageColumnInfo>(column, tableColumn)).Any(p => p.First!=p.Second)) {
           ea.Add(new ValidationException(Strings.ExInvalidPrimaryKeyStructure, Path), handle: true);
         }
 

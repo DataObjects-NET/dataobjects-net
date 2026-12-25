@@ -4,7 +4,7 @@ set -e
 set -u
 
 create_database(){
-    if [ -n "$MYSQL_DATABASE" ]; then
+    if [ -n "${MYSQL_DATABASE:-}" ]; then
         echo "Database has been declared on container run. Skip creation of $1 database"
     else
         mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "mysql" -e "create database $1 character set utf8;"
@@ -20,15 +20,15 @@ create_database(){
 #    $2 - database name to grant privileges on
 create_main_user(){
     local database="$2"
-    [ -n "$MYSQL_DATABASE" ] && database="$MYSQL_DATABASE"
+    [ -n "${MYSQL_DATABASE:-}" ] && database="$MYSQL_DATABASE"
 
     local user="$1"
-    [ -n "$MYSQL_USER" ] && user="$MYSQL_USER"
-    if [ -ne "$MYSQL_USER"]; then
+    [ -n "${MYSQL_USER:-}" ] && user="$MYSQL_USER"
+    if [ -z "${MYSQL_USER:-}" ]; then
         echo "Creating user $user"
         mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "mysql" -e 'create user "'"$user"'"@"'"%"'" identified by "'"$user"'";'
     else
-        echo "User was declared on container run as "MYSQL_USER". Skip creatation of user $1"
+        echo "User was declared on container run as MYSQL_USER. Skip creation of user $1"
     fi
 
     echo "Try grant all privileges on $database database to user $user ..."
@@ -42,11 +42,11 @@ create_main_user(){
 #    $1 - user name to be created
 #    $2 - database name to grant privileges on
 create_readonly_user(){
-    if [ "$1" == "$MYSQL_USER" ];then
+    if [ "$1" == "${MYSQL_USER:-}" ];then
         echo "read-only user name matches the main user. Skip creation and granting privileges for $1 (  $MYSQL_USER  )"
     else
         local database="$2"
-        [ -n "$MYSQL_DATABASE" ] && database="$MYSQL_DATABASE"
+        [ -n "${MYSQL_DATABASE:-}" ] && database="$MYSQL_DATABASE"
 
         local user="$1"
 

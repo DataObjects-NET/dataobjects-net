@@ -47,7 +47,7 @@ namespace Xtensive.Orm
         var entity = state.TryGetEntity();
         // Invalidate any entity sets
         if (entity != null && state.IsActual) // Don't bother invalidating non-actual entities
-          foreach (var field in entity.TypeInfo.Fields.Where(f => f.IsEntitySet)) {
+          foreach (var field in entity.TypeInfo.Fields.Where(static f => f.IsEntitySet)) {
             var entitySet = (EntitySetBase) entity.GetFieldAccessor(field).GetUntypedValue(entity);
             ((IInvalidatable) entitySet.State).Invalidate();
           }

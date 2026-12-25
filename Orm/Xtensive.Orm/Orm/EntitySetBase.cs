@@ -960,8 +960,8 @@ namespace Xtensive.Orm
       if (association.AuxiliaryType == null) {
         itemColumnOffsets = Enumerable.Repeat(-1, ownerFieldCount)
           .Concat(association.UnderlyingIndex.ValueColumns
-            .Where(ci => ci.IsPrimaryKey)
-            .Select(ci => ci.Field.MappingInfo.Offset)).ToList();
+            .Where(static ci => ci.IsPrimaryKey)
+            .Select(static ci => ci.Field.MappingInfo.Offset)).ToList();
       }
       else {
         var keyFieldCount = ownerDescriptor.Count + targetDescriptor.Count;
