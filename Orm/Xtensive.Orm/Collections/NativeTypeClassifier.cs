@@ -34,8 +34,8 @@ namespace Xtensive.Collections
 
     private static Func<TItem, Type[]> GetClassifier(bool exactType)
       => exactType
-        ? (item => [item.GetType()])
-        : (item => item.GetType().GetCompatibles());
+        ? (static item => [item.GetType()])
+        : (static item => item.GetType().GetCompatibles());
 
     // Constructors
 

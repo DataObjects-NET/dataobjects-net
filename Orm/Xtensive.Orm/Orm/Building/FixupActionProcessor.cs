@@ -75,13 +75,13 @@ namespace Xtensive.Orm.Building
     {
       // Making a copy of already built hierarchy set to avoid recursiveness
       var hierarchies = context.ModelDef.Hierarchies
-        .Where(h => !h.Root.IsGenericTypeDefinition)
+        .Where(static h => !h.Root.IsGenericTypeDefinition)
         .ToList();
       var type = action.Type;
       var parameters = type.UnderlyingType.GetGenericArguments();
       var inheritors = context.ModelDef.Types
-        .Where(t => t.IsEntity)
-        .ToLookup(t => t.UnderlyingType.BaseType, t => t.UnderlyingType);
+        .Where(static t => t.IsEntity)
+        .ToLookup(static t => t.UnderlyingType.BaseType, static t => t.UnderlyingType);
 
       // Remove hierarchy
       var hierarchyToRemove = context.ModelDef.Hierarchies.SingleOrDefault(h => h.Root==type);
@@ -94,7 +94,7 @@ namespace Xtensive.Orm.Building
       for (var i = 0; i < arguments.Length; i++) {
         var argument = arguments[i];
         var constraints = argument.GetGenericParameterConstraints();
-        if (constraints.Length==0 || !constraints.Any(c => WellKnownOrmInterfaces.Entity.IsAssignableFrom(c)))
+        if (constraints.Length==0 || !constraints.Any(static c => WellKnownOrmInterfaces.Entity.IsAssignableFrom(c)))
           return; // No IEntity / Entity constraints
         var queue = new Queue<Type>(
           from hierarchy in hierarchies
@@ -162,7 +162,7 @@ namespace Xtensive.Orm.Building
     {
       var type = action.Type;
 
-      var primaryIndexes = type.Indexes.Where(i => i.IsPrimary).ToList();
+      var primaryIndexes = type.Indexes.Where(static i => i.IsPrimary).ToList();
       if (primaryIndexes.Count > 0)
         foreach (var primaryIndex in primaryIndexes)
           type.Indexes.Remove(primaryIndex);
@@ -238,7 +238,7 @@ namespace Xtensive.Orm.Building
         createField(sourceFieldDef);
       }
       // copy system fields
-      foreach (var sourceFieldDef in source.Root.Fields.Where(f => f.IsSystem)) {
+      foreach (var sourceFieldDef in source.Root.Fields.Where(static f => f.IsSystem)) {
         createField(sourceFieldDef);
       }
     }
@@ -246,7 +246,7 @@ namespace Xtensive.Orm.Building
     public void Process(BuildImplementorListAction action)
     {
       var node = context.DependencyGraph.TryGetNode(action.Type);
-      node.Value.Implementors.AddRange(node.IncomingEdges.Where(e => e.Kind==EdgeKind.Implementation).Select(e => e.Tail.Value));
+      node.Value.Implementors.AddRange(node.IncomingEdges.Where(static e => e.Kind==EdgeKind.Implementation).Select(static e => e.Tail.Value));
     }
 
     // Constructors

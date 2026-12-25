@@ -174,7 +174,7 @@ namespace Xtensive.Orm.Building.Builders
 
     private Expression BuildEntityCheck(FieldInfo field, ExpressionType nodeType)
     {
-      var fields = field.Fields.Where(f => f.Column!=null).ToList();
+      var fields = field.Fields.Where(static f => f.Column!=null).ToList();
       if (fields.Count==0)
         throw new InvalidOperationException();
       return fields

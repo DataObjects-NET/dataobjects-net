@@ -1,4 +1,4 @@
-FROM postgres:15.12
+FROM postgres:15.20
 
 RUN export DEBIAN_FRONTEND=noninteractive && \
     apt-get update && \

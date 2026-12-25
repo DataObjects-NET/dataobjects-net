@@ -32,11 +32,11 @@ namespace Xtensive.Orm.Building
     private static void InspectAbstractTypes(BuildingContext context)
     {
       var modelDef = context.ModelDef;
-      foreach (var typeDef in modelDef.Types.Where(td => td.IsAbstract)) {
+      foreach (var typeDef in modelDef.Types.Where(static td => td.IsAbstract)) {
         var hierarchyDef = modelDef.FindHierarchy(typeDef);
         if (hierarchyDef != null) {
           var node = context.DependencyGraph.TryGetNode(typeDef);
-          if (node == null || node.IncomingEdges.All(e => e.Kind != EdgeKind.Inheritance)) {
+          if (node == null || node.IncomingEdges.All(static e => e.Kind != EdgeKind.Inheritance)) {
             context.ModelInspectionResult.Register(new MakeTypeNonAbstractAction(typeDef));
           }
         }
@@ -75,10 +75,10 @@ namespace Xtensive.Orm.Building
         }
 
         // Are there any implementors?
-        var implementorEdges = interfaceNode.IncomingEdges.Where(e => e.Kind == EdgeKind.Implementation).ToList();
+        var implementorEdges = interfaceNode.IncomingEdges.Where(static e => e.Kind == EdgeKind.Implementation).ToList();
 
         // There is no implementors. If there are no references to the interface, it could be safely removed
-        if (implementorEdges.Count == 0 && interfaceNode.IncomingEdges.All(e => e.Kind != EdgeKind.Reference)) {
+        if (implementorEdges.Count == 0 && interfaceNode.IncomingEdges.All(static e => e.Kind != EdgeKind.Reference)) {
           context.ModelInspectionResult.Register(new RemoveTypeAction(interfaceDef));
           continue;
         }
@@ -271,7 +271,7 @@ namespace Xtensive.Orm.Building
         if (typeDef.IsGenericTypeDefinition) {
           var allGenericConstraintsAreEntity = typeDef.UnderlyingType.GetGenericArguments()
             .SelectMany(ga => ga.GetGenericParameterConstraints())
-            .All(constraintType => WellKnownOrmInterfaces.Entity.IsAssignableFrom(constraintType));
+            .All(static constraintType => WellKnownOrmInterfaces.Entity.IsAssignableFrom(constraintType));
           // Skip automatic registration for open generic types which constraints are not IEntity
           if (!allGenericConstraintsAreEntity) {
             return;

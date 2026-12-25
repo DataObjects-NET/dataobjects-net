@@ -297,7 +297,6 @@
   <xs:simpleType name="providerEnumeration">
     <xs:restriction base="xs:string">
       <xs:enumeration value="sqlserver"/>
-      <xs:enumeration value="sqlserverce" />
       <xs:enumeration value="postgresql"/>
       <xs:enumeration value="oracle"/>
       <xs:enumeration value="mysql"/>
@@ -338,7 +337,7 @@
     </xs:restriction>
   </xs:simpleType>
 
-  <xs:simpleType name="tagLocation">
+  <xs:simpleType name="tagsLocation">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Nowhere" />
       <xs:enumeration value="BeforeStatement" />

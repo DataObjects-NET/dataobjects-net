@@ -61,9 +61,9 @@ namespace Xtensive.Orm
   public abstract class Entity : Persistent,
     IEntity
   {
-    private static readonly Func<(TypeInfo typeInfo, LockMode lockMode, LockBehavior lockBehavior), Session, ExecutableProvider> ExecutableProviderGenerator = ((TypeInfo typeInfo, LockMode lockMode, LockBehavior lockBehavior) t, Session session) =>
+    private static readonly Func<(TypeInfo typeInfo, LockMode lockMode, LockBehavior lockBehavior), Session, ExecutableProvider> ExecutableProviderGenerator = static ((TypeInfo typeInfo, LockMode lockMode, LockBehavior lockBehavior) t, Session session) =>
       session.Compile(t.typeInfo.Indexes.PrimaryIndex.GetQuery()
-        .Seek(context => context.GetValue(keyParameter))
+        .Seek(static context => context.GetValue(keyParameter))
         .Lock(() => t.lockMode, () => t.lockBehavior)
         .Select(Array.Empty<int>()));
 
@@ -372,7 +372,7 @@ namespace Xtensive.Orm
     /// </returns>
     protected virtual bool UpdateVersion(Entity changedEntity, FieldInfo changedField)
     {
-      foreach (var field in TypeInfo.GetVersionFields().Where(f => f.AutoVersion))
+      foreach (var field in TypeInfo.GetVersionFields().Where(static f => f.AutoVersion))
         SetFieldValue(field, VersionGenerator.GenerateNextVersion(GetFieldValue(field)));
       return true;
     }
@@ -409,7 +409,7 @@ namespace Xtensive.Orm
 
     internal override sealed ValidationResult GetValidationResult()
     {
-      return Session.ValidationContext.ValidateOnceAndGetErrors(this).FirstOrDefault(r => r.Field==null);
+      return Session.ValidationContext.ValidateOnceAndGetErrors(this).FirstOrDefault(static r => r.Field==null);
     }
 
     internal override sealed ValidationResult GetValidationResult(string fieldName)
@@ -438,7 +438,7 @@ namespace Xtensive.Orm
 
     internal IEnumerable<FieldInfo> GetKeyFieldsOfEntityType()
     {
-      return TypeInfo.Key.Fields.Where(field => field.IsEntity && !field.IsNested).Select(field => field);
+      return TypeInfo.Key.Fields.Where(static field => field.IsEntity && !field.IsNested).Select(static field => field);
     }
 
     internal void RegisterKeyFieldsOfEntityTypeForRemap(Key keyOfThisEntity, params object[] values)
@@ -878,7 +878,7 @@ namespace Xtensive.Orm
         using (operations.BeginRegistration(OperationType.System)) {
           if (allowRegistration && operations.CanRegisterOperation)
             operations.RegisterOperation(operationsFactory.EntityInitializeOperation(key), true);
-          var references = TypeInfo.Key.Fields.Where(f => f.IsEntity && f.Associations.Any(a => a.IsPaired)).ToList();
+          var references = TypeInfo.Key.Fields.Where(static f => f.IsEntity && f.Associations.Any(a => a.IsPaired)).ToList();
           if (references.Count > 0) {
             using (Session.DisableSaveChanges(this)) {
               foreach (var referenceField in references) {
@@ -932,7 +932,7 @@ namespace Xtensive.Orm
         using (operations.BeginRegistration(OperationType.System)) {
           if (allowRegistration && operations.CanRegisterOperation)
             operations.RegisterOperation(operationsFactory.EntityInitializeOperation(key), true);
-          var references = TypeInfo.Key.Fields.Where(f => f.IsEntity && f.Associations.Any(a => a.IsPaired)).ToList();
+          var references = TypeInfo.Key.Fields.Where(static f => f.IsEntity && f.Associations.Any(a => a.IsPaired)).ToList();
           if (references.Count > 0) {
             using (Session.DisableSaveChanges(this)) {
               foreach (var referenceField in references) {

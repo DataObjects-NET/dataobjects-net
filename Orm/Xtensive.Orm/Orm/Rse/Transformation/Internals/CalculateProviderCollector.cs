@@ -20,7 +20,7 @@ namespace Xtensive.Orm.Rse.Transformation
     private readonly ApplyProviderCorrectorRewriter owner;
     private readonly ApplyParameterSearcher parameterSearcher = new();
     private readonly CollectorHelper collectorHelper = new();
-    private readonly TupleAccessGatherer tupleGatherer = new((p, i) => {});
+    private readonly TupleAccessGatherer tupleGatherer = new(static (p, i) => {});
 
     public bool TryAdd(CalculateProvider provider)
     {

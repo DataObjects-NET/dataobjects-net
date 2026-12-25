@@ -135,7 +135,7 @@ namespace Xtensive.Orm.Linq
       var itemMaterializer = itemMaterializerFactoryMethod.Invoke(
         null, new object[] { materializationInfo.Expression, itemProjector.AggregateType });
       Expression<Func<Session, int, MaterializationContext>> materializationContextCtor =
-        (s, entityCount) => new MaterializationContext(s, entityCount);
+        static (s, entityCount) => new MaterializationContext(s, entityCount);
       var materializationContextExpression = materializationContextCtor
         .BindParameters(Session, Expression.Constant(materializationInfo.EntitiesInRow));
 

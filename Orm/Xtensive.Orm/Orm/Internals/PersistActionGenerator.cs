@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2012 Xtensive LLC.
+// Copyright (C) 2012 Xtensive LLC.
 // All rights reserved.
 // For conditions of distribution and use, see license.
 // Created by: Denis Krjuchkov
@@ -41,7 +41,7 @@ namespace Xtensive.Orm.Internals
     {
       return registry
         .GetItems(PersistenceState.New)
-        .Where(state => !state.IsNotAvailableOrMarkedAsRemoved);
+        .Where(static state => !state.IsNotAvailableOrMarkedAsRemoved);
     }
 
     protected static IEnumerable<EntityState> GetRemovedStates(EntityChangeRegistry registry)

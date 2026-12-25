@@ -46,11 +46,11 @@ namespace Xtensive.Modelling.Comparison.Hints
     {
       return string.Format(
         "Copy from '{0}' to '{1}' where ({2})",
-        string.Join(", ", CopiedColumns.Select(pair => pair.First)
+        string.Join(", ", CopiedColumns.Select(static pair => pair.First)
           .ToArray()),
-        string.Join(", ", CopiedColumns.Select(pair => pair.Second)
+        string.Join(", ", CopiedColumns.Select(static pair => pair.Second)
           .ToArray()),
-        string.Join(" and ", Identities.Select(pair => pair.ToString())
+        string.Join(" and ", Identities.Select(static pair => pair.ToString())
           .ToArray()));
     }
 

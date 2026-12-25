@@ -194,7 +194,7 @@ namespace Xtensive.Orm.Linq.Rewriters
       if (projection!=null) {
         var referenceFieldAccessors = AggregateProjectionFinder.Execute(projection)
           .Select(ReferenceFieldAccessExtractor.Execute)
-          .Where(item => item!=null)
+          .Where(static item => item!=null)
           .ToList();
         if (referenceFieldAccessors.Count > 0) {
           groupBy.Source = Visit(groupBy.Source);

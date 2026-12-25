@@ -31,7 +31,7 @@ namespace Xtensive.Orm.Model.Stored
     {
       var inheritedAssociatedFields = new HashSet<string>();
       var declaredFields = source.Fields
-        .Where(field => field.IsDeclared && !field.IsNested)
+        .Where(static field => field.IsDeclared && !field.IsNested)
         .ToArray();
       var sourceAncestor = source.Ancestor;
       string hierarchyRoot = null;

@@ -445,9 +445,7 @@ namespace Xtensive.Orm.Tests.Upgrade
     private Schema ExtractCurrentSchema()
     {
       var connection = accessor.Connection;
-      return connection.ConnectionInfo.Provider == WellKnown.Provider.SqlServerCe
-        ? accessor.StorageDriver.Extract(connection, new[] { new SqlExtractionTask("", "default") }).Catalogs.First().DefaultSchema
-        : accessor.Connection.Driver.ExtractDefaultSchema(connection);
+      return accessor.Connection.Driver.ExtractDefaultSchema(connection);
     }
 
     private void PrepareMetadata(Schema schema)

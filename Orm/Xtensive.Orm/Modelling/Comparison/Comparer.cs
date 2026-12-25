@@ -148,7 +148,7 @@ namespace Xtensive.Modelling.Comparison
     /// <exception cref="NullReferenceException">Current difference is not <see cref="NodeDifference"/>.</exception>
     protected virtual Difference VisitNode(Node source, Node target)
     {
-      using (TryActivate(source, target, (s, t) => new NodeDifference(s, t))) {
+      using (TryActivate(source, target, static (s, t) => new NodeDifference(s, t))) {
         IgnoreHint ignoreHint = null;
         if (source!=null) {
           ignoreHint = Hints.GetHint<IgnoreHint>(source);
@@ -187,18 +187,18 @@ namespace Xtensive.Modelling.Comparison
         if (difference.IsRemoved) {
           var nodeProperties = GetPropertyDifferences(difference);
           difference.IsRemoveOnCleanup = HasDependencies(source) ||
-            nodeProperties.Any(nodeProperty => nodeProperty.IsRemoveOnCleanup);
+            nodeProperties.Any(static nodeProperty => nodeProperty.IsRemoveOnCleanup);
         }
         var recreated = MovementInfo.Created | MovementInfo.Removed;
         if (Stage == ComparisonStage.ReferenceComparison && source != null && target != null)
           if ((difference.MovementInfo & recreated) != recreated) {
             var propertyAccessors = difference.PropertyChanges
-              .Where(p => p.Value.Source != null && p.Value.Target != null)
-              .Select(p => (Pair: p, NodeDifference: p.Value as NodeDifference))
-              .Where(a => a.NodeDifference != null && !a.NodeDifference.IsNameChanged)
+              .Where(static p => p.Value.Source != null && p.Value.Target != null)
+              .Select(static p => (Pair: p, NodeDifference: p.Value as NodeDifference))
+              .Where(static a => a.NodeDifference != null && !a.NodeDifference.IsNameChanged)
               .Select(a => source.PropertyAccessors[a.Pair.Key])
               .ToList();
-            if (propertyAccessors.Count != 0 && propertyAccessors.Any(propertyAccessor => propertyAccessor.RecreateParent))
+            if (propertyAccessors.Count != 0 && propertyAccessors.Any(static propertyAccessor => propertyAccessor.RecreateParent))
               difference.MovementInfo = recreated;
           }
 
@@ -301,7 +301,7 @@ namespace Xtensive.Modelling.Comparison
             }
             else if (propertyDifference is NodeCollectionDifference nodeCollectionDifference) {
               nodeCollectionDifference.ItemChanges
-                .ForEach(item=>item.IsDependentOnParent = true);
+                .ForEach(static item=>item.IsDependentOnParent = true);
             }
           }
           difference.PropertyChanges.Add(property.Name, propertyDifference);
@@ -347,7 +347,7 @@ namespace Xtensive.Modelling.Comparison
       return
         difference.PropertyChanges.Values.OfType<NodeDifference>().Union(
           difference.PropertyChanges.Values.OfType<NodeCollectionDifference>()
-          .SelectMany(collectionDifference => collectionDifference.ItemChanges));
+          .SelectMany(static collectionDifference => collectionDifference.ItemChanges));
     }
 
     /// <summary>
@@ -362,7 +362,7 @@ namespace Xtensive.Modelling.Comparison
     /// <exception cref="NullReferenceException">Current difference is not <see cref="NodeCollectionDifference"/>.</exception>
     protected virtual Difference VisitNodeCollection(NodeCollection source, NodeCollection target)
     {
-      using (TryActivate(source, target, (s, t) => new NodeCollectionDifference(s, t))) {
+      using (TryActivate(source, target, static (s, t) => new NodeCollectionDifference(s, t))) {
         var context = Context;
         var difference = (NodeCollectionDifference) context.Difference;
         if (difference == null) {
@@ -440,7 +440,7 @@ namespace Xtensive.Modelling.Comparison
     /// <see langword="null" />, if they're equal.</returns>
     protected virtual Difference VisitObject(object source, object target)
     {
-      using (TryActivate(source, target, (s, t) => new ValueDifference(s, t))) {
+      using (TryActivate(source, target, static (s, t) => new ValueDifference(s, t))) {
         var areEqual = Context.PropertyAccessor.CaseInsensitiveComparison
           ? string.Equals((string)source, (string)target, StringComparison.OrdinalIgnoreCase)
           : Equals(source, target);
@@ -480,10 +480,10 @@ namespace Xtensive.Modelling.Comparison
       if ((nodeDifference.MovementInfo & MovementInfo.Relocated)==0)
         return false;
       var diffs =
-        EnumerableUtils.Unfold(difference, d => d.Parent).Reverse();
+        EnumerableUtils.Unfold(difference, static d => d.Parent).Reverse();
       var currentDiffs =
-        EnumerableUtils.Unfold(Context.Difference, d => d.Parent).Reverse();
-      var commonDiffs = diffs.Zip(currentDiffs, (first, second) => new Pair<Difference>(first, second)).Where(p => p.First==p.Second).Select(p => p.First);
+        EnumerableUtils.Unfold(Context.Difference, static d => d.Parent).Reverse();
+      var commonDiffs = diffs.Zip(currentDiffs, static (first, second) => new Pair<Difference>(first, second)).Where(static p => p.First==p.Second).Select(static p => p.First);
       var newDiffs = diffs.Except(commonDiffs);
       var query =
         from diff in newDiffs
@@ -543,7 +543,7 @@ namespace Xtensive.Modelling.Comparison
         else if (propertyOwnerIsImmutable)
           return true;
 
-        if (nodeDifference.PropertyChanges.Select(pair => pair.Value).Any(HasChangedNodeProperties))
+        if (nodeDifference.PropertyChanges.Select(static pair => pair.Value).Any(HasChangedNodeProperties))
           return true;
       }
 

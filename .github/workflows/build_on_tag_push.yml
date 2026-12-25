@@ -5,11 +5,6 @@ on:
     tags:
       - '7.2.*'
 
-# new commits with the same key will cancel previously run workflows
-#concurrency:
-#    group: ${{ github.workflow }}-${{ github.ref }}
-#    cancel-in-progress: true
-
 permissions:
   contents: write
 
@@ -40,6 +35,9 @@ jobs:
         run: |
           echo 'FILE_SEARCH_PATTERN="$TAG_PATTERN.txt"' >> ${GITHUB_ENV}
 
+      # Final release changelogs have '-Z_Final.txt', traditionally it is done for ordering purposes,
+      # so final release appears after any pre-releases.
+      # Pre-release versions' changelog files have the same name as their tags.
       - name: Prepare file search pattern (if final)
         if: ${{ env.IS_PRERELEASE == 'false' }}
         run: |
@@ -50,7 +48,7 @@ jobs:
         timeout-minutes: 1
         uses: actions/checkout@v4
 
-      # ensure release file exists, if not then something went wrong and it sources are not release ready and we abort
+      # Prepare changelog file path ensure release file exists, if not then something went wrong and it sources are not release ready and we abort
       - name: Prepare changelog path
         if: ${{ success() }}
         run: |
@@ -144,12 +142,18 @@ jobs:
           sed 's/^/- /' ${{ env.CHANGELOG_PATH }} > _Build/tmp/releasenotes.txt
 
       - name: Create release draft
-        uses: actions/create-release@v1.1.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.ref_name }}
-          release_name: v${{ github.ref_name }}
-          body_path: _Build/tmp/releasenotes.txt
-          draft: true
-          prerelease: ${{ env.IS_PRERELEASE == 'true' }}
+        run: |
+          if [ "${{ env.IS_PRERELEASE }}" = "true" ]; then
+            gh release create "${{ github.ref_name }}" \
+              --draft \
+              --title "v${{ github.ref_name }}" \
+              --notes-file _Build/tmp/releasenotes.txt \
+              --prerelease
+          else
+            gh release create "${{ github.ref_name }}" \
+              --draft \
+              --title "v${{ github.ref_name }}" \
+              --notes-file _Build/tmp/releasenotes.txt
+          fi

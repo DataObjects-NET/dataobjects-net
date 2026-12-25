@@ -22,10 +22,10 @@ namespace Xtensive.Collections
   public sealed class DirectionCollection<T>: FlagCollection<T, Direction>
   {
     private static readonly Biconverter<Direction, bool> DirectionToBoolBiconverter = 
-      new(value => value == Direction.None
+      new(static value => value == Direction.None
             ? throw Exceptions.InvalidArgument(value, nameof(value))
            : value == Direction.Positive,
-          value => value ? Direction.Positive : Direction.Negative);
+          static value => value ? Direction.Positive : Direction.Negative);
 
     /// <inheritdoc/>
     public override void Add(T key) => Add(key, Direction.Positive);

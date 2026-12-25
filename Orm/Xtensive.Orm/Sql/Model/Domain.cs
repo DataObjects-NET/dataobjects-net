@@ -86,7 +86,7 @@ namespace Xtensive.Sql.Model
     /// Gets the constraints.
     /// </summary>
     /// <value>The constraints.</value>
-    IList<Constraint> IConstrainable.Constraints => constraints.SelectToArray(i => (Constraint) i);
+    IList<Constraint> IConstrainable.Constraints => constraints.SelectToArray(static i => (Constraint) i);
 
     #endregion
 

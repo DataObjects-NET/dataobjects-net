@@ -123,8 +123,8 @@ namespace Xtensive.Orm.Building.Builders
       using (BuildLog.InfoRegion(nameof(Strings.LogBuildingX), Strings.KeyGenerators)) {
         var generators = domain.KeyGenerators;
         var keysToProcess = domain.Model.Hierarchies
-          .Select(h => h.Key)
-          .Where(k => k.GeneratorKind != KeyGeneratorKind.None);
+          .Select(static h => h.Key)
+          .Where(static k => k.GeneratorKind != KeyGeneratorKind.None);
         foreach (var keyInfo in keysToProcess) {
           var generator = domain.Services.Demand<KeyGenerator>(keyInfo.GeneratorName);
           generators.Register(keyInfo, generator);

@@ -412,7 +412,7 @@ namespace Xtensive.Orm.Internals
     private void BackupState() => previousState = new BackupedState(this);
 
     private void InitializeFetchedKeys()
-      => FetchedKeys = new LruCache<Key, Key>(WellKnown.EntitySetCacheSize, cachedKey => cachedKey);
+      => FetchedKeys = new LruCache<Key, Key>(WellKnown.EntitySetCacheSize, static cachedKey => cachedKey);
 
     private void InitializeDifferenceCollections()
     {

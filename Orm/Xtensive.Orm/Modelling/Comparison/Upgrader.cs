@@ -384,7 +384,7 @@ namespace Xtensive.Modelling.Comparison
       TemporaryRenames.Add(source.Path, CurrentModel.Resolve(source.Path, true) as Node);
 
       var children = source.PropertyAccessors.Values
-        .Where(pa => !pa.IsImmutable).Select(pa=>pa.Getter.Invoke(source));
+        .Where(static pa => !pa.IsImmutable).Select(pa=>pa.Getter.Invoke(source));
       foreach (var child in children) {
         if (child is Node childNode) {
           if (!TemporaryRenames.ContainsKey(childNode.Path)) {
@@ -456,9 +456,9 @@ namespace Xtensive.Modelling.Comparison
       using (OpenActionGroup(string.Format(NodeCollectionGroupComment, Context.Property))) {
         var itemChanges = difference.ItemChanges;
         if (Stage == UpgradeStage.Upgrade) {
-          itemChanges = itemChanges.Where(nodeDifference =>
-              (nodeDifference.MovementInfo & MovementInfo.NameChanged) != 0)
-            .Concat(itemChanges.Where(nodeDifference =>
+          itemChanges = itemChanges.Where(static nodeDifference =>
+               (nodeDifference.MovementInfo & MovementInfo.NameChanged) != 0)
+            .Concat(itemChanges.Where(static nodeDifference =>
               (nodeDifference.MovementInfo & MovementInfo.NameChanged) == 0)).ToList();
         }
 
@@ -721,13 +721,13 @@ namespace Xtensive.Modelling.Comparison
       }
       else if (actionType == UpgradeActionType.Rename) {
         var parentDifference = Context.Difference.Parent;
-        EnumerableUtils.Unfold(Context, c => c.Parent)
+        EnumerableUtils.Unfold(Context, static c => c.Parent)
           .Where(c => c.Parent.Difference == parentDifference)
           .Take(1)
           .ForEach(c => c.Renames.Add(action));
       }
       else {
-        foreach (var ctx in EnumerableUtils.Unfold(Context, c => c.Parent)) {
+        foreach (var ctx in EnumerableUtils.Unfold(Context, static c => c.Parent)) {
           var difference = ctx.Difference;
           var any = difference.Target ?? difference.Source;
           var type = any == null ? WellKnownTypes.Object : any.GetType();

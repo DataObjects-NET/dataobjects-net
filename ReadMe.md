@@ -18,7 +18,7 @@ Supported databases:
 - MS SQL Server 2016, 2017, 2019, 2022, 2025
 - MS Azure SQL Database
 - Oracle 10g, 11g
-- PostgreSQL  11, 12, 13, 14, 15, 16, 17, 18
+- PostgreSQL  11, 12, 13, 14, 15, 16, 17, 18, 19
 - MySQL 5.7, 8.x, 9.x
 - Firebird 3.0, 4.0, 5.0
 - Sqlite 3

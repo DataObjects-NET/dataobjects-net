@@ -522,47 +522,60 @@ namespace Xtensive.Sql.Drivers.SqlServer.v13
     public override void Translate(SqlCompilerContext context, object literalValue)
     {
       var output = context.Output;
-      switch (literalValue) {
-        case char:
-        case string:
-          TranslateString(output, literalValue.ToString());
-          break;
-        case TimeSpan v:
-          _ = output.Append(v.Ticks * 100);
-          break;
-        case bool v:
-          _ = output.Append(v ? "cast(1 as bit)" : "cast(0 as bit)");
-          break;
-        case DateTime dateTime:
-          var dateTimeRange = (ValueRange<DateTime>) Driver.ServerInfo.DataTypes.DateTime.ValueRange;
-          var newDateTime = ValueRangeValidator.Correct(dateTime, dateTimeRange);
-          _ = output.Append(newDateTime.ToString(DateTimeFormatString));
-          break;
-        case byte[] array:
-          var builder = output.StringBuilder;
-          _ = builder.EnsureCapacity(builder.Length + 2 * (array.Length + 1));
-          _ = builder.Append("0x")
-            .AppendHexArray(array);
-          break;
-        case Guid guid:
-          TranslateString(output, guid.ToString());
-          break;
-        case long v:
-          _ = output.Append($"CAST({v} as BIGINT)");
-          break;
-        case DateOnly dateOnly:
-          var dateOnlyRange = (ValueRange<DateTime>) Driver.ServerInfo.DataTypes.DateTime.ValueRange;
-          var newDateOnly = ValueRangeValidator.Correct(dateOnly.ToDateTime(TimeOnly.MinValue), dateOnlyRange).Date;
-          _ = output.Append(newDateOnly.ToString(DateOnlyFormatString, DateTimeFormat));
-          break;
-        case DateTimeOffset dateTimeOffset:
-          var dateTimeOffsetRange = (ValueRange<DateTimeOffset>) Driver.ServerInfo.DataTypes.DateTimeOffset.ValueRange;
-          var newDateTimeOffset = ValueRangeValidator.Correct(dateTimeOffset, dateTimeOffsetRange);
-          _ = context.Output.Append(newDateTimeOffset.ToString(DateTimeOffsetFormatString));
-          break;
-        default:
-          base.Translate(context, literalValue);
-          break;
+      // The pattern obj.GetType() == typeof (XType); is extremely optimized;
+      // Getting obj.GetType() into a variable makes it worse,
+      // as well as caching typeof(XType) into a variable. :-)
+      // Old-school dirty style is intentional,
+      // no modern variants like switch or if(obj is XType val) are allowed - they are dead-slow.
+
+      if (literalValue.GetType() == typeof(char)) {
+        TranslateString(output, literalValue.ToString());
+      }
+      else if (literalValue.GetType() == typeof(string)) {
+        TranslateString(output, (string) literalValue);
+      }
+      else if (literalValue.GetType() == typeof(TimeSpan)) {
+        var timeSpan = (TimeSpan) literalValue;
+        _ = output.Append(timeSpan.Ticks * 100);
+      }
+      else if (literalValue.GetType() == typeof(bool)) {
+        _ = output.Append((bool)literalValue ? "cast(1 as bit)" : "cast(0 as bit)");
+      }
+      else if (literalValue.GetType() == typeof(DateTime)) {
+        var dateTime = (DateTime) literalValue;
+        var dateTimeRange = (ValueRange<DateTime>) Driver.ServerInfo.DataTypes.DateTime.ValueRange;
+        var newDateTime = ValueRangeValidator.Correct(dateTime, dateTimeRange);
+        _ = output.Append(newDateTime.ToString(DateTimeFormatString));
+      }
+      else if (literalValue.GetType() == typeof(byte[])) {
+        var array = (byte[]) literalValue;
+        var builder = output.StringBuilder;
+        _ = builder.EnsureCapacity(builder.Length + 2 * (array.Length + 1));
+        _ = builder.Append("0x")
+          .AppendHexArray(array);
+      }
+      else if (literalValue.GetType() == typeof(Guid)) {
+        // cast and no cast are indentical
+        TranslateString(output, literalValue.ToString());
+      }
+      else if (literalValue.GetType() == typeof(long)) {
+        var l = (long) literalValue;
+        _ = output.Append($"CAST({l} as BIGINT)");
+      }
+      else if (literalValue.GetType() == typeof(DateOnly)) {
+        var dateOnly = (DateOnly) literalValue;
+        var dateOnlyRange = (ValueRange<DateTime>) Driver.ServerInfo.DataTypes.DateTime.ValueRange;
+        var newDateOnly = ValueRangeValidator.Correct(dateOnly.ToDateTime(TimeOnly.MinValue), dateOnlyRange).Date;
+        _ = output.Append(newDateOnly.ToString(DateOnlyFormatString, DateTimeFormat));
+      }
+      else if (literalValue.GetType() == typeof(DateTimeOffset)) {
+        var dateTimeOffset = (DateTimeOffset) literalValue;
+        var dateTimeOffsetRange = (ValueRange<DateTimeOffset>) Driver.ServerInfo.DataTypes.DateTimeOffset.ValueRange;
+        var newDateTimeOffset = ValueRangeValidator.Correct(dateTimeOffset, dateTimeOffsetRange);
+        _ = context.Output.Append(newDateTimeOffset.ToString(DateTimeOffsetFormatString));
+      }
+      else {
+        base.Translate(context, literalValue);
       }
     }
 

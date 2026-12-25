@@ -93,20 +93,20 @@ namespace Xtensive.Orm.Tests.Linq
       var query = Session.Query.All<Genre>()
         .GroupBy(g => existingIds.Contains(g.GenreId)).ToArray();
       Assert.That(query.Length, Is.EqualTo(2));
-      var firstGroup = query[0];
-      Assert.That(firstGroup.Key, Is.False);
-      Assert.That(firstGroup.Count(), Is.EqualTo(existingGenreIds.Length - existingIds.Length));
-
-      var secondGroup = query[1];
-      Assert.That(secondGroup.Key, Is.True);
-      Assert.That(secondGroup.Count(), Is.EqualTo(existingIds.Length));
-
+      foreach (var g in query) {
+        if (g.Key) {
+          Assert.That(g.Count(), Is.EqualTo(existingIds.Length));
+        }
+        else {
+          Assert.That(g.Count(), Is.EqualTo(existingGenreIds.Length - existingIds.Length));
+        }
+      }
 
       var inexistentIds = Enumerable.Range(existingGenreIds[^1] + 10, 6).ToArray();
       query = Session.Query.All<Genre>()
         .GroupBy(g => inexistentIds.Contains(g.GenreId)).ToArray();
       Assert.That(query.Length, Is.EqualTo(1));
-      firstGroup = query[0];
+      var firstGroup = query[0];
       Assert.That(firstGroup.Key, Is.False);
       Assert.That(firstGroup.Count(), Is.EqualTo(existingGenreIds.Length));
     }
@@ -270,19 +270,20 @@ namespace Xtensive.Orm.Tests.Linq
       var query = Session.Query.All<Genre>()
         .GroupBy(g => existingNames.Contains(g.Name)).ToArray();
       Assert.That(query.Length, Is.EqualTo(2));
-      var firstGroup = query[0];
-      Assert.That(firstGroup.Key, Is.False);
-      Assert.That(firstGroup.Count(), Is.EqualTo(existingGenreNames.Length - existingNames.Length));
-
-      var secondGroup = query[1];
-      Assert.That(secondGroup.Key, Is.True);
-      Assert.That(secondGroup.Count(), Is.EqualTo(existingNames.Length));
+      foreach (var g in query) {
+        if (g.Key) {
+          Assert.That(g.Count(), Is.EqualTo(existingNames.Length));
+        }
+        else {
+          Assert.That(g.Count(), Is.EqualTo(existingGenreNames.Length - existingNames.Length));
+        }
+      }
 
       var inexistentNames = new string[] { "bbbaaarrrvvv", "oeoeoeoeoe", "qqkkqqkk", "pweoirsl", "eienhjg", "rrooroor" };
       query = Session.Query.All<Genre>()
         .GroupBy(g => inexistentNames.Contains(g.Name)).ToArray();
       Assert.That(query.Length, Is.EqualTo(1));
-      firstGroup = query[0];
+      var firstGroup = query[0];
       Assert.That(firstGroup.Key, Is.False);
       Assert.That(firstGroup.Count(), Is.EqualTo(existingGenreNames.Length));
     }
@@ -453,21 +454,22 @@ namespace Xtensive.Orm.Tests.Linq
       var query = Session.Query.All<IntermediateTrack>()
         .GroupBy(t => formats.Contains(t.MediaFormat)).ToArray();
       Assert.That(query.Length, Is.EqualTo(2));
-      var firstGroup = query[0];
-      Assert.That(firstGroup.Key, Is.False);
-      Assert.That(firstGroup.Count(), Is.EqualTo(videoTracksCount));
-
-      var secondGroup = query[1];
-      Assert.That(secondGroup.Key, Is.True);
-      Assert.That(secondGroup.Count(), Is.EqualTo(unknownTracksCount + audioTracksCount));
+      foreach(var g in query) {
+        if (g.Key) {
+          Assert.That(g.Count(), Is.EqualTo(unknownTracksCount + audioTracksCount));
+        }
+        else {
+          Assert.That(g.Count(), Is.EqualTo(videoTracksCount));
+        }
+      }
 
       var inexistentFormats = new MediaFormat[] { MediaFormat.Unknown, MediaFormat.Video };
       query = Session.Query.All<AudioTrack>()
         .GroupBy(t => inexistentFormats.Contains(t.MediaFormat)).ToArray();
       Assert.That(query.Length, Is.EqualTo(1));
-      firstGroup = query[0];
-      Assert.That(firstGroup.Key, Is.False);
-      Assert.That(firstGroup.Count(), Is.EqualTo(audioTracksCount));
+      var firstGroup1 = query[0];
+      Assert.That(firstGroup1.Key, Is.False);
+      Assert.That(firstGroup1.Count(), Is.EqualTo(audioTracksCount));
     }
 
     [Test]

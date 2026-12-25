@@ -100,8 +100,8 @@ namespace Xtensive.Orm.Linq
 
       // old-fashion slow way, if something went wrong
       var indexers = ownerType.GetProperties(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
-        .Where(p => p.GetIndexParameters().Any())
-        .Select(p => p.GetGetMethod());
+        .Where(static p => p.GetIndexParameters().Any())
+        .Select(static p => p.GetGetMethod());
       return Expression.Convert(Expression.Call(Expression.Constant(owner),indexers.Single(), new []{Expression.Constant(entitySet.Field.Name)}), entitySet.Field.ValueType);
     }
 

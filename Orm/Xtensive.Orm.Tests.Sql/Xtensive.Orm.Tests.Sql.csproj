@@ -5,7 +5,7 @@
     <Configurations>Debug;Release;Debug-NET8;Release-NET8;Debug-NET10;Release-NET10</Configurations>
   </PropertyGroup>
   <PropertyGroup>
-    <RootNamespace>Xtensive</RootNamespace>
+    <RootNamespace>Xtensive.Orm.Tests.Sql</RootNamespace>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>$(OrmKeyFile)</AssemblyOriginatorKeyFile>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -19,13 +19,12 @@
   <ItemGroup>
     <ProjectReference Include="..\Xtensive.Orm.PostgreSql\Xtensive.Orm.PostgreSql.csproj" />
     <ProjectReference Include="..\Xtensive.Orm.SqlServer\Xtensive.Orm.SqlServer.csproj" />
-    <!-- <ProjectReference Include="..\Xtensive.Orm1.SqlServerCe\Xtensive.Orm1.SqlServerCe.csproj" /> -->
     <ProjectReference Include="..\Xtensive.Orm.Tests.Framework\Xtensive.Orm.Tests.Framework.csproj" />
     <ProjectReference Include="..\Xtensive.Orm\Xtensive.Orm.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-    <None Include="..\Xtensive.Orm1.Tests.Framework\Orm.config">
+    <None Include="..\Xtensive.Orm.Tests.Framework\Orm.config">
       <Link>Orm.config</Link>
     </None>
     <Content Include="MySQL\SakilaDb\CreateTestUser.sql" />

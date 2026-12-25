@@ -68,7 +68,7 @@ namespace Xtensive.Orm.Building.Builders
 
     private void EnsureIntefacesAreImplementedWithinSingleDatabase()
     {
-      foreach (var @interface in model.Types.Where(t => t.IsInterface)) {
+      foreach (var @interface in model.Types.Where(static t => t.IsInterface)) {
         var implementors = @interface.AllImplementors;
         if (implementors.Count == 0) {
           continue; // shouldn't reach here, but it's safer to do check anyway
@@ -121,7 +121,7 @@ namespace Xtensive.Orm.Building.Builders
 
     private IEnumerable<TypeInfo> GetMappedTypes()
     {
-      return model.Types.Where(t => t.IsEntity);
+      return model.Types.Where(static t => t.IsEntity);
     }
 
     private static string GetDatabaseMapping(TypeInfo type)

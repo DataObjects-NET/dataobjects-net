@@ -94,8 +94,8 @@ namespace Xtensive.Orm.Providers
     private static IEnumerable<string> GetDatabases(DomainConfiguration configuration)
     {
       return configuration.MappingRules
-        .Select(r => r.Database)
-        .Where(db => !string.IsNullOrEmpty(db))
+        .Select(static r => r.Database)
+        .Where(static db => !string.IsNullOrEmpty(db))
         .Append(configuration.DefaultDatabase)
         .Distinct();
     }

@@ -959,7 +959,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void IndirectAppearToDynamicallyDefinedField()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       using (var session = Domain.OpenSession())
       using (session.Activate())
       using (var transaction = session.OpenTransaction()) {
@@ -975,7 +974,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void MethodResultAsIndexedInstanceTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       using (var session = Domain.OpenSession())
       using (session.Activate())
       using (var transaction = session.OpenTransaction()) {
@@ -1039,7 +1037,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ComplexMaxTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       using (var session = Domain.OpenSession())
       using (session.Activate())
       using (var transaction = session.OpenTransaction()) {
@@ -1104,8 +1101,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ComplexMinTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
-
       using (var session = Domain.OpenSession())
       using (session.Activate())
       using (var transaction = session.OpenTransaction()) {

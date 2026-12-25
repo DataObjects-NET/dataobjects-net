@@ -15,14 +15,14 @@ create_user_and_database() {
           CREATEDB
           CREATEROLE
           ENCRYPTED PASSWORD 'md54914e0f5dbdc04a925392ec05a1a0b91' VALID UNTIL 'infinity';
-          CREATE DATABASE dotest WITH OWNER = dotest ENCODING = 'UTF8' TABLESPACE = pg_default CONNECTION LIMIT = -1;
+          CREATE DATABASE dotest WITH OWNER = dotest ENCODING = 'UTF8' TABLESPACE = pg_default CONNECTION LIMIT = 100 LC_COLLATE = 'en_US.UTF-8' LC_CTYPE = 'en_US.UTF-8' TEMPLATE = template0;
           GRANT ALL PRIVILEGES ON DATABASE dotest TO dotest;
 EOSQL
         return 0;
     fi
 }
 
-create_shemas() {
+create_schemas() {
     psql -v ON_ERROR_STOP=1 --username "dotest" --dbname "dotest" <<-EOSQL
         CREATE SCHEMA "Model1" AUTHORIZATION dotest;
         CREATE SCHEMA "Model2" AUTHORIZATION dotest;
@@ -41,10 +41,9 @@ EOSQL
 }
 
 
-create_user_and_database
-if [ $? -eq 1 ]; then
+create_user_and_database || {
     echo "User and database creation failed. Exit"
     exit 1
-fi
+}
 
-create_shemas
+create_schemas

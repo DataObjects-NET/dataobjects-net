@@ -38,7 +38,7 @@ namespace Xtensive.Orm.Model
     public static IEnumerable<AssociationInfo> Reorder(this IEnumerable<AssociationInfo> origin)
     {
       return origin.SortTopologically(
-        (f, s) => s.TargetType != f.TargetType && s.TargetType.UnderlyingType.IsAssignableFrom(f.TargetType.UnderlyingType));
+        static (f, s) => s.TargetType != f.TargetType && s.TargetType.UnderlyingType.IsAssignableFrom(f.TargetType.UnderlyingType));
     }
   }
 }

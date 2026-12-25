@@ -88,7 +88,7 @@ namespace Xtensive.Orm.Building.Builders
     private void ProcessAll()
     {
       var typesToProcess = context.ModelDef.Types
-        .Where(t => !t.IsGenericTypeDefinition && !t.IsAutoGenericInstance);
+        .Where(static t => !t.IsGenericTypeDefinition && !t.IsAutoGenericInstance);
 
       foreach (var type in typesToProcess) {
         var underlyingType = type.UnderlyingType;

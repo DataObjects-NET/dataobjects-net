@@ -98,7 +98,7 @@ namespace Xtensive.Collections.Graphs
         unsortedNodes = null;
         breakableEdges = null;
       }
-      var nodesWithoutIncomingEdges = new Queue<TNode>(graph.Nodes.Where(n => !n.HasIncomingEdges));
+      var nodesWithoutIncomingEdges = new Queue<TNode>(graph.Nodes.Where(static n => !n.HasIncomingEdges));
 
     restart:
       // Sorting

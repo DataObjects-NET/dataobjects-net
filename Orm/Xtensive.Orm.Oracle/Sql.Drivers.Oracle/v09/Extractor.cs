@@ -474,7 +474,7 @@ namespace Xtensive.Sql.Drivers.Oracle.v09
         state.Table = schema.Tables[reader.GetString(1)];
         state.Index = state.Table.CreateIndex(reader.GetString(2));
         state.Index.IsUnique = ReadBool(reader, 3);
-        state.Index.IsBitmap = reader.GetString(4).EndsWith("BITMAP");
+        state.Index.IsBitmap = reader.GetString(4).EndsWith("BITMAP", StringComparison.OrdinalIgnoreCase);
         state.Index.NullTreatment = UniqueNullTreatment.Unspecified;
         if (!reader.IsDBNull(5)) {
           var pctFree = ReadInt(reader, 5);

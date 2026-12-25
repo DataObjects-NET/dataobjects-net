@@ -75,7 +75,7 @@ namespace Xtensive.Orm.Linq.MemberCompilation
 
       var compilerMethods = compilerContainer
         .GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
-        .Where(method => method.IsDefined(typeof (CompilerAttribute), false) && !method.IsGenericMethod);
+        .Where(static method => method.IsDefined(typeof (CompilerAttribute), false) && !method.IsGenericMethod);
 
       UpdateRegistry(compilerMethods.Select(ProcessCompiler), conflictHandlingMethod);
     }
@@ -90,7 +90,7 @@ namespace Xtensive.Orm.Linq.MemberCompilation
       ArgumentNullException.ThrowIfNull(compilerDefinitions);
       EnsureNotLocked();
 
-      var newItems = compilerDefinitions.Select(item => (item.Key, (Delegate) item.Value));
+      var newItems = compilerDefinitions.Select(static item => (item.Key, (Delegate) item.Value));
       UpdateRegistry(newItems, conflictHandlingMethod);
     }
 

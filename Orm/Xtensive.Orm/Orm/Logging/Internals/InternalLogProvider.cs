@@ -39,8 +39,8 @@ namespace Xtensive.Orm.Logging
         return Enumerable.Empty<string>();
 
       return sources.Split(',')
-        .Select(item => item.Trim())
-        .Where(item => item!=string.Empty);
+        .Select(static item => item.Trim())
+        .Where(static item => item!=string.Empty);
     }
 
     private void RegisterLogs(string sources, LogWriter writer)

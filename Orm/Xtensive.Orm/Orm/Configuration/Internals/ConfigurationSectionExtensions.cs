@@ -16,7 +16,7 @@ namespace Xtensive.Orm.Configuration
       var children = section.GetChildren().ToList();
       if (children.Count > 0) {
         if (requiredName) {
-          var anyItemWithName = children.Any(i => i["name"] != null);
+          var anyItemWithName = children.Any(static i => i["name"] != null);
           if (anyItemWithName) {
             return children;
           }

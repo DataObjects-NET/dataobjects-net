@@ -14,7 +14,7 @@ namespace Xtensive.Orm.Providers
   /// </summary>
   public class QueryTypeIdentifierParameterBinding : QueryParameterBinding
   {
-    private static Func<ParameterContext, object> DummyFactory = (c) => null;
+    private static Func<ParameterContext, object> DummyFactory = static (c) => null;
 
     /// <summary>
     /// Gets type indentifier of type in Domain model - <see cref="Xtensive.Orm.Model.TypeInfo.TypeId"/>.

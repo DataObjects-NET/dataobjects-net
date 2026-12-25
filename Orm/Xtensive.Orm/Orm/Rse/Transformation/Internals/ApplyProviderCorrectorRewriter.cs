@@ -172,7 +172,7 @@ namespace Xtensive.Orm.Rse.Transformation
       }
 
       CompilableProvider convertedApply = !State.Predicates.ContainsKey(provider.ApplyParameter) 
-        ? new PredicateJoinProvider(left, right,(tLeft, tRight) => true, provider.ApplyType)
+        ? new PredicateJoinProvider(left, right, static (tLeft, tRight) => true, provider.ApplyType)
         : ConvertGenericApply(provider, left, right);
       return InsertCalculateProviders(provider, convertedApply);
     }
@@ -395,7 +395,7 @@ namespace Xtensive.Orm.Rse.Transformation
     {
       var ccds = provider.CalculatedColumns
         .SelectToArray(
-          column => new CalculatedColumnDescriptor(column.Name, column.Type, column.Expression));
+          static column => new CalculatedColumnDescriptor(column.Name, column.Type, column.Expression));
       return source.Calculate(ccds);
     }
 

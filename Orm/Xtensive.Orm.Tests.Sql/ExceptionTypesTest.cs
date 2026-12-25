@@ -1,4 +1,4 @@
-// Copyright (C) 2010-2025 Xtensive LLC.
+// Copyright (C) 2010-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Denis Krjuchkov
@@ -32,6 +32,8 @@ namespace Xtensive.Orm.Tests.Sql
     private const string CheckedTableName = "TheChecked";
 
     protected Schema schema;
+
+    protected virtual bool SupportsExtendedInfo => false;
 
     protected override void TestFixtureSetUp()
     {
@@ -296,10 +298,24 @@ namespace Xtensive.Orm.Tests.Sql
     private void AssertExceptionType(SqlConnection connection, string commandText, SqlExceptionType expectedExceptionType)
     {
       try {
-       _ = ExecuteNonQuery(connection, commandText);
+        _ = ExecuteNonQuery(connection, commandText);
       }
       catch (Exception exception) {
-        AssertExceptionType(expectedExceptionType, Driver.GetExceptionType(exception));
+        var exceptionInfo = Driver.GetExceptionInfo(exception);
+        AssertExceptionType(expectedExceptionType, exceptionInfo.Type);
+        if (SupportsExtendedInfo) {
+          var exceptionType = exceptionInfo.Type;
+          if (exceptionType == SqlExceptionType.CheckConstraintViolation
+            || exceptionType == SqlExceptionType.ReferentialConstraintViolation
+            || exceptionType == SqlExceptionType.UniqueConstraintViolation) {
+
+            // depending on RDBMS, other fields might be empty but this is good enough indicator
+            Assert.That(exceptionInfo.Table, Is.Not.Null.Or.Empty);
+          }
+          else {
+            Assert.That(exceptionInfo.Table, Is.Null.Or.Empty);
+          }
+        }
         return;
       }
       Assert.Fail("Exception was not thrown");

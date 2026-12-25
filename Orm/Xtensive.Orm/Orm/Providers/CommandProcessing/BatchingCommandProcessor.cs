@@ -329,7 +329,7 @@ namespace Xtensive.Orm.Providers
         return false;
       }
       return behavior == ExecutionBehavior.TooLargeForAnyCommand
-        ? throw new ParametersLimitExceededException(currentCount + partsToAdd.Sum(x => x.Parameters.Count), MaxQueryParameterCount)
+        ? throw new ParametersLimitExceededException(currentCount + partsToAdd.Sum(static x => x.Parameters.Count), MaxQueryParameterCount)
         : true;
     }
 

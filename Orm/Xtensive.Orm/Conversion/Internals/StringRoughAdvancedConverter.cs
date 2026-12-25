@@ -39,7 +39,7 @@ namespace Xtensive.Conversion
         return byte.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return byte.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }
@@ -51,7 +51,7 @@ namespace Xtensive.Conversion
         return sbyte.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return sbyte.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }
@@ -63,7 +63,7 @@ namespace Xtensive.Conversion
         return short.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return short.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }
@@ -75,7 +75,7 @@ namespace Xtensive.Conversion
         return ushort.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return ushort.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }
@@ -87,7 +87,7 @@ namespace Xtensive.Conversion
         return int.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return int.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }
@@ -99,7 +99,7 @@ namespace Xtensive.Conversion
         return uint.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return uint.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }
@@ -111,7 +111,7 @@ namespace Xtensive.Conversion
         return long.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return long.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }
@@ -123,7 +123,7 @@ namespace Xtensive.Conversion
         return ulong.Parse(value, NumberStyles.Any, CultureInfo.InvariantCulture);
       }
       catch (FormatException) {
-        if (value.Substring(0, 2).ToUpper().Equals("0X"))
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
           return ulong.Parse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         throw;
       }

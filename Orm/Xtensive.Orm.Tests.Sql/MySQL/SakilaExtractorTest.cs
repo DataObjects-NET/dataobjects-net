@@ -727,8 +727,9 @@ namespace Xtensive.Orm.Tests.Sql.MySQL
     }
 
     [Test]
-    public void Test025()
+    public void Test025_1()
     {
+      Require.ProviderVersionAtMost(StorageProviderVersion.MySql57);
       string nativeSql = @"SELECT last_name FROM customer
                                     ORDER BY last_name 
                                     COLLATE utf8_general_ci ASC";
@@ -737,6 +738,41 @@ namespace Xtensive.Orm.Tests.Sql.MySQL
       SqlSelect select = SqlDml.Select(customer);
       select.Columns.Add(customer["last_name"]);
       var collation = schema.Collations["utf8_general_ci"] ?? schema.CreateCollation("utf8_general_ci");
+      select.OrderBy.Add(SqlDml.Collate(customer["last_name"], collation));
+
+      Assert.That(CompareExecuteDataReader(nativeSql, select), Is.True);
+    }
+
+    [Test]
+    public void Test025_2()
+    {
+      Require.ProviderVersionAtLeast(StorageProviderVersion.MySql57);
+      Require.ProviderVersionAtMost(StorageProviderVersion.MySql80);
+      string nativeSql = @"SELECT last_name FROM customer
+                                    ORDER BY last_name 
+                                    COLLATE utf8mb4_general_ci ASC";
+
+      SqlTableRef customer = SqlDml.TableRef(schema.Tables["customer"], "c");
+      SqlSelect select = SqlDml.Select(customer);
+      select.Columns.Add(customer["last_name"]);
+      var collation = schema.Collations["utf8mb4_general_ci"] ?? schema.CreateCollation("utf8mb4_general_ci");
+      select.OrderBy.Add(SqlDml.Collate(customer["last_name"], collation));
+
+      Assert.That(CompareExecuteDataReader(nativeSql, select), Is.True);
+    }
+
+    [Test]
+    public void Test025_3()
+    {
+      Require.ProviderVersionAtLeast(StorageProviderVersion.MySql80);
+      string nativeSql = @"SELECT last_name FROM customer
+                                    ORDER BY last_name 
+                                    COLLATE utf8mb4_unicode_ci ASC";
+
+      SqlTableRef customer = SqlDml.TableRef(schema.Tables["customer"], "c");
+      SqlSelect select = SqlDml.Select(customer);
+      select.Columns.Add(customer["last_name"]);
+      var collation = schema.Collations["utf8mb4_unicode_ci"] ?? schema.CreateCollation("utf8mb4_unicode_ci");
       select.OrderBy.Add(SqlDml.Collate(customer["last_name"], collation));
 
       Assert.That(CompareExecuteDataReader(nativeSql, select), Is.True);

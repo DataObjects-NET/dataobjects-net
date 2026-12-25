@@ -81,7 +81,7 @@ namespace Xtensive.Orm.Model
     public IEnumerator<Pair<object, TypeInfo>> GetEnumerator()
     {
       return map
-        .Select(kvp => new Pair<object, TypeInfo>(kvp.Key, kvp.Value))
+        .Select(static kvp => new Pair<object, TypeInfo>(kvp.Key, kvp.Value))
         .ToList().GetEnumerator();
     }
   }

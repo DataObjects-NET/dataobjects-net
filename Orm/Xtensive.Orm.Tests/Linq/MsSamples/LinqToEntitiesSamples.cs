@@ -586,7 +586,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample uses DISTINCT to get all the media types of tracks.")]
     public void LinqToEntities45()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var query = Session.Query.All<Track>().Select(i => i.MediaType).Distinct();
 
       QueryDumper.Dump(query);
@@ -609,7 +608,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample uses UNION and DISTINCT to get all the employees from invoices where the order country was Mexico or Canada.")]
     public void LinqToEntities47()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var mexico = Session.Query.All<Invoice>().Where(i => i.BillingAddress.Country=="Mexico").Select(i => i);
       var canada = Session.Query.All<Invoice>().Where(i => i.BillingAddress.Country=="Canada").Select(i => i);
       var union = mexico.Union(canada).Select(i => i.DesignatedEmployee);
@@ -647,7 +645,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample uses INTERSECT to get common employees where an invoices was ordered from Mexico or Canada.")]
     public void LinqToEntities49()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var mexico = Session.Query.All<Invoice>().Where(i => i.BillingAddress.Country=="Mexico").Select(i => i.DesignatedEmployee);
@@ -663,7 +660,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample uses INTERSECT to get common employees where an invoice was ordered from Mexico or Canada in one consolidated query.")]
     public void LinqToEntities50()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var query = Session.Query.All<Invoice>()
@@ -681,7 +677,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample uses EXCEPT to get employees who manages invoices to Mexico but not Canada.")]
     public void LinqToEntities51()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var query = Session.Query.All<Invoice>()
@@ -699,7 +694,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample uses EXCEPT to get employees with no invoices sent to Mexico.")]
     public void LinqToEntities52()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var query = Session.Query.All<Employee>().Select(e => e)
@@ -894,7 +888,7 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("Select all Customer states with the total on all invoices for Customers in that state.")]
     public void LinqToEntities68()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var query = from c in Session.Query.All<Customer>()
       group c by c.Address.State
       into states
@@ -909,7 +903,7 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("Select all Customer State with the total Commission on all orders for Customers in that State using LINQ operators.")]
     public void LinqToEntities69()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var query = Session.Query.All<Customer>().GroupBy(c => c.Address.State)
         .Select(g => new {
           Region = g.Key, CommissionTotal = g
@@ -978,7 +972,7 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("Select a customer and the sum of the commission of thier invoices.")]
     public void LinqToEntities73()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var query = Session.Query.All<Customer>().Where(cust => cust.CustomerId==4233)
         .Select(c => c.Invoices.Sum(i => i.Commission));
 
@@ -990,7 +984,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("Select customers with an invoice where the billing address is the same as the customers.")]
     public void LinqToEntities75()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var query = Session.Query.All<Customer>().Where(cust => cust.Invoices.Any(i => i.BillingAddress==cust.Address)).Select(c2 => c2);
 
       QueryDumper.Dump(query);
@@ -1001,7 +994,7 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("Selects all states with a customer, and shows the sum of invoices for customers for each state.")]
     public void LinqToEntities76()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var query = from c in Session.Query.All<Customer>()
       group c by c.Address.State
       into states

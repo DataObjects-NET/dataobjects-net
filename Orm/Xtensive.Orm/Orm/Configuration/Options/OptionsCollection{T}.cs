@@ -72,7 +72,7 @@ namespace Xtensive.Orm.Configuration.Options
     {
       if (map.Remove(item.Identifier))
         return true;
-      var result = map.Where(kv => kv.Value == item).Select(kv => kv.Key).FirstOrDefault();
+      var result = map.Where(kv => kv.Value == item).Select(static kv => kv.Key).FirstOrDefault();
       if (result != null) {
         return map.Remove(result);
       }

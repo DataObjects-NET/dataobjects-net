@@ -65,7 +65,7 @@ namespace Xtensive.Linq
 
     public LambdaExpression CreateLambda(Expression body, ParameterExpression[] parameters)
     {
-      var delegateType = DelegateHelper.MakeDelegateType(body.Type, parameters.Select(p => p.Type));
+      var delegateType = DelegateHelper.MakeDelegateType(body.Type, parameters.Select(static p => p.Type));
       return CreateLambda(delegateType, body, parameters);
     }
 
@@ -110,7 +110,7 @@ namespace Xtensive.Linq
     {
       cache = new ConcurrentDictionary<Type, Factory>();
 
-      slowFactoryMethod = WellKnownTypes.Expression.GetMethods().Single(m =>
+      slowFactoryMethod = WellKnownTypes.Expression.GetMethods().Single(static m =>
         m.IsGenericMethod &&
         m.Name == "Lambda" &&
         m.GetParameters()[1].ParameterType == typeof(IEnumerable<ParameterExpression>));

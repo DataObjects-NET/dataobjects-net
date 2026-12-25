@@ -568,7 +568,7 @@ namespace Xtensive.Sql.Drivers.SqlServer
 
     private static bool IsPoolingOff(string connectionString)
     {
-      var lowerCaseString = connectionString.ToLower();
+      var lowerCaseString = connectionString.ToLowerInvariant();
       return lowerCaseString.Contains(PoolingOffCommand) ||
              lowerCaseString.Contains(PoolingOffCommand.Replace(" ", ""));
     }

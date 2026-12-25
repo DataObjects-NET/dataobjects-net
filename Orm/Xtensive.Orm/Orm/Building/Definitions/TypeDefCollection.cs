@@ -78,7 +78,7 @@ namespace Xtensive.Orm.Building.Definitions
       ArgumentNullException.ThrowIfNull(type);
 
       var interfaces = TypeHelper.GetInterfacesUnordered(type);
-      return interfaces.Select(TryGetValue).Where(result => result != null);
+      return interfaces.Select(TryGetValue).Where(static result => result != null);
     }
 
     /// <summary>
