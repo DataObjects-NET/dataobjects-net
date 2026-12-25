@@ -32,7 +32,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SingleAggregateTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Invoice>()
         .Select(o => o.InvoiceLines.Count());
       QueryDumper.Dump(result);
@@ -41,7 +41,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void DualAggregateTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Invoice>()
         .Select(o => new {SUM = o.InvoiceLines.Count(), SUM2 = o.InvoiceLines.Count()});
       QueryDumper.Dump(result);
@@ -109,7 +109,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void CountAfterFilterTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Oracle | StorageProvider.Sqlite);
 
       var q = Session.Query;
 
@@ -126,7 +126,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void WhereCountTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>()
         .Where(c => Session.Query.All<Invoice>().Count(o => o.Customer==c) > 5);
       var expected = Customers
@@ -140,7 +140,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void WhereCountWithPredicateTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result =
         from c in Session.Query.All<Customer>()
         where Session.Query.All<Invoice>().Count(o => o.Customer==c) > 6
@@ -159,7 +159,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void WhereMaxWithSelectorTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result =
         from c in Session.Query.All<Customer>()
         where Session.Query.All<Invoice>()
@@ -180,7 +180,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void WhereMinWithSelectorTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result =
         from c in Session.Query.All<Customer>()
         where Session.Query.All<Invoice>()
@@ -201,7 +201,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void WhereAverageWithSelectorTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result =
         from c in Session.Query.All<Customer>()
         where Session.Query.All<Invoice>()
@@ -222,7 +222,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SelectCountTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Customer>()
         .Select(c => Session.Query.All<Invoice>().Count())
         .ToList();
@@ -235,7 +234,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SelectAnonymousCountTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result =
         from c in Session.Query.All<Customer>()
         select new {
@@ -258,7 +257,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SelectMaxTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = from l in Session.Query.All<InvoiceLine>()
       select new {
         InvoiceLine = l,
@@ -281,7 +280,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SumCountTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var expected = Invoices.Count();
       var count = Session.Query.All<Customer>()
         .Sum(c => Session.Query.All<Invoice>().Count(o => o.Customer==c));
@@ -291,7 +290,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SumMinTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>()
         .Where(c => c.Invoices.Count > 0)
         .Sum(c => Session.Query.All<Invoice>().Where(o => o.Customer==c).Min(o => o.Commission));
@@ -304,7 +303,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void MaxCountTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>()
         .Max(c => Session.Query.All<Invoice>().Count(o => o.Customer==c));
       var expected = Customers

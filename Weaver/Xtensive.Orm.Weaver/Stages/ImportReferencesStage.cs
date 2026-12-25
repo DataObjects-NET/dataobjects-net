@@ -18,8 +18,7 @@ namespace Xtensive.Orm.Weaver.Stages
       var registry = context.References;
       var mscorlibAssembly = context.TargetModule.TypeSystem.CoreLibrary;
 
-      AssemblyNameReference ormAssembly;
-      if (!TryGetOrmAssembly(context, out ormAssembly)) {
+      if (!TryGetOrmAssembly(context, out var ormAssembly)) {
         context.SkipProcessing = true;
         return ActionResult.Success;
       }
@@ -32,8 +31,6 @@ namespace Xtensive.Orm.Weaver.Stages
       var typeType = registry.Type = ImportType(context, mscorlibAssembly, "System.Type");
       var exceptionType = registry.Exception = ImportType(context, mscorlibAssembly, "System.Exception");
       var runtimeTypeHandleType = registry.RuntimeTypeHandle = ImportType(context, mscorlibAssembly, "System.RuntimeTypeHandle", true);
-      registry.SerializationInfo = ImportType(context, mscorlibAssembly, "System.Runtime.Serialization.SerializationInfo");
-      registry.StreamingContext = ImportType(context, mscorlibAssembly, "System.Runtime.Serialization.StreamingContext", true);
       registry.TypeGetTypeFromHandle = ImportMethod(context, typeType, "GetTypeFromHandle", false, typeType, runtimeTypeHandleType);
       registry.CompilerGeneratedAttributeConstructor = ImportConstructor(context, mscorlibAssembly, WellKnown.CompilerGeneratedAttribute);
 
@@ -131,11 +128,11 @@ namespace Xtensive.Orm.Weaver.Stages
       // So try to get it
       assemblyNameReference = context.TargetModule.AssemblyReferences
         .Select(r => context.AssemblyResolver.Resolve(r))
-        .SelectMany(r => r.Modules)
-        .SelectMany(m => m.AssemblyReferences)
+        .SelectMany(static r => r.Modules)
+        .SelectMany(static m => m.AssemblyReferences)
         .FirstOrDefault(ar => comparer.Equals(ar.FullName, WellKnown.OrmAssemblyFullName));
 
-      if (assemblyNameReference != null) {
+      if (assemblyNameReference is not null) {
         context.ShouldAddReferenceToOrm = true;
         return true;
       }

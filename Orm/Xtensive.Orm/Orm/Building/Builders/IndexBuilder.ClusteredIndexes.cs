@@ -27,7 +27,7 @@ namespace Xtensive.Orm.Building.Builders
             queue.Enqueue(decendant);
           }
           var clusteredIndexes = type.Indexes
-            .Where(index => index.IsClustered && index.IsSecondary)
+            .Where(static index => index.IsClustered && index.IsSecondary)
             .ToList();
           if (clusteredIndexes.Count==0) {
             clusteredIndexesMap.Add(type, null);
@@ -83,7 +83,7 @@ namespace Xtensive.Orm.Building.Builders
 
     private static IndexInfo ChooseClusteredIndexConcreteTable(TypeInfo type, List<IndexInfo> indexes, Dictionary<TypeInfo, IndexInfo> clusteredIndexesMap)
     {
-      var declaredIndexes = indexes.Where(i => i.DeclaringType==i.ReflectedType).ToList();
+      var declaredIndexes = indexes.Where(static i => i.DeclaringType==i.ReflectedType).ToList();
       var inheritedIndexes = indexes.Except(declaredIndexes).ToList();
 
       if (declaredIndexes.Count > 1)

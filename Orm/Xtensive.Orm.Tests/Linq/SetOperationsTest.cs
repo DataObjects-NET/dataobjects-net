@@ -19,7 +19,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SimpleConcatTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var customers = Session.Query.All<Customer>();;
       var result = customers.Where(c => c.Invoices.Count <= 1).Concat(Session.Query.All<Customer>().Where(c => c.Invoices.Count > 1));
       QueryDumper.Dump(result);
@@ -45,7 +45,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void IntersectTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var products = Session.Query.All<Track>();
@@ -64,7 +63,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SimpleIntersectTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var query = Session.Query.All<Invoice>()
@@ -77,7 +75,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SimpleExceptTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var products = Session.Query.All<Track>();
@@ -148,7 +145,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void IntersectDifferentTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var customers = Session.Query.All<Customer>();
@@ -166,7 +162,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ExceptDifferentTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var customers = Session.Query.All<Customer>();

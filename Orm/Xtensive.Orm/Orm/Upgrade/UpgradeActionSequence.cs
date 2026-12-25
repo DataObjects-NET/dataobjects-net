@@ -152,7 +152,7 @@ namespace Xtensive.Orm.Upgrade
         yield return CleanupCommands;
       }
 
-      foreach (var p in EnumerateAllCommandBatches().Where(batch => batch.Count > 0)) {
+      foreach (var p in EnumerateAllCommandBatches().Where(static batch => batch.Count > 0)) {
         yield return p;
       }
     }

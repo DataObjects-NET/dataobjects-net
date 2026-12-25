@@ -109,7 +109,7 @@ namespace Xtensive.Orm.Building.Builders
         _ = referenceRegistry.TryAdd(reference.DatabaseReference, reference);
       }
 
-      var databases = typesToProcess.Select(t => t.MappingDatabase).Distinct().ToList();
+      var databases = typesToProcess.Select(static t => t.MappingDatabase).Distinct().ToList();
 
       if (!allowCyclicDatabaseDependencies) {
         // Use DFS to find cycles.
@@ -164,7 +164,7 @@ namespace Xtensive.Orm.Building.Builders
     private IEnumerable<TypeReference> GetReferencesToExternalDatabases(TypeInfo source)
     {
       var result = source.Fields
-        .Where(field => field.IsEntity && field.IsDeclared)
+        .Where(static field => field.IsEntity && field.IsDeclared)
         .Select(field => new TypeReference(field, model.Types[field.ValueType]))
         .Where(reference => reference.TargetType.MappingDatabase!=source.MappingDatabase);
       return result;
@@ -174,8 +174,8 @@ namespace Xtensive.Orm.Building.Builders
     {
       allowCyclicDatabaseDependencies = context.Configuration.AllowCyclicDatabaseDependencies;
       model = context.Model;
-      typesToProcess = model.Types.Where(t => t.IsEntity).ToList();
-      configurationMap = context.Configuration.Databases.ToDictionary(db => db.Name);
+      typesToProcess = model.Types.Where(static t => t.IsEntity).ToList();
+      configurationMap = context.Configuration.Databases.ToDictionary(static db => db.Name);
     }
   }
 }

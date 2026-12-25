@@ -36,8 +36,8 @@ namespace Xtensive.Orm.Configuration
           var synonyms = synonymsSection != null && synonymsSection.GetChildren().Any()
             ? synonymsSection.GetSection(SynonymElementName)
               .GetSelfOrChildren()
-              .Select(s => s.Get<NamespaceSynonymOptions>())
-              .Where(ns => ns != null)
+              .Select(static s => s.Get<NamespaceSynonymOptions>())
+              .Where(static ns => ns != null)
               .ToArray()
             : Array.Empty<NamespaceSynonymOptions>();
 
@@ -87,8 +87,8 @@ namespace Xtensive.Orm.Configuration
       if (registrations != null && registrations.GetChildren().Any()) {
         domainConfigurationOptions.Types = registrations
           .GetSelfOrChildren()
-          .Select(s => s.Get<TypeRegistrationOptions>())
-          .Where(tr => tr != null)
+          .Select(static s => s.Get<TypeRegistrationOptions>())
+          .Where(static tr => tr != null)
           .ToArray();
         return true;
       }
@@ -104,8 +104,8 @@ namespace Xtensive.Orm.Configuration
 
       domainConfigurationOptions.Types = registrations
         .GetSelfOrChildren()
-        .Select(s => s.Get<TypeRegistrationOptions>())
-        .Where(tr => tr != null)
+        .Select(static s => s.Get<TypeRegistrationOptions>())
+        .Where(static tr => tr != null)
         .ToArray();
       return true;
     }

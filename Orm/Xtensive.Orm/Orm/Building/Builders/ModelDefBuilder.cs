@@ -46,7 +46,7 @@ namespace Xtensive.Orm.Building.Builders
         }
       }
 
-      closedGenericTypes = closedGenericTypes.Where(t => !t.FullName.IsNullOrEmpty()).ToList();
+      closedGenericTypes = closedGenericTypes.Where(static t => !t.FullName.IsNullOrEmpty()).ToList();
       closedGenericTypes = closedGenericTypes.SortTopologically(
         (first, second) => second.GetGenericArguments().Any(argument => argument.IsAssignableFrom(first)));
       if (closedGenericTypes == null) {

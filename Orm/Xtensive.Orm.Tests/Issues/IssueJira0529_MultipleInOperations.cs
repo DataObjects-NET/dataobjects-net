@@ -147,7 +147,6 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void NonPersistentTypesExceptTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
 
@@ -163,7 +162,6 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void NonPersistentTypesIntersectTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
 

@@ -1,4 +1,4 @@
-FROM postgres:18.0
+FROM postgres:18.7
 
 RUN export DEBIAN_FRONTEND=noninteractive && \
     apt-get update && \

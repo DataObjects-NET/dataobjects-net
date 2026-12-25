@@ -156,7 +156,7 @@ namespace Xtensive.Orm.Internals
     {
       if (queryTarget == null) {
         queryParameter = null;
-        queryParameterReplacer = new ExtendedExpressionReplacer(e => e);
+        queryParameterReplacer = new ExtendedExpressionReplacer(static e => e);
         return;
       }
 
@@ -192,7 +192,7 @@ namespace Xtensive.Orm.Internals
               if (members != null) {
                 var newExpression = members.Aggregate(
                   Expression.MakeMemberAccess(Expression.Constant(queryParameter, parameterType), valueMemberInfo),
-                  (left, right) => Expression.MakeMemberAccess(left, right));
+                  static (left, right) => Expression.MakeMemberAccess(left, right));
                 return newExpression;
               }
             }

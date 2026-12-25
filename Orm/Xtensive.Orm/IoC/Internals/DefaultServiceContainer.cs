@@ -38,7 +38,7 @@ namespace Xtensive.IoC
         return new Lazy<IServiceContainer>(() => {
           var typeRegistry = new TypeRegistry(new ServiceTypeRegistrationProcessor());
           typeRegistry.Register(assembly);
-          return new ServiceContainer(typeRegistry.SelectMany(type => ServiceRegistration.CreateAll(type, true)));
+          return new ServiceContainer(typeRegistry.SelectMany(static type => ServiceRegistration.CreateAll(type, true)));
         });
       }
 

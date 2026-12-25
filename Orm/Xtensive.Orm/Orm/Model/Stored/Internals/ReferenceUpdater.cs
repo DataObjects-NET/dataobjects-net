@@ -28,8 +28,8 @@ namespace Xtensive.Orm.Model.Stored
       // building hierarchies map
 
       var generatedHierarchies = model.Types
-        .Where(t => t.IsHierarchyRoot)
-        .Select(t => new StoredHierarchyInfo {Root = t});
+        .Where(static t => t.IsHierarchyRoot)
+        .Select(static t => new StoredHierarchyInfo {Root = t});
       
       foreach (var hierarchy in generatedHierarchies)
         hierarchies.Add(hierarchy.Root, hierarchy);
@@ -160,7 +160,7 @@ namespace Xtensive.Orm.Model.Stored
     
     private void UpdateTypeAllDescendants(StoredTypeInfo type)
     {
-      type.AllDescendants = type.Descendants.Flatten(t => t.Descendants, item => { }, true).ToArray();
+      type.AllDescendants = type.Descendants.Flatten(static t => t.Descendants, static item => { }, true).ToArray();
     }
 
     private void UpdateHierarchySchema(StoredHierarchyInfo hierarchy)

@@ -63,7 +63,7 @@ namespace Xtensive.Modelling.Comparison.Hints
         "Delete from '{0}' {1}{2}{3}",
         SourceTablePath,
         (Identities.Count > 0)
-          ? "where (" + string.Join(" and ", Identities.Select(pair => pair.ToString()).ToArray()) + ")"
+          ? "where (" + string.Join(" and ", Identities.Select(static pair => pair.ToString()).ToArray()) + ")"
           : string.Empty,
         IsPostCopyCleanup ? " (after data copying)" : string.Empty,
         IsOwnerChangeCleanup ? " (due to table changed owner type)" : string.Empty);

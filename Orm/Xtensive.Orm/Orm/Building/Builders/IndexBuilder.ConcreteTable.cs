@@ -104,7 +104,7 @@ namespace Xtensive.Orm.Building.Builders
       // Build inherited secondary indexes
       var primaryOrVirtualIndexes = ancestors
         .SelectMany(
-          ancestor => ancestor.Indexes.Find(IndexAttributes.Primary | IndexAttributes.Virtual, MatchType.None).ToChainedBuffer());
+          static ancestor => ancestor.Indexes.Find(IndexAttributes.Primary | IndexAttributes.Virtual, MatchType.None).ToChainedBuffer());
 
       foreach (var ancestorIndex in primaryOrVirtualIndexes) {
         if (ancestorIndex.DeclaringIndex != ancestorIndex) {

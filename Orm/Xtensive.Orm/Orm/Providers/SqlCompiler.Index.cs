@@ -92,8 +92,8 @@ namespace Xtensive.Orm.Providers
         }
       }
       else {
-        var root = index.ReflectedType.Root.AffectedIndexes.First(i => i.IsPrimary);
-        var lookup = root.Columns.ToDictionary(c => c.Field, c => c.Name);
+        var root = index.ReflectedType.Root.AffectedIndexes.First(static i => i.IsPrimary);
+        var lookup = root.Columns.ToDictionary(static c => c.Field, static c => c.Name);
         foreach (var c in indexColumns) {
           queryColumns.Add(tableRef[lookup[c.Field]]);
         }
@@ -136,7 +136,7 @@ namespace Xtensive.Orm.Providers
 
       var sourceTables = new List<SqlTable>(index.UnderlyingIndexes.Count);
       List<QueryParameterBinding> resultBindings = null;
-      if(index.UnderlyingIndexes.Any(i => i.IsVirtual)) {
+      if(index.UnderlyingIndexes.Any(static i => i.IsVirtual)) {
         foreach(var item in underlyingQueries) {
           sourceTables.Add(SqlDml.QueryRef(item.Query));
           if (resultBindings == null) {
@@ -150,7 +150,7 @@ namespace Xtensive.Orm.Providers
       else {
         foreach (var item in underlyingQueries) {
           var tableRef = (SqlTableRef) item.Query.From;
-          sourceTables.Add(SqlDml.TableRef(tableRef.DataTable, tableRef.Name, item.Query.Columns.Select(c => c.Name)));
+          sourceTables.Add(SqlDml.TableRef(tableRef.DataTable, tableRef.Name, item.Query.Columns.Select(static c => c.Name)));
           if (resultBindings == null) {
             resultBindings = item.Bindings;
           }
@@ -213,8 +213,8 @@ namespace Xtensive.Orm.Providers
       if (underlyingIndex.IsTyped && discriminatorMap != null) {
         var columnType = discriminatorMap.Column.ValueType;
         var discriminatorColumnIndex = underlyingIndex.Columns
-          .Where(c => !c.Field.IsTypeId)
-          .Select((c, i) => (c, i))
+          .Where(static c => !c.Field.IsTypeId)
+          .Select(static (c, i) => (c, i))
           .Where(p => p.c == discriminatorMap.Column)
           .Single().i;
         var discriminatorColumn = baseQuery.From.Columns[discriminatorColumnIndex];
@@ -293,8 +293,8 @@ namespace Xtensive.Orm.Providers
 
       var baseColumns = baseQuery.Columns.ToList();
       var typeIdColumnIndex = index.Columns
-        .Select((c, i) => (c.Field, i))
-        .Single(p => p.Field.IsTypeId && p.Field.IsSystem).i;
+        .Select(static (c, i) => (c.Field, i))
+        .Single(static p => p.Field.IsTypeId && p.Field.IsSystem).i;
       var type = index.ReflectedType;
 
       SqlUserColumn typeIdColumn;

@@ -1513,6 +1513,7 @@ namespace Xtensive.Sql.Compiler
     {
       var output = context.Output;
       var literalType = literalValue.GetType();
+      // technically, each if would be faster, but TypeCodes variant is more stable in random access
       switch (Type.GetTypeCode(literalType)) {
         case TypeCode.Char:
         case TypeCode.String:
@@ -1539,22 +1540,29 @@ namespace Xtensive.Sql.Compiler
           _ = output.Append(Convert.ToString(literalValue, IntegerNumberFormat));
           return;
       }
-      switch (literalValue) {
-        case TimeSpan timeSpan:
-          _ = output.Append(SqlHelper.TimeSpanToString(timeSpan, TimeSpanFormatString));
-          break;
-        case Guid:
-        case byte[]:
-          throw new NotSupportedException(string.Format(Strings.ExTranslationOfLiteralOfTypeXIsNotSupported, literalType.GetShortName()));
-        case DateOnly dateOnly:
-          _ = output.Append(dateOnly.ToString(DateOnlyFormatString, DateTimeFormat));
-          break;
-        case TimeOnly timeOnly:
-          _ = output.Append(timeOnly.ToString(TimeOnlyFormatString, DateTimeFormat));
-          break;
-        default:
-          _ = output.Append(literalValue.ToString());
-          break;
+
+      // The pattern obj.GetType() == typeof (XType); is extremely optimized;
+      // Getting obj.GetType() into a variable makes it worse,
+      // as well as caching typeof(XType) into a variable. :-)
+      // Old-school dirty style is intentional,
+      // no modern variants like switch or if(obj is XType val) are allowed - they are dead-slow.
+      if (literalValue.GetType() == typeof(TimeSpan)) {
+        _ = output.Append(SqlHelper.TimeSpanToString((TimeSpan) literalValue, TimeSpanFormatString));
+      }
+      else if (literalValue.GetType() == typeof(DateOnly)) {
+        _ = output.Append(((DateOnly)literalValue).ToString(DateOnlyFormatString, DateTimeFormat));
+      }
+      else if (literalValue.GetType() == typeof(TimeOnly)) {
+        _ = output.Append(((TimeOnly)literalValue).ToString(TimeOnlyFormatString, DateTimeFormat));
+      }
+      else if (literalValue.GetType() == typeof(byte[])) {
+        throw new NotSupportedException(string.Format(Strings.ExTranslationOfLiteralOfTypeXIsNotSupported, literalType.GetShortName()));
+      }
+      else if (literalValue.GetType() == typeof(Guid)) {
+        throw new NotSupportedException(string.Format(Strings.ExTranslationOfLiteralOfTypeXIsNotSupported, literalType.GetShortName()));
+      }
+      else {
+        _ = output.Append(literalValue.ToString());
       }
     }
 
@@ -2646,13 +2654,7 @@ namespace Xtensive.Sql.Compiler
                   else
                     _ = output.Append(RowItemDelimiter);
 
-                  var t = Type.GetTypeCode(v.GetType());
-                  if (t is TypeCode.String or TypeCode.Char) {
-                    TranslateString(output, v);
-                  }
-                  else {
-                    _ = output.Append(v);
-                  }
+                  _ = output.Append(v);
                 }
                 _ = output.Append(")");
                 if (!string.IsNullOrEmpty(p.Filegroup)) {
@@ -2668,16 +2670,9 @@ namespace Xtensive.Sql.Compiler
                   _ = output.Append(ColumnDelimiter);
                 _ = output.Append(" PARTITION ");
                 TranslateIdentifier(output, p.DbName);
-                _ = output.Append(" VALUES LESS THAN (");
-
-                var t = Type.GetTypeCode(p.Boundary.GetType());
-                if (t is TypeCode.String or TypeCode.Char) {
-                  TranslateString(output, p.Boundary);
-                }
-                else {
-                  _ = output.Append(p.Boundary);
-                }
-                _ = output.Append(")");
+                _ = output.Append(" VALUES LESS THAN (")
+                  .Append(p.Boundary)
+                  .Append(")");
 
                 if (!string.IsNullOrEmpty(p.Filegroup)) {
                   _ = output.Append(" TABLESPACE " + p.Filegroup);
