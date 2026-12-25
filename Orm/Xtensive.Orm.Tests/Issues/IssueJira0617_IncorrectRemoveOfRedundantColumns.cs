@@ -453,7 +453,6 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void Test06()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       using (var session = Domain.OpenSession())
       using (var transaction = session.OpenTransaction()) {
         var transactions = Session.Current.Query.All<RegTransaction>();

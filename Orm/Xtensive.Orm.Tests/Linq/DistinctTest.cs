@@ -20,7 +20,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void BlobTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Track>().Select(c => c.Bytes).Distinct();
       var list = result.ToList();
     }

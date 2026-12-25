@@ -2389,7 +2389,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void Model06TestForMySql()
     {
-      Require.ProviderIs(StorageProvider.MySql | StorageProvider.SqlServerCe);
+      Require.ProviderIs(StorageProvider.MySql);
       var config = BuildConfiguration();
       config.Types.RegisterCaching(typeof (model6.Customer).Assembly, typeof (model6.Customer).Namespace);
 
@@ -2605,7 +2605,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void Model13TestForMySql()
     {
-      Require.ProviderIs(StorageProvider.MySql | StorageProvider.SqlServerCe);
+      Require.ProviderIs(StorageProvider.MySql);
       var config = BuildConfiguration();
       config.Types.RegisterCaching(typeof (model13.Customer).Assembly, typeof (model13.Customer).Namespace);
 
@@ -2664,7 +2664,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void Model14TestForMySql()
     {
-      Require.ProviderIs(StorageProvider.MySql | StorageProvider.SqlServerCe);
+      Require.ProviderIs(StorageProvider.MySql);
 
       var config = BuildConfiguration();
       config.Types.RegisterCaching(typeof (model14.Customer).Assembly, typeof (model14.Customer).Namespace);
@@ -2723,7 +2723,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void Model15TestForMySQl()
     {
-      Require.ProviderIs(StorageProvider.MySql | StorageProvider.SqlServerCe);
+      Require.ProviderIs(StorageProvider.MySql);
 
       var configuration = BuildConfiguration();
       configuration.Types.RegisterCaching(typeof (model15.A).Assembly, typeof (model15.A).Namespace);

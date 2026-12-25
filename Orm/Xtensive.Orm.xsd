@@ -296,7 +296,6 @@
   <xs:simpleType name="providerEnumeration">
     <xs:restriction base="xs:string">
       <xs:enumeration value="sqlserver"/>
-      <xs:enumeration value="sqlserverce" />
       <xs:enumeration value="postgresql"/>
       <xs:enumeration value="oracle"/>
       <xs:enumeration value="mysql"/>

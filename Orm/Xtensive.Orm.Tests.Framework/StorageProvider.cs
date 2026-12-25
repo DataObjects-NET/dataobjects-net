@@ -12,11 +12,10 @@ namespace Xtensive.Orm.Tests
   public enum StorageProvider
   {
     SqlServer = 0x1,
-    SqlServerCe = 0x2,
-    PostgreSql = 0x4,
-    Oracle = 0x8,
-    MySql = 0x10,
-    Firebird = 0x20,
-    Sqlite = 0x40
+    PostgreSql = 0x2,
+    Oracle = 0x4,
+    MySql = 0x8,
+    Firebird = 0x10,
+    Sqlite = 0x20
   }
 }

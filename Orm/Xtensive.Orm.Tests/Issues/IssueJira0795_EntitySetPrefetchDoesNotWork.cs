@@ -247,7 +247,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadUncommitedTest1()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -297,7 +297,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadUncommitedTest2()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -348,7 +348,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadUncommitedTest3()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -398,7 +398,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadUncommitedTest4()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -449,7 +449,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadCommitedTest1()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -499,7 +499,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadCommitedTest2()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -550,7 +550,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadCommitedTest3()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -600,7 +600,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithReadCommitedTest4()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -651,7 +651,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithRepeatableReadTest1()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.Sqlite | StorageProvider.MySql);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -707,7 +707,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithRepeatableReadTest2()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.Sqlite | StorageProvider.MySql);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -758,7 +758,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithRepeatableReadTest3()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.Sqlite | StorageProvider.MySql);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -813,7 +813,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ClientProfileWithRepeatableReadTest4()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.Sqlite | StorageProvider.MySql);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -864,7 +864,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ReadUncommitedTest1()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -914,7 +914,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ReadUncommitedTest2()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -963,7 +963,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ReadUncommitedTest3()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -1011,7 +1011,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ReadCommittedTest1()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -1061,7 +1061,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ReadCommittedTest2()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -1110,7 +1110,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void ReadCommittedTest3()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -1158,7 +1158,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void RepeatableReadTest1()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.Sqlite | StorageProvider.MySql);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -1213,7 +1213,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void RepeatableReadTest2()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.Sqlite | StorageProvider.MySql);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {
@@ -1267,7 +1267,7 @@ namespace Xtensive.Orm.Tests.Issues
     [Test]
     public void RepeatableReadTest3()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite | StorageProvider.MySql);
+      Require.ProviderIsNot(StorageProvider.Sqlite | StorageProvider.MySql);
 
       using (var outerSession = Domain.OpenSession())
       using (var tx = outerSession.OpenTransaction()) {

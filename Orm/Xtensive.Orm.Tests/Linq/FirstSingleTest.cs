@@ -31,7 +31,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void Length2Test()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var customers = Session.Query.All<Customer>()
         .Where(cutomer =>
           cutomer
@@ -158,7 +158,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SelectFirstTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var invoices = Session.Query.All<Invoice>();
       var invoiceLines = Session.Query.All<InvoiceLine>();
       var result = from i in invoices
@@ -178,7 +178,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubqueryFirstTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var customersCount = Session.Query.All<Customer>().Count(c => c.Invoices.Count > 0);
       var result = Session.Query.All<Customer>().Where(c => c.Invoices.Count > 0).Select(c => c.Invoices.First());
       var list = result.ToList();
@@ -189,7 +189,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubqueryFirstExpectedExceptionTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>().Select(c => c.Invoices.First());
       AssertEx.ThrowsInvalidOperationException(() => result.ToList());
     }
@@ -197,7 +197,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubqueryFirstOrDefaultTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var customersCount = Session.Query.All<Customer>().Count();
       var result = Session.Query.All<Customer>().Select(c => c.Invoices.FirstOrDefault());
       var list = result.ToList();
@@ -207,7 +207,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubquerySingleTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var customersCount = Session.Query.All<Customer>().Count(c => c.Invoices.Count > 0);
       var result = Session.Query.All<Customer>().Where(c => c.Invoices.Count > 0).Select(c => c.Invoices.Take(1).Single());
       var list = result.ToList();
@@ -227,7 +227,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubquerySingleExpectedException1Test()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>().Select(c => c.Invoices.Take(1).Single());
       AssertEx.ThrowsInvalidOperationException(() => result.ToList());
     }
@@ -235,7 +235,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubquerySingleExpectedException2Test()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Sqlite);
+      Require.ProviderIsNot(StorageProvider.Sqlite);
       var exceptionThrown = false;
       var result = Session.Query.All<Customer>().Where(c => c.Invoices.Count > 0).Select(c => c.Invoices.Single());
       try {
@@ -252,7 +252,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void SubquerySingleOrDefaultTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var customersCount = Session.Query.All<Customer>().Count();
       var result = Session.Query.All<Customer>().Select(c => c.Invoices.Take(1).SingleOrDefault());
       var list = result.ToList();
@@ -262,7 +262,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ComplexSubquerySingleOrDefaultTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var playlistCount = Session.Query.All<Playlist>().Count();
       var result = Session.Query.All<Playlist>().Select(
         p => new {
@@ -277,7 +277,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ComplexSubquerySelectSingleOrDefaultTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var playlistCount = Session.Query.All<Playlist>().Count();
       var result = Session.Query.All<Playlist>().Select(c => c.Tracks.Take(1).SingleOrDefault()).Select(
         t => new {
@@ -292,7 +292,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ComplexSubqueryFirstTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var playlistCount = Session.Query.All<Playlist>().Count(p => p.Tracks.Any());
       var result = Session.Query.All<Playlist>().Where(p => p.Tracks.Any()).Select(
         p => new {
@@ -307,7 +307,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void ComplexSubquerySelectFirstTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var playlistCount = Session.Query.All<Playlist>().Count(x => x.Tracks.Any());
       var result = Session.Query.All<Playlist>()
         .Where(p => p.Tracks.Any())

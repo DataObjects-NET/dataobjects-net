@@ -479,7 +479,7 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample explictly joins two tables and projects results from both tables.")]
     public void DLinqJoin5()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var q =
         from c in Session.Query.All<Customer>()
         join i in Session.Query.All<Invoice>() on c.CustomerId equals i.Customer.CustomerId into invoices
@@ -493,7 +493,7 @@ namespace Xtensive.Orm.Tests.Linq.Samples
     [Description("This sample explictly joins three tables and projects results from each of them.")]
     public void DLinqJoin6()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var q =
         from c in Session.Query.All<Customer>()
         join i in Session.Query.All<Invoice>() on c.CustomerId equals i.Customer.CustomerId into invoices
@@ -644,7 +644,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
       "the highest unit price in each category, and sorts the group by category id.")]
     public void DLinq41()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var categories =
         Session.Query.All<Track>()
           .GroupBy(t => t.TrackId)
@@ -789,7 +788,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
       "to find all categories that have at least 10 track.")]
     public void DLinq49()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var q =
         from t in Session.Query.All<Track>()
         group t by t.TrackId
@@ -935,7 +933,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
       "Customers and Employees live in.")]
     public void DLinq58()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var q = (
@@ -955,7 +952,6 @@ namespace Xtensive.Orm.Tests.Linq.Samples
       "Customers live in but no Employees live in.")]
     public void DLinq59()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
       var q = (

@@ -66,7 +66,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void GroupJoinAggregateTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result =
         from c in Session.Query.All<Customer>()
         join i in Session.Query.All<Invoice>() on c equals i.Customer into invoices
@@ -85,7 +85,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void GroupJoinAggregate2Test()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var result = Session.Query.All<Customer>()
         .GroupJoin(Session.Query.All<Invoice>(),
           customer => customer.CustomerId,

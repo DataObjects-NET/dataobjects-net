@@ -261,7 +261,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void DistinctTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var result = Session.Query.All<Invoice>().Select(i => i.DesignatedEmployee).Distinct().ToList();
       var expected = Invoices.Select(i => i.DesignatedEmployee).Distinct();
       Assert.That(result, Is.Not.Empty);

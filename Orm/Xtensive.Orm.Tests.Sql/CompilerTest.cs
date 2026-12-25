@@ -20,7 +20,6 @@ namespace Xtensive.Orm.Tests.Sql
     protected Catalog Catalog { get; private set; }
     protected override void CheckRequirements()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.PostgreSql);
     }
 

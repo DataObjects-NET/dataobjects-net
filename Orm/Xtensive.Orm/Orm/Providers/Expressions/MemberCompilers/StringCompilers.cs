@@ -567,8 +567,7 @@ namespace Xtensive.Orm.Providers
     {
       var context = ExpressionTranslationContext.Current;
       var provider = context.ProviderInfo.ProviderName;
-      if (provider.Equals(WellKnown.Provider.SqlServer, StringComparison.Ordinal)
-        || provider.Equals(WellKnown.Provider.SqlServerCe, StringComparison.Ordinal)) {
+      if (provider.Equals(WellKnown.Provider.SqlServer, StringComparison.Ordinal)) {
         _ = builder.Replace(LeftSquareBracket, EscapeLeftSquareBracket)
           .Replace(RightSquareBracket, EscapeRightSquareBracket);
       }
@@ -578,9 +577,7 @@ namespace Xtensive.Orm.Providers
     {
       var context = ExpressionTranslationContext.Current;
       var provider = context.ProviderInfo.ProviderName;
-      if (provider.Equals(WellKnown.Provider.SqlServer, StringComparison.Ordinal)
-        || provider.Equals(WellKnown.Provider.SqlServerCe, StringComparison.Ordinal)) {
-
+      if (provider.Equals(WellKnown.Provider.SqlServer, StringComparison.Ordinal)) {
         var result = SqlDml.Replace(expression, SqlDml.Literal(LeftSquareBracket), SqlDml.Literal(EscapeLeftSquareBracket));
         result = SqlDml.Replace(result, SqlDml.Literal(RightSquareBracket), SqlDml.Literal(EscapeRightSquareBracket));
         return result;

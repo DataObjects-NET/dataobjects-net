@@ -503,7 +503,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void SimpleConcatTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var customers = Session.Query.All<Customer>();
       var result = customers.Where(c => c.Invoices.Count <= 1).Concat(Session.Query.All<Customer>().ToList().Where(c => c.Invoices.Count > 1));
       Assert.That(result, Is.Not.Empty);
@@ -528,7 +527,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void IntersectTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.MySql);
       var tracks = Session.Query.All<Track>();
       var customers = Session.Query.All<Customer>();
@@ -543,7 +541,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void SimpleIntersectTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.MySql);
       var query = Session.Query.All<Invoice>()
         .Select(i => i.DesignatedEmployee.BirthDate)
@@ -561,7 +558,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void SimpleIntersectEntityTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.MySql);
       var query = Session.Query.All<Invoice>()
         .Select(i => i.DesignatedEmployee)
@@ -579,7 +575,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void SimpleExceptTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.MySql);
       var tracks = Session.Query.All<Track>();
       var customers = Session.Query.All<Customer>();
@@ -652,7 +647,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void IntersectDifferentTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.MySql);
       var customers = Session.Query.All<Customer>();
       var employees = Session.Query.All<Employee>();
@@ -668,7 +662,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void ExceptDifferentTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.MySql);
       var customers = Session.Query.All<Customer>();
       var employees = Session.Query.All<Employee>();
@@ -869,7 +862,6 @@ namespace Xtensive.Orm.Tests.Linq
     public void Aggregate2Test()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var localItems = GetLocalItems(100);
       var queryable = Session.Query.Store(localItems);
       var result = Session.Query.All<Invoice>()
@@ -886,7 +878,6 @@ namespace Xtensive.Orm.Tests.Linq
     public async Task Aggregate2AsyncTest()
     {
       Require.AllFeaturesSupported(ProviderFeatures.TemporaryTables);
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       var localItems = GetLocalItems(100);
       var queryable = Session.Query.Store(localItems);
       var result = (await Session.Query.All<Invoice>()

@@ -82,7 +82,7 @@ namespace Xtensive.Orm.Tests.Linq
     [Test]
     public void CountTest()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe | StorageProvider.Oracle);
+      Require.ProviderIsNot(StorageProvider.Oracle);
       var expected = Invoices.Count();
       var count = Session.Query.All<Customer>()
         .Select(c => c.Invoices.Count)
