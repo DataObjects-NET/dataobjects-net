@@ -446,8 +446,8 @@ namespace Xtensive.Sql.Drivers.MySql.v5_7
       if (literalValue.GetType() == typeof(bool)) {
         _ = output.Append(((bool) literalValue) ? '1' : '0');
       }
-      else if (literalValue.GetType() == typeof(long)) {
-        TranslateString(output, ((long) literalValue).ToString());
+      else if (literalValue.GetType() == typeof(ulong)) {
+        TranslateString(output, ((ulong) literalValue).ToString());
       }
       else if (literalValue.GetType() == typeof(byte[])) {
         var values = literalValue as byte[];
