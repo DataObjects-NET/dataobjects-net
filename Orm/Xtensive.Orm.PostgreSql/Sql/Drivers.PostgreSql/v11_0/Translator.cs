@@ -522,8 +522,13 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
     public override void Translate(SqlCompilerContext context, object literalValue)
     {
       var output = context.Output;
-      var literalType = literalValue.GetType();
-      if (literalType == WellKnownTypes.ByteArrayType) {
+      // The pattern obj.GetType() == typeof (XType); is extremely optimized;
+      // Getting obj.GetType() into a variable makes it worse,
+      // as well as caching typeof(XType) into a variable. :-)
+      // Old-school dirty style is intentional,
+      // no modern variants like switch or if(obj is XType val) are allowed - they are dead-slow.
+
+      if (literalValue.GetType() == typeof(byte[])) {
         var array = (byte[]) literalValue;
         var builder = output.StringBuilder;
         _ = builder.EnsureCapacity(builder.Length + 2 * (array.Length + 6));
@@ -531,31 +536,31 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           .AppendHexArray(array)
           .Append('\'');
       }
-      else if (literalType == WellKnownTypes.GuidType) {
+      else if (literalValue.GetType() == typeof(Guid)) {
         _ = output.Append($"uuid '{SqlHelper.GuidToString((Guid) literalValue)}'");
       }
-      else if (literalType == WellKnownTypes.DateTimeOffsetType) {
+      else if (literalValue.GetType() == typeof(DateTimeOffset)) {
         _ = output.Append(((DateTimeOffset) literalValue).ToString(DateTimeOffsetFormatString));
       }
-      else if (literalType == WellKnownTypes.NpgsqlPointType) {
+      else if (literalValue.GetType() == typeof(NpgsqlPoint)) {
         var point = (NpgsqlPoint) literalValue;
         _ = output.Append($"point'({point.X},{point.Y})'");
       }
-      else if (literalType == WellKnownTypes.NpgsqlLSegType) {
+      else if (literalValue.GetType() == typeof(NpgsqlLSeg)) {
         var lSeg = (NpgsqlLSeg) literalValue;
         _ = output.Append($"lseg'[({lSeg.Start.X},{lSeg.Start.Y}),({lSeg.End.X},{lSeg.End.Y})]'");
       }
-      else if (literalType == WellKnownTypes.NpgsqlBoxType) {
+      else if (literalValue.GetType() == typeof(NpgsqlBox)) {
         var box = (NpgsqlBox) literalValue;
         _ = output.Append($"box'({box.LowerLeft.X},{box.LowerLeft.Y}),({box.UpperRight.X},{box.UpperRight.Y})'");
       }
-      else if (literalType == WellKnownTypes.NpgsqlPathType) {
+      else if (literalValue.GetType() == typeof(NpgsqlPath)) {
         _ = output.Append($"path'((0,0))'");
       }
-      else if (literalType == WellKnownTypes.NpgsqlPolygonType) {
+      else if (literalValue.GetType() == typeof(NpgsqlPolygon)) {
         _ = output.Append("polygon'((0,0))'");
       }
-      else if (literalType == WellKnownTypes.NpgsqlCircleType) {
+      else if (literalValue.GetType() == typeof(NpgsqlCircle)) {
         var circle = (NpgsqlCircle) literalValue;
         _ = output.Append($"circle'<({circle.Center.X},{circle.Center.Y}),{circle.Radius}>'");
       }
@@ -775,14 +780,14 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
     /// <inheritdoc/>
     public override void Translate(IOutput output, SqlLockType lockType)
     {
-      if (lockType.Supports(SqlLockType.SkipLocked)) {
-        base.Translate(output, lockType);
-      }
       _ = lockType.Supports(SqlLockType.Shared)
         ? output.Append("FOR SHARE")
         : output.Append("FOR UPDATE");
       if (lockType.Supports(SqlLockType.ThrowIfLocked)) {
         _ = output.Append(" NOWAIT");
+      }
+      else if (lockType.Supports(SqlLockType.SkipLocked)) {
+        _ = output.Append(" SKIP LOCKED");
       }
     }
 

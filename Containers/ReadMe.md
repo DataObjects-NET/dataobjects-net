@@ -134,7 +134,12 @@ docker buildx build -f do-postgres-17 -t do-postgres:17.0 .
 ```console
 docker buildx build -f do-postgres-18 -t do-postgres:18.0 .
 ```
-
+```console
+docker buildx build -f do-postgre-18 -t do-postgres:18.0 .
+```
+```console
+docker buildx build -f do-postgre-19 -t do-postgres:19.0 .
+```
 
 NOTE Images older than 9.6 are unable to update tzdata so some tests can fail due to specific way of working with offset on ```TIMESTAMP WITH TIMEZONE```.
 
@@ -181,6 +186,9 @@ docker run --name postgre-17 -e POSTGRES_PASSWORD=<your password> -e POSTGRES_HO
 ```
 ```console
 docker run --name postgre-18 -e POSTGRES_PASSWORD=<your password> -e POSTGRES_HOST_AUTH_METHOD=md5 -e TZ=<timezone of host> -p 54180:5432 -d do-postgres:18.0
+```
+```console
+docker run --name postgre-19 -e POSTGRES_PASSWORD=<your password> -e POSTGRES_HOST_AUTH_METHOD=md5 -e TZ=<timezone of host> -p 54170:5432 -d do-postgres:19.0
 ```
 
 Here,

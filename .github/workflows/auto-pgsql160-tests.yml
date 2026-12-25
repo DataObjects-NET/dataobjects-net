@@ -61,7 +61,7 @@ jobs:
     name: Tests on PostgreSQL 16.0
     strategy:
       matrix:
-        net: [ 'net8.0' ] # for cold runs we run for one .net
+        net: [ 'net8.0' ]
     # For security reasons we allow test runs either for pushes from the team or for pull-requests after their changes were seen and approved by someone
     #
     # push filter - to cover pushes from the team to main branch of major version
