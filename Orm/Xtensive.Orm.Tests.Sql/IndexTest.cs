@@ -430,15 +430,11 @@ namespace Xtensive.Orm.Tests.Sql
 
       var index4 = t.CreateIndex("ix_gptable_simple_nd");
       index4.IsUnique = false;
-      index4.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.Distinct;
-      _ = index4.CreateIndexColumn(t.TableColumns["int32_2n"]);
-      _ = ExecuteNonQuery(SqlDdl.Create(index4));
+      _ = Assert.Throws<ArgumentException>(() => index4.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.Distinct);
 
       var index5 = t.CreateIndex("ix_gptable_simple_nnd");
       index5.IsUnique = false;
-      index5.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.NotDistinct;
-      _ = index5.CreateIndexColumn(t.TableColumns["int64_1n"]);
-      _ = ExecuteNonQuery(SqlDdl.Create(index5));
+      _ = Assert.Throws<ArgumentException>(() => index5.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.NotDistinct);
 
       var index6 = t.CreateIndex("ix_gptable_simple_us");
       index6.IsUnique = false;
@@ -466,14 +462,10 @@ namespace Xtensive.Orm.Tests.Sql
       Assert.That(extractedIndex3.NullTreatment, Is.EqualTo(DefaultNullsTreatmentWhenSupported()));
 
       var extractedIndex4 = extractedTable.Indexes["ix_gptable_simple_nd"];
-      Assert.That(extractedIndex4, Is.Not.Null);
-      Assert.That(extractedIndex4.IsUnique, Is.False);
-      Assert.That(extractedIndex4.NullTreatment, Is.EqualTo(Xtensive.Sql.Model.UniqueNullTreatment.Unspecified));
+      Assert.That(extractedIndex4, Is.Null);
 
       var extractedIndex5 = extractedTable.Indexes["ix_gptable_simple_nnd"];
-      Assert.That(extractedIndex5, Is.Not.Null);
-      Assert.That(extractedIndex5.IsUnique, Is.False);
-      Assert.That(extractedIndex5.NullTreatment, Is.EqualTo(Xtensive.Sql.Model.UniqueNullTreatment.Unspecified));
+      Assert.That(extractedIndex5, Is.Null);
 
       var extractedIndex6 = extractedTable.Indexes["ix_gptable_simple_us"];
       Assert.That(extractedIndex6, Is.Not.Null);
@@ -514,15 +506,11 @@ namespace Xtensive.Orm.Tests.Sql
 
       var index5 = t.CreateIndex("ix_gptable_simple_nd");
       index5.IsUnique = false;
-      index5.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.Distinct;
-      _ = index5.CreateIndexColumn(t.TableColumns["int32_2n"]);
-      _ = Assert.Throws<NotSupportedException>(() => ExecuteNonQuery(SqlDdl.Create(index5)));
+      _ = Assert.Throws<ArgumentException>(() => index5.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.Distinct);
 
       var index6 = t.CreateIndex("ix_gptable_simple_nnd");
       index6.IsUnique = false;
-      index6.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.NotDistinct;
-      _ = index6.CreateIndexColumn(t.TableColumns["int64_1n"]);
-      _ = Assert.Throws<NotSupportedException>(() => ExecuteNonQuery(SqlDdl.Create(index6)));
+      _ = Assert.Throws<ArgumentException>(() => index6.NullTreatment = Xtensive.Sql.Model.UniqueNullTreatment.NotDistinct);
 
 
       var schema = ExtractDefaultSchema();
