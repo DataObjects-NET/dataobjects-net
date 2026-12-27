@@ -1,4 +1,4 @@
-// Copyright (C) 2007-2024 Xtensive LLC.
+// Copyright (C) 2007-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Dmitri Maximov
@@ -384,6 +384,7 @@ namespace Xtensive.Orm.Building.Builders
 
       result.Name = context.NameBuilder.BuildIndexName(typeInfo, result);
       result.Group = BuildColumnGroup(result);
+      ApplyNullsTreatment(result, indexDef);
       if (skipTypeId)
         untypedIndexes.Add(result);
 
@@ -622,7 +623,7 @@ namespace Xtensive.Orm.Building.Builders
 
       var columnsToAdd = new List<ColumnInfo>();
       var valueColumnMapping = new List<Pair<int, List<int>>>();
-      foreach(var item in orderedIndexes) {
+      foreach (var item in orderedIndexes) {
         if (valueColumnMapping.Count == 0)
           item.columns.InsertRange(0, Enumerable.Range(0, result.IncludedColumns.Count));
         foreach (var columnIndex in item.columns) {
@@ -786,7 +787,7 @@ namespace Xtensive.Orm.Building.Builders
     {
       var nameBuilder = context.NameBuilder;
       var valueColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-      foreach (var column in columns)  {
+      foreach (var column in columns) {
         if (valueColumns.Add(column.Name)) {
           yield return column;
         }
@@ -933,6 +934,15 @@ namespace Xtensive.Orm.Building.Builders
       foreach (var index in context.Model.RealIndexes.Where(static index => index.FilterExpression != null)) {
         PartialIndexFilterBuilder.BuildFilter(index);
       }
+    }
+
+    private void ApplyNullsTreatment(IndexInfo index, IndexDef indexDef)
+    {
+      index.AreNullsDistinct =
+        ((index.Attributes & (IndexAttributes.Virtual | IndexAttributes.Primary)) != 0
+          || !indexDef.AreNullsDistinct.HasValue)
+        ? null
+        : indexDef.AreNullsDistinct;
     }
 
     #endregion

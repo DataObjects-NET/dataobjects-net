@@ -1,6 +1,6 @@
-// Copyright (C) 2003-2010 Xtensive LLC.
-// All rights reserved.
-// For conditions of distribution and use, see license.
+// Copyright (C) 2009-2026 Xtensive LLC.
+// This code is distributed under MIT license terms.
+// See the License.txt file in the project root for more information.
 // Created by: Ivan Galkin
 // Created:    2009.03.20
 
@@ -18,6 +18,7 @@ namespace Xtensive.Orm.Upgrade.Model
   public sealed class SecondaryIndexInfo : StorageIndexInfo
   {
     private PartialIndexFilterInfo filter;
+    private bool? areNullsDistinct;
 
     /// <summary>
     /// Gets value columns.
@@ -45,6 +46,23 @@ namespace Xtensive.Orm.Upgrade.Model
     }
 
     /// <summary>
+    /// Gets whether unique index treats null values as distinct.
+    /// </summary>
+    /// <remarks>
+    /// <para>Valid only for unique indexes. For other indexes it has no effect and must be <see langword="null"/></para>
+    /// <para><see langword="null">Null</see> means behavior no exact value set and it us up to default storage behavior.</para>
+    /// </remarks>
+    [Property(Priority = -80)]
+    public bool? AreNullsDistinct
+    {
+      get => areNullsDistinct;
+      set {
+        EnsureIsEditable();
+        areNullsDistinct = value;
+      }
+    }
+
+    /// <summary>
     /// Populates <see cref="PrimaryKeyColumns"/> collection by
     /// copying them from primary index.
     /// </summary>
@@ -52,8 +70,9 @@ namespace Xtensive.Orm.Upgrade.Model
     {
       if (Parent.PrimaryIndex == null)
         return;
-      foreach (var kcr in Parent.PrimaryIndex.KeyColumns)
+      foreach (var kcr in Parent.PrimaryIndex.KeyColumns) {
         _ = new PrimaryKeyColumnRef(this, kcr.Value, kcr.Direction);
+      }
     }
 
     /// <inheritdoc/>
@@ -108,6 +127,10 @@ namespace Xtensive.Orm.Upgrade.Model
             new ValidationException(
               string.Format(Strings.ExMoreThenOneIncludedColumnReferenceToColumnX, group.Key.Name), Path),
             handle: true);
+        }
+
+        if (!IsUnique && AreNullsDistinct.HasValue) {
+          ea.Add(new ValidationException(Strings.ExNonUniqueIndexCantDeclareNullDistinctAsTrueOrFalse, Path), handle: true);
         }
 
         ea.Complete();

@@ -1,4 +1,4 @@
-// Copyright (C) 2025 Xtensive LLC.
+// Copyright (C) 2025-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 
@@ -16,7 +16,7 @@ using Xtensive.Sql.Model;
 using Xtensive.Reflection.PostgreSql;
 using Index = Xtensive.Sql.Model.Index;
 
-namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
+namespace Xtensive.Sql.Drivers.PostgreSql.v11
 {
   internal class Translator : SqlTranslator
   {
@@ -206,8 +206,13 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           _ = output.Append(")");
           break;
         case CreateIndexSection.NonkeyColumnsEnter:
+          _ = output.AppendOpeningPunctuation("INCLUDE (");
           break;
         case CreateIndexSection.NonkeyColumnsExit:
+          _ = output.AppendClosingPunctuation(")");
+          break;
+        case CreateIndexSection.NullsTreatment:
+          Translate(output, index.NullTreatment);
           break;
         case CreateIndexSection.StorageOptions:
           AppendIndexStorageParameters(output, index);

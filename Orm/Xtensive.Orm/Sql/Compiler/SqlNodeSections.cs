@@ -1,6 +1,6 @@
-// Copyright (C) 2003-2010 Xtensive LLC.
-// All rights reserved.
-// For conditions of distribution and use, see license.
+// Copyright (C) 2009-2026 Xtensive LLC.
+// This code is distributed under MIT license terms.
+// See the License.txt file in the project root for more information.
 
 namespace Xtensive.Sql.Compiler
 {
@@ -86,8 +86,9 @@ namespace Xtensive.Sql.Compiler
     ColumnsExit = 3,
     NonkeyColumnsEnter = 4,
     NonkeyColumnsExit = 5,
-    StorageOptions = 6,
-    Where = 7,
+    NullsTreatment = 6,
+    StorageOptions = 7,
+    Where = 8,
   }
 
   public enum CreateTableSection

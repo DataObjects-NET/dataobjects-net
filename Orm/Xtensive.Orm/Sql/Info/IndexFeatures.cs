@@ -1,6 +1,6 @@
-// Copyright (C) 2003-2010 Xtensive LLC.
-// All rights reserved.
-// For conditions of distribution and use, see license.
+// Copyright (C) 2009-2026 Xtensive LLC.
+// This code is distributed under MIT license terms.
+// See the License.txt file in the project root for more information.
 
 using System;
 
@@ -63,6 +63,11 @@ namespace Xtensive.Sql.Info
     /// <summary>
     /// Indicates that RDBMS supports indexes, based on expressions.
     /// </summary>
-    Expressions = 0x100
+    Expressions = 0x100,
+
+    /// <summary>
+    /// Indicates that RDBMS supports setting of NULL values uniqueness for unique indexes.
+    /// </summary>
+    UniqueNullTreatment = 0x200,
   }
 }

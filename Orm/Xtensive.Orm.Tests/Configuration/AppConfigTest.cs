@@ -253,6 +253,23 @@ namespace Xtensive.Orm.Tests.Configuration
       Assert.That(configuration.TagsLocation, Is.EqualTo(TagsLocation.Nowhere));
     }
 
+    [Test]
+    public void UniqueNullTreatmentTest()
+    {
+      var configuration = LoadDomainConfiguration("AppConfigTest", "NullTreatmentDefault");
+      Assert.That(configuration.UniqueNullTreatment, Is.EqualTo(UniqueNullTreatment.Default));
+
+      configuration = LoadDomainConfiguration("AppConfigTest", "NullTreatmentUnspecified");
+      Assert.That(configuration.UniqueNullTreatment, Is.EqualTo(UniqueNullTreatment.Unspecified));
+
+      configuration = LoadDomainConfiguration("AppConfigTest", "NullTreatmentDistinct");
+      Assert.That(configuration.UniqueNullTreatment, Is.EqualTo(UniqueNullTreatment.Distinct));
+
+      configuration = LoadDomainConfiguration("AppConfigTest", "NullTreatmentNotDistinct");
+      Assert.That(configuration.UniqueNullTreatment, Is.EqualTo(UniqueNullTreatment.NotDistinct));
+    }
+
+
     private void ValidateConnectionString(string expected, ConnectionInfo actual)
     {
       Assert.That(actual, Is.Not.Null);
@@ -301,6 +318,7 @@ namespace Xtensive.Orm.Tests.Configuration
       Assert.That(actual.ShareStorageSchemaOverNodes, Is.EqualTo(expected.ShareStorageSchemaOverNodes));
       Assert.That(actual.PreferTypeIdsAsQueryParameters, Is.EqualTo(expected.PreferTypeIdsAsQueryParameters));
       Assert.That(actual.TagsLocation, Is.EqualTo(expected.TagsLocation));
+      Assert.That(actual.UniqueNullTreatment, Is.EqualTo(expected.UniqueNullTreatment));
       Assert.That(actual.MaxNumberOfConditions, Is.EqualTo(expected.MaxNumberOfConditions));
     }
 

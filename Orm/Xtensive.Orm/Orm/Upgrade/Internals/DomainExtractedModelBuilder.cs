@@ -1,4 +1,4 @@
-// Copyright (C) 2016-2020 Xtensive LLC.
+// Copyright (C) 2016-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Alexey Kulakov
@@ -7,7 +7,6 @@
 using System;
 using System.Linq;
 using Xtensive.Core;
-using Xtensive.Orm.Configuration;
 using Xtensive.Orm.Providers;
 using Xtensive.Orm.Upgrade.Model;
 using Xtensive.Reflection;
@@ -158,6 +157,12 @@ namespace Xtensive.Orm.Upgrade.Internals
       var index = table.CreateIndex(indexInfo.Name);
       index.IsUnique = indexInfo.IsUnique;
       index.IsClustered = indexInfo.IsClustered;
+      index.NullTreatment = indexInfo.AreNullsDistinct switch {
+        null => Sql.Model.UniqueNullTreatment.Unspecified,
+        true => Sql.Model.UniqueNullTreatment.Distinct,
+        false => Sql.Model.UniqueNullTreatment.NotDistinct
+      };
+
       foreach (var keyColumn in indexInfo.KeyColumns)
         index.CreateIndexColumn(
           FindColumn(table, keyColumn.Value.Name),

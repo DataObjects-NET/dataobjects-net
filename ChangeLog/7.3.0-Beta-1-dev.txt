@@ -21,6 +21,7 @@
 [main] IntegrityException is obsolete
 [main] ReferenceInfo struct became readonly, properties replaced with readonly fields
 [main] ColumnInfoRef properties replaced with readonly fields
+[main] Added option DomainConfiguration.UniqueNullTreatment which handles how unique indexes treat NULL values (included in SQL standart, though not all RDBMSs supports it)
 [main] Improve domain model validation speed
 [main] Fixed Tuple.Format() method, which correctly works with DateOnly, TimeOnly, DateTimeOffset and byte[] values now
 [firebird] Switch to .NET8/.NET10-only support, nuget packages actualized
